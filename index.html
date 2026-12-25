@@ -271,8 +271,9 @@ body[data-sky="dawn"][data-m="home"] .brand,body[data-sky="dawn"][data-m="menu"]
 body[data-m="home"] .app,body[data-m="menu"] .app,body[data-m="home"] .stage,body[data-m="menu"] .stage{position:relative;z-index:1}
 body[data-sky="night"][data-m="home"] .brand,body[data-sky="night"][data-m="menu"] .brand,body[data-sky="dusk"][data-m="home"] .brand,body[data-sky="dusk"][data-m="menu"] .brand{color:#fff;text-shadow:0 1px 6px rgba(11,18,48,.5)}
 body[data-m="home"] .app .langs,body[data-m="menu"] .app .langs,body[data-m="home"] .jxsnd,body[data-m="menu"] .jxsnd{background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:transparent}
-body[data-m="home"] .stage{padding-top:0;gap:16px}body[data-m="menu"] .stage{padding-top:78px}
-body[data-m="home"] #clanTop{min-height:118px;justify-content:flex-end;display:flex}body[data-m="home"] #clanTop:empty{display:flex}
+body[data-m="home"] .stage{padding-top:118px;gap:16px}body[data-m="menu"] .stage{padding-top:78px}
+body[data-m="home"] #clanTop,body[data-m="home"] #clanBottom{display:none!important}
+.jxclan .board{margin:0;padding:0;background:var(--surface);border-radius:18px;box-shadow:0 2px 0 var(--line);padding:4px 16px}.jxclan .clabel{margin:-4px 0 0;font-size:15px;font-weight:700;color:var(--mute);text-transform:none;letter-spacing:0}
 body[data-m="home"] .cchip{background:color-mix(in srgb,var(--surface) 66%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;box-shadow:0 3px 10px rgba(20,23,41,.14)}
 body[data-m="home"] .cchip.me{box-shadow:inset 0 0 0 2px var(--r1),0 3px 10px rgba(20,23,41,.14)}
 body[data-m="home"] .tile.tq{background:linear-gradient(160deg,#3a5bff,#1c2fb0);}body[data-m="home"] .tile.tq .eyebrow{color:#ffe08a}
@@ -840,13 +841,13 @@ async function renderClan(){const my=++clanRun,top=$('clanTop'),box=$('clanBox')
   const code=el('div','code'),left=el('div');left.append(el('span','',tt('Klankode','Clan code')),el('b','',c.code));code.append(left,copyBtn(tt('Kopier invitasjon','Copy invitation'),inv,msg));
   const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const q=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(q.error){msg.textContent=errText(q.error);return}home()};
   const cnt=el('p','pt','');box.append(cnt,code,msg,lv);
-  if(!top)return;const bot=$('clanBottom');
+  const bot=$('clanBottom');
   const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if(my!==clanRun||$('clanBox')!==box||m.error)return;
   const ids=(m.data||[]).map(x=>x.user_id),qid=DAILY?DAILY.id:QUIZ_ID,sc=ids.length&&qid?await sb.from('scores').select('user_id,score,max').eq('quiz_id',qid).in('user_id',ids):{data:[]};if(my!==clanRun||$('clanBox')!==box)return;
   const by={};(sc.data||[]).forEach(x=>{by[x.user_id]=x});
   const rows=(m.data||[]).map(x=>({id:x.user_id,name:(x.profiles&&x.profiles.username)||'?',s:by[x.user_id]})).sort((a,b)=>(b.s?b.s.score:-1)-(a.s?a.s.score:-1)||a.name.localeCompare(b.name));
-  const strip=(host,part,from)=>{if(!host||!part.length)return;const g=el('div','strip');part.forEach((r,k)=>{const d=el('div','cchip'+(r.id===me.id?' me':'')+(r.s?'':' none')+(r.s&&from+k===0?' first':''));d.append(el('b','',r.s?String(from+k+1):'–'),el('span','',r.name),el('em','',r.s?r.s.score+' p':tt('ikke spilt','not played')));d.title=r.name;g.appendChild(d)});host.appendChild(g)};
-  top.textContent='';if(bot)bot.textContent='';top.appendChild(el('p','clabel',tt('Klanen din · ','Your clan · ')+c.name+tt(' · dagens quiz',' · today\'s quiz')));strip(top,rows.slice(0,4),0);strip(bot,rows.slice(4,8),4);
+  top.textContent='';if(bot)bot.textContent='';const board=el('ol','board jxboard');fillBoard(board,m.data,sc.data,me.id,' p');
+  box.querySelector('.ph').after(el('p','clabel',c.name+tt(' · dagens quiz',' · today\'s quiz')),board);
   cnt.textContent=tt('Du er med i «','You are in «')+c.name+'». '+ids.length+tt(' av 8 plasser er brukt.',' of 8 places are taken.')}
 
 /* rooms: a one-hour contest with its own quiz */
@@ -1171,7 +1172,7 @@ rare=function(q){const r0=roundOf(S.i),prev=r0.idx.filter(k=>k<S.i).map(k=>S.res
 try{RULE.rare=tt('Du er en fjellgeit på vei opp. Du gir ett svar på hvert spørsmål, og jo sjeldnere svaret er, jo lenger klatrer du og jo flere poeng får du: fra 2 til 20. Bare ett svar på hver liste gir 20. Feil svar koster ingenting, så prøv igjen til tiden er ute.','You are a mountain goat on the way up. You give one answer to each question, and the rarer it is, the further you climb and the more points you get: from 2 to 20. Only one answer on each list gives 20. Wrong answers cost nothing, so try again until time runs out.')}catch(e){}
 
 // ---- the daily quiz can be played once per quiz; progress is kept so a closed app resumes ----
-const runKey=()=>'femkamp.run.'+((DAILY&&DAILY.id)||QUIZ_ID),runGet=()=>{try{return JSON.parse(localStorage.getItem(runKey())||'null')}catch(e){return null}},runSet=o=>{try{localStorage.setItem(runKey(),JSON.stringify(o))}catch(e){}};
+const runKey=()=>'femkamp.run.'+((DAILY&&DAILY.id)||QUIZ_ID)+(me?'.'+me.id:''),runGet=()=>{try{return JSON.parse(localStorage.getItem(runKey())||'null')}catch(e){return null}},runSet=o=>{try{localStorage.setItem(runKey(),JSON.stringify(o))}catch(e){}};
 function jxSave(){if(PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;runSet({i:S.i+1,score:S.score,res:S.res,pick:S.pick||{},streak:S.streak||0,done:S.i+1>=Q.length})}
 function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.append(b,el('p','eyebrow',tt('Dagens quiz','Today\'s quiz')),el('div','total',String(st.score|0)),el('h1','verdict',tt('Du har spilt dagens quiz.','You have played today\'s quiz.')),el('p','lead',tt('Hver quiz kan bare tas én gang. Det kommer en ny hver dag klokka 08.00 og 20.00. I mellomtiden kan du spille mot venner i et rom.','Each quiz can only be played once. A new one arrives every day at 08:00 and 20:00 Norwegian time. Meanwhile you can play against friends in a room.')));const r=el('button','go',tt('Spill mot venner','Play against friends'));r.type='button';r.onclick=roomHome;stage.appendChild(r)}
 (function(){const _wire=wire;wire=function(){_wire();const bt=$('startBtn');if(!bt||!ready||!DAILY)return;const st=runGet(),lock=sc=>{bt.textContent=tt('Spilt · ','Played · ')+(sc|0)+' p';bt.onclick=jxPlayed};
