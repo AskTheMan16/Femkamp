@@ -71,7 +71,7 @@ body[data-done="1"] .stage{padding-bottom:130px}
 @keyframes up{from{opacity:0;transform:translateY(30px)}}
 @keyframes beat{to{transform:scale(1.14)}}
 </style>
-<header class="app" id="app"><button class="brand" id="brand" type="button"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="19" width="4.6" height="10" rx="2" fill="var(--r1)"/><rect x="7.9" y="15" width="4.6" height="14" rx="2" fill="var(--r2)"/><rect x="13.7" y="11" width="4.6" height="18" rx="2" fill="var(--r3)"/><rect x="19.5" y="7" width="4.6" height="22" rx="2" fill="var(--r4)"/><rect x="25.4" y="3" width="4.6" height="26" rx="2" fill="var(--r5)"/></svg><span>Femkamp</span></button><div class="langs" role="group" aria-label="Språk / Language"><button type="button" data-l="no">NO</button><button type="button" data-l="en">EN</button></div></header>
+<header class="app" id="app"><button class="brand" id="brand" type="button"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><defs><clipPath id="mkc"><path d="M16 2 L28 6 V15 C28 23 22 28 16 30.500 C10 28 4 23 4 15 V6 Z"/></clipPath></defs><g clip-path="url(#mkc)"><rect x="4" y="0" width="5" height="32" fill="var(--r1)"/><rect x="9" y="0" width="5" height="32" fill="var(--r2)"/><rect x="14" y="0" width="4.500" height="32" fill="var(--r3)"/><rect x="18.500" y="0" width="5" height="32" fill="var(--r4)"/><rect x="23.500" y="0" width="5" height="32" fill="var(--r5)"/></g><path d="M16 2 L28 6 V15 C28 23 22 28 16 30.500 C10 28 4 23 4 15 V6 Z" fill="none" stroke="#ffc83d" stroke-width="2.200" stroke-linejoin="round"/></svg><span>Femkamp</span></button><div class="langs" role="group" aria-label="Språk / Language"><button type="button" data-l="no">NO</button><button type="button" data-l="en">EN</button></div></header>
 <header class="bar" id="bar">
   <div class="in"><span class="where"><i></i><span id="where"></span></span><span class="right"><span class="streak" id="streak" hidden></span><span id="pts">0 poeng</span><span class="ring" id="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="tfill" cx="18" cy="18" r="15" transform="rotate(-90 18 18)"/></svg><b id="clock"></b></span></span></div>
   <div class="track" id="track"></div>
@@ -113,11 +113,30 @@ body[data-m="home"] .app,body[data-m="menu"] .app,body[data-m="end"] .app{displa
 .app .langs button{border:0;border-radius:0;background:transparent;padding:6px 12px;font-size:14px;font-weight:700;color:var(--mute)}
 .app .langs button.on{background:var(--ink);color:var(--bg)}
 body[data-m="home"] .stage,body[data-m="menu"] .stage,body[data-m="end"] .stage{padding-top:18px}
-.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 20px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
-.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--r1) 0 20%,var(--r2) 20% 40%,var(--r3) 40% 60%,var(--r4) 60% 80%,var(--r5) 80%)}
+.hero{position:relative;background:radial-gradient(120% 80% at 50% 0,#252a4d,#141729 70%);color:#fff;border-radius:24px;padding:22px 20px 20px;display:flex;flex-direction:column;gap:10px;overflow:hidden;text-align:center}
+.emblem{display:block;width:min(100%,330px);height:auto;margin:-10px auto -14px}
+.emblem .leaf{fill:#d5ae3c;animation:in .4s both;animation-delay:calc(.55s + var(--k)*.06s)}
+.emblem .bl{fill:#dfe3f0}.emblem .bl2{fill:#b9bfd4}.emblem .gd{fill:#ffc83d}.emblem .gr{fill:#5b6072}
+.emblem .sw{transform-origin:120px 108px}
+.emblem .sw1{transform:rotate(-46deg);animation:sw1 .75s cubic-bezier(.2,1.25,.4,1) both}
+.emblem .sw2{transform:rotate(46deg);animation:sw2 .75s .08s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes sw1{from{transform:rotate(-120deg) scale(.6);opacity:0}}
+@keyframes sw2{from{transform:rotate(120deg) scale(.6);opacity:0}}
+.emblem .shield{transform:scale(.9);transform-origin:120px 112px;animation:shpop .55s .35s cubic-bezier(.2,1.5,.4,1) both}
+@keyframes shpop{from{transform:scale(.3);opacity:0}}
+.emblem .shade{fill:#000;opacity:.16}
+.emblem .shine{fill:#fff;opacity:.32;animation:shine 1.1s 1.1s ease-in-out both}
+@keyframes shine{from{transform:translateX(-90px) skewX(-18deg)}to{transform:translateX(190px) skewX(-18deg)}}
+.emblem .rim{fill:none;stroke:#ffc83d;stroke-width:4.5;stroke-linejoin:round}
+.emblem .five{font:800 62px "Fraunces",Georgia,serif;fill:#fff;paint-order:stroke;stroke:#141729;stroke-width:5px;stroke-linejoin:round}
+.hero .eyebrow{color:#b5bbd6}
+.hero .meta{color:#b5bbd6}
+.hero .go{background:#ffc83d;color:#141729;box-shadow:0 5px 0 #b98a14}
+.hero .go:active{box-shadow:0 1px 0 #b98a14}
+.hero .best{color:#b5bbd6}
 .hero .eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.09em}
 .hl{font:800 clamp(40px,12vw,56px)/1 var(--disp);letter-spacing:-.03em;margin-top:-6px}
-#qlabel.hl{font-size:clamp(40px,12vw,56px);margin-top:-6px}
+#qlabel.hl{font-size:clamp(40px,12vw,56px);margin-top:-6px;color:#fff}
 .meta{color:var(--mute);font-size:16px;margin-top:-4px}
 .hero .go{margin-top:6px}
 .hero .best{min-height:0;font-size:15px}
@@ -175,8 +194,13 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
 </style>
 <main class="stage" id="stage">
   <section class="hero">
-    <p class="eyebrow" data-en="Today's pentathlon">Dagens femkamp</p>
-    <h1 class="hl" id="qlabel">Femkamp</h1>
+    <svg class="emblem" viewBox="0 0 240 200" role="img" aria-label="Femkamp"><defs><clipPath id="shc"><path d="M120 58 L162 71 V108 C162 137 141 156 120 166 C99 156 78 137 78 108 V71 Z"/></clipPath></defs><g class="leaves"><ellipse class="leaf" style="--k:0" cx="88.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(48.0 88.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="60.3" cy="182.0" rx="5.2" ry="12.5" transform="rotate(68.5 60.3 182.0)"/><ellipse class="leaf" style="--k:2" cx="39.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(89.0 39.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="29.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(109.5 29.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="30.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(130.0 30.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="42.4" cy="62.6" rx="5.2" ry="12.5" transform="rotate(150.5 42.4 62.6)"/><ellipse class="leaf" style="--k:0" cx="151.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(-48.0 151.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="179.7" cy="182.0" rx="5.2" ry="12.5" transform="rotate(-68.5 179.7 182.0)"/><ellipse class="leaf" style="--k:2" cx="200.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(-89.0 200.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="211.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(-109.5 211.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="210.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(-130.0 210.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="197.6" cy="62.6" rx="5.2" ry="12.5" transform="rotate(-150.5 197.6 62.6)"/></g><g class="sw sw1"><g transform="translate(120 108) scale(1.3)">
+<polygon class="bl" points="-4.5,-74 0,-92 4.5,-74 4.5,22 -4.5,22"/><polygon class="bl2" points="0,-92 4.5,-74 4.5,22 0,22"/>
+<rect class="gd" x="-21" y="21" width="42" height="7.5" rx="3.7"/><rect class="gr" x="-4.2" y="28" width="8.4" height="23" rx="2"/><circle class="gd" cx="0" cy="56" r="6.2"/></g></g><g class="sw sw2"><g transform="translate(120 108) scale(1.3)">
+<polygon class="bl" points="-4.5,-74 0,-92 4.5,-74 4.5,22 -4.5,22"/><polygon class="bl2" points="0,-92 4.5,-74 4.5,22 0,22"/>
+<rect class="gd" x="-21" y="21" width="42" height="7.5" rx="3.7"/><rect class="gr" x="-4.2" y="28" width="8.4" height="23" rx="2"/><circle class="gd" cx="0" cy="56" r="6.2"/></g></g><g class="shield"><g clip-path="url(#shc)"><rect x="77.0" y="50" width="17.2" height="124" fill="var(--r1)"/><rect x="94.2" y="50" width="17.2" height="124" fill="var(--r2)"/><rect x="111.4" y="50" width="17.2" height="124" fill="var(--r3)"/><rect x="128.6" y="50" width="17.2" height="124" fill="var(--r4)"/><rect x="145.8" y="50" width="17.2" height="124" fill="var(--r5)"/><rect class="shade" x="120" y="50" width="50" height="124"/><rect class="shine" x="60" y="40" width="26" height="150" transform="skewX(-18)"/></g><path class="rim" d="M120 58 L162 71 V108 C162 137 141 156 120 166 C99 156 78 137 78 108 V71 Z"/><text class="five" x="120" y="134" text-anchor="middle">5</text></g></svg>
+    <p class="eyebrow" id="today"></p>
+    <h1 class="hl" id="qlabel" data-en="Today's quiz">Dagens quiz</h1>
     <p class="meta" data-en="25 questions · five events · about 15 minutes">25 spørsmål · fem øvelser · ca. 15 minutter</p>
     <button class="go" id="startBtn" type="button" disabled data-en="Loading the quiz …">Henter quizen …</button>
     <p class="best" id="best"></p>
@@ -546,7 +570,7 @@ function end(){stopTimer();stage.textContent='';mode('end');const was=best();set
   const ul=el('ul','sum');ORDER.forEach((t,n)=>{let got=0,max=0;Q.forEach((q,k)=>{if(q.t===t){got+=S.res[k]||0;max+=QMAX[q.t]}});const li=el('li'),trk=el('div','trk'),f=el('i');f.style.width=(got/max*100)+'%';f.style.background='var(--r'+(n+1)+')';trk.appendChild(f);const em=el('em');em.append(stars(got,max),got+' / '+max);li.append(el('span','',LAB[t]),em,trk);ul.appendChild(li)});
   stage.appendChild(ul);
   if(p>=.6)setTimeout(()=>burst(innerWidth/2,innerHeight*.3,true),700);
-  const again=el('button','go',tt('Spill en gang til','Play again'));again.type='button';again.onclick=()=>{S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};const txt=['Femkamp'+(QLABEL?' · '+QLABEL:'')+': '+S.score+tt(' av ',' of ')+MAXP+tt(' poeng',' points')].concat(ORDER.map(t=>{const sc=roundScore(t),n=sc[0]/sc[1]>=.8?3:sc[0]/sc[1]>=.5?2:sc[0]>0?1:0;return '★'.repeat(n)+'☆'.repeat(3-n)+' '+LAB[t]+' '+sc[0]+'/'+sc[1]})).join('\n');
+  const again=el('button','go',tt('Spill en gang til','Play again'));again.type='button';again.onclick=()=>{S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};const txt=['Femkamp: '+S.score+tt(' av ',' of ')+MAXP+tt(' poeng',' points')].concat(ORDER.map(t=>{const sc=roundScore(t),n=sc[0]/sc[1]>=.8?3:sc[0]/sc[1]>=.5?2:sc[0]>0?1:0;return '★'.repeat(n)+'☆'.repeat(3-n)+' '+LAB[t]+' '+sc[0]+'/'+sc[1]})).join('\n');
   const sh=el('button','go line',tt('Kopier resultatet til vennene dine','Copy the result for your friends'));sh.type='button';sh.onclick=()=>{const done=ok=>{sh.textContent=ok?tt('Kopiert! Lim det inn i en chat','Copied! Paste it into a chat'):tt('Marker teksten under og kopier den','Select the text below and copy it');if(!ok&&!stage.querySelector('.share'))stage.insertBefore(el('p','share',txt),sh.nextSibling)};
     try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
   const hm=el('button','go line',tt('Til forsiden','Back to start'));hm.type='button';hm.onclick=home;stage.append(again,sh,hm)}
@@ -606,7 +630,7 @@ async function clanView(c){screen();const board=el('ol','board'),msg=el('p','msg
   const play=el('button','go',ready?tt('Spill dagens quiz','Play today\'s quiz'):tt('Henter quizen …','Loading the quiz …'));play.type='button';play.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};
   const all=el('button','link back',tt('‹ Klaner','‹ Clans'));all.type='button';all.onclick=clanHome;
   const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const r=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(r.error){msg.textContent=errText(r.error);return}clanHome()};
-  stage.append(el('p','eyebrow',tt('Klan','Clan')),el('h1','h1',c.name),code,el('span','lab',tt('Dagens poeng','Today\'s scores')+(QLABEL?' · '+QLABEL:'')),board,msg,play,all,lv);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
+  stage.append(el('p','eyebrow',tt('Klan','Clan')),el('h1','h1',c.name),code,el('span','lab',tt('Dagens poeng','Today\'s scores')),board,msg,play,all,lv);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
   const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if(m.error){board.textContent='';msg.textContent=errText(m.error);return}
   const ids=(m.data||[]).map(x=>x.user_id),sc=ids.length&&QUIZ_ID?await sb.from('scores').select('user_id,score,max').eq('quiz_id',QUIZ_ID).in('user_id',ids):{data:[]};
   const by={};(sc.data||[]).forEach(x=>{by[x.user_id]=x});
@@ -617,12 +641,15 @@ async function saveScore(line){if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textCont
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
 
+function mergeAlt(d,o){if(!d||!o||d.id!==o.id||!Array.isArray(o.questions)||o.questions.length!==d.questions.length)return;d.questions.forEach((q,i)=>{const p=o.questions[i];if(!p||p.t!==q.t)return;
+  if(q.t==='type'&&Array.isArray(p.a))q.a=q.a.concat(p.a.filter(x=>!q.a.includes(x)));
+  if((q.t==='top10'||q.t==='rare')&&p.a.length===q.a.length)q.a.forEach((x,k)=>{x.al=(x.al||[]).concat([p.a[k].name],p.a[k].al||[])})})}
 let ready=false;
-function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tt('Du er logget inn som ','You are signed in as ')+tagName(prof)+'.';if(cb)cb.textContent=tt('Åpne klanene mine','Open my clans')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};pickQuiz();const sb=$('startBtn'),ql=$('qlabel');if(ql&&QLABEL)ql.textContent=QLABEL;if(!sb)return;
+function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tt('Du er logget inn som ','You are signed in as ')+tagName(prof)+'.';if(cb)cb.textContent=tt('Åpne klanene mine','Open my clans')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};pickQuiz();const sb=$('startBtn'),td=$('today');if(td){let d='';try{d=new Date().toLocaleDateString(EN?'en-GB':'nb-NO',{weekday:'long',day:'numeric',month:'long'})}catch(e){}td.textContent=d}if(!sb)return;
   if(ready){sb.disabled=false;sb.textContent='Start'}
   sb.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}}
 function boot(d){wire();cloudInit();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
-  fetch(EN?'quiz.en.json':'quiz.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{useQuiz(data);ready=true;wire();
+  Promise.all([fetch(EN?'quiz.en.json':'quiz.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch(EN?'quiz.json':'quiz.en.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,alt])=>{mergeAlt(data,alt);useQuiz(data);ready=true;wire();
     if(d&&d.qid===QUIZ_ID&&typeof d.i==='number'&&d.i>=0){S={i:d.i,score:d.score|0,res:Array.isArray(d.res)?d.res:[],pick:d.pick||{}};show()}})
   .catch(()=>{const sb=$('startBtn');if(sb)sb.textContent=tt('Fikk ikke hentet quizen. Last siden på nytt.','Could not load the quiz. Reload the page.')})}
 const hot=window.claude&&window.claude.hot;
