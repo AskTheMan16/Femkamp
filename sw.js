@@ -1,5 +1,5 @@
 // Gjør at appen kan installeres og åpnes uten nett. Quizen og innlogging hentes alltid ferskt når nettet virker.
-const CACHE = 'femkamp-v33';
+const CACHE = 'femkamp-v34';
 const SHELL = ['./', 'index.html', 'config.js', 'quiz.json', 'quiz.en.json', 'manifest.webmanifest', 'medalje-180.png', 'medalje-192.png', 'medalje-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });

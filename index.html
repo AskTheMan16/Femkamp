@@ -605,7 +605,7 @@ const WORLD=new Set(WORLDNAMES.map(norm));
 function find(input,items,fuzzy,skip){const n=norm(input);if(!n)return -1;
   for(let k=0;k<items.length;k++)if(!(skip&&skip.has(k))&&items[k].al.some(x=>norm(x)===n))return k;
   if(!fuzzy||/^\d+$/.test(n)||WORLD.has(n))return -1;let best=-1,bd=9;
-  items.forEach((it,k)=>{if(skip&&skip.has(k))return;it.al.forEach(x=>{const m=norm(x),tol=m.length>=8?2:m.length>=4?1:0,d=lev(n,m);if(d<=tol&&d<bd){bd=d;best=k}})});
+  items.forEach((it,k)=>{if(it.x||(skip&&skip.has(k)))return;it.al.forEach(x=>{const m=norm(x),tol=m.length>=8?2:m.length>=4?1:0,d=lev(n,m);if(d<=tol&&d<bd){bd=d;best=k}})});
   return best}
 
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
@@ -657,7 +657,7 @@ function visual(v){if(!v)return null;const box=el('div','vis');
 /* ask for more */
 let ASK=null;
 try{if(window.claude&&window.claude.use)window.claude.use('sample').then(f=>{ASK=f||null;B.classList.toggle('has-ask',!!ASK)},()=>{})}catch(e){}
-function answerText(q){return q.t==='mc'||q.fl?q.o[q.a]:q.t==='type'?q.a[0]:q.a.map(x=>x.name).join(', ')}
+function answerText(q){return q.t==='mc'||q.fl?q.o[q.a]:q.t==='type'?q.a[0]:q.a.filter(x=>!x.x).slice(-25).map(x=>x.name).join(', ')}
 function askBox(q){const box=el('div','ask'),log=el('div','log'),chips=el('div','chips'),msgs=[];let busy=false;
   const ctx='Du er en engasjert og presis lærer i en norsk quiz. Svar på norsk bokmål, konkret og lettlest, på høyst 120 ord, i ren tekst uten markdown. Er du usikker på noe, si det.\n\nQuizspørsmål: '+q.q+'\nRiktig svar: '+answerText(q)+'\nForklaringen jeg fikk: '+q.x;
   async function go(text){text=String(text).trim();if(busy||!ASK||!text)return;busy=true;const out=el('div','ans',tt('Tenker …','Thinking …'));log.append(el('div','askq',text),out);out.scrollIntoView({block:'nearest',behavior:calm?'auto':'smooth'});
@@ -1190,7 +1190,7 @@ function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZ
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
 // Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
 // and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
-const JXV=28;
+const JXV=29;
 function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
   const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
 function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
@@ -1201,7 +1201,7 @@ function jxDaily(P0){JXD=[];const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+((
     for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;JXD.push(t+':'+idx[at]);qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}});
   return {id:'d'+n,label:'',questions:qs}}
 (function(){const _boot=boot,slot0=jxSlot();boot=function(d){const of=window.fetch.bind(window);window.fetch=(u,o)=>{const m=typeof u==='string'&&/^quiz(\.en)?\.json$/.exec(u);if(!m)return of(u,o);
-      return of(m[1]?'pool.en.json':'pool.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>{if(jxStale(P))return new Promise(()=>{});const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
+      return of(m[1]?'pool.en.json':'pool.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>jxXsLoad().then(X=>{try{jxXsApply(P,X)}catch(e){}return P})).then(P=>{if(jxStale(P))return new Promise(()=>{});const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
     return _boot(d)};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B.dataset.m==='home'&&jxSlot()!==slot0)location.reload()})})();
 
@@ -1260,6 +1260,13 @@ function jxFlag(q){stage.appendChild(el('p','jxflag',q.fl));const box=el('div','
 (function(){const _m=map;map=function(q){if(q.fl)return jxFlag(q);_m(q);
   try{const sv=stage.querySelector('svg.map'),M=MAPS[q.m],i=M.c.findIndex(c=>c.n===q.a),t=sv.querySelectorAll('path')[i],b=t.getBBox();
     if(Math.min(b.width,b.height)<18){const h=document.createElementNS('http://www.w3.org/2000/svg','circle');h.setAttribute('cx',b.x+b.width/2);h.setAttribute('cy',b.y+b.height/2);h.setAttribute('r',15);h.setAttribute('class','jxhit');h.setAttribute('style','fill:transparent;stroke:none;pointer-events:all');h.addEventListener('click',()=>t.dispatchEvent(new MouseEvent('click')));sv.appendChild(h)}}catch(e){}}})();
+
+/* xs.json: very long lists of extra accepted answers (place names, languages and so on). They count as rare (8) and must be spelled right. */
+var JXXS=null;
+function jxXsLoad(){if(!JXXS)JXXS=fetch('xs.json').then(r=>r.ok?r.json():null).catch(()=>null);return JXXS}
+function jxXsApply(P,X){if(!P||!X||P._xs||!P.rare)return P;P._xs=1;const en=tt(0,1)===1;[X.b,en?X.e:null].forEach(o=>{if(!o)return;for(const i in o){const q=P.rare[i];if(!q||q.enter||!q.a||!q.a.length)continue;const top=q.a.pop();o[i].forEach(n=>q.a.push({name:n,pts:8,al:[n],x:1}));q.a.push(top)}});return P}
+(function(){const _lp2=loadPool;loadPool=async function(){const P=await _lp2();try{jxXsApply(P,await jxXsLoad())}catch(e){}return P};
+  const _jd=jxDaily;let XS0=null;jxXsLoad().then(x=>{XS0=x});jxDaily=function(P0){try{if(XS0)jxXsApply(P0,XS0)}catch(e){}return _jd(P0)}})();
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
