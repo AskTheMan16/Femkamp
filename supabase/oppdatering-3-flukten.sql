@@ -1,22 +1,22 @@
 -- Femkamp, oppdatering 3: gjør rommene klare for Flukten.
--- Kjøres bare hvis du allerede har kjørt den første rom-oppdateringen (da finnes tabellen rooms fra før).
+-- Kjøres etter den første rom-oppdateringen. Den tåler å bli kjørt flere ganger.
 -- Lim hele teksten inn i en NY, tom spørring i Supabase > SQL Editor og trykk Run.
 
-alter table public.rooms add column kind text not null default 'quiz' check (kind in ('quiz', 'flukt'));
+alter table public.rooms add column if not exists kind text not null default 'quiz' check (kind in ('quiz', 'flukt'));
 
-alter table public.room_scores drop constraint room_scores_score_check;
-alter table public.room_scores drop constraint room_scores_max_check;
+alter table public.room_scores drop constraint if exists room_scores_score_check;
+alter table public.room_scores drop constraint if exists room_scores_max_check;
 alter table public.room_scores add constraint room_scores_score_check check (score between 0 and 100000);
 alter table public.room_scores add constraint room_scores_max_check check (max between 1 and 100000);
 
-drop policy room_scores_insert on public.room_scores;
+drop policy if exists room_scores_insert on public.room_scores;
 create policy room_scores_insert on public.room_scores for insert to authenticated
   with check (user_id = auth.uid() and public.in_room(room_id)
     and exists (select 1 from public.rooms where id = room_id
       and now() < expires_at + (case when kind = 'flukt' then interval '10 minutes' else interval '20 minutes' end)));
 
-drop function public.create_room(text);
-create function public.create_room(room_name text, room_kind text default 'quiz') returns public.rooms
+drop function if exists public.create_room(text);
+create or replace function public.create_room(room_name text, room_kind text default 'quiz') returns public.rooms
 language plpgsql security definer set search_path = public as $$
 declare r public.rooms; new_code text; tries int := 0;
 begin
