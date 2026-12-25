@@ -896,6 +896,8 @@ function settings(){screen();const msg=el('p','msg');stage.append(backBtn(),el('
 const FL={SUMMIT:3000,SECS:25,ROUNDS:6,PX:.5,PY:.18,GX:200,GY:150,
   MARKS:[[600,'Skoggrensa','Tree line'],[1200,'Steinura','The scree'],[1800,'Breen','The glacier'],[2400,'Ryggen','The ridge'],[3000,'Toppen','The summit']],
   TIER:{100:['Trygt valg','Safe pick'],200:['Godt svar','Good answer'],300:['Skarpt','Sharp'],400:['Sjeldent','Rare'],500:['Nesten ingen tar det','Hardly anyone says it']},
+  SKYB:[['#f2b48a','#fde7c8'],['#eaa37f','#fbe0c4'],['#d88f86','#f7d3b8'],['#b97a96','#f2c2a6'],['#8a6aa6','#eaa98f'],['#5a4f96','#e08f7a']],
+  SKYC:[['#9fb6c9','#e3ebf1'],['#93abc2','#dde6ee'],['#869fbb','#d5dfea'],['#7892b3','#ccd8e6'],['#6884ab','#c2d0e2'],['#5876a3','#b8c8de']],
   SKY:[['#8fc3e8','#dff0f7'],['#7db6e2','#e6eef2'],['#6aa2d8','#f1e6d6'],['#5687c6','#f5d3b0'],['#3f67ad','#f3b98c'],['#2b4a8f','#f0a273']]};
 const FLS=(()=>{let ctx=null,on=true;try{on=localStorage.getItem('femkamp.snd')!=='0'}catch(e){}
   const ac=()=>{if(!on)return null;try{if(!ctx)ctx=new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();return ctx}catch(e){return null}};
@@ -908,7 +910,7 @@ const FLS=(()=>{let ctx=null,on=true;try{on=localStorage.getItem('femkamp.snd')!
     fanfare:()=>[523,659,784,1047].forEach((f,i)=>{tone(f,f,.28,'triangle',.18,i*.11);tone(f*2,f*2,.2,'sine',.05,i*.11)}),
     sad:()=>{tone(392,392,.22,'triangle',.12);tone(311,300,.4,'triangle',.12,.2)}}})();
 
-function flScene(full,scale){const SCL=scale||1,ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',full?'70 6 260 560':'0 0 400 230');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('class','flscene');svg.setAttribute('role','img');svg.setAttribute('aria-label',tt('Geita på vei opp fjellsiden','The goat on its way up the mountainside'));
+function flScene(full,scale,seed){const SCL=scale||1,VR=Math.abs(seed|0)%4,ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox',full?'70 6 260 560':'0 0 400 230');svg.setAttribute('preserveAspectRatio','xMidYMid slice');svg.setAttribute('class','flscene');svg.setAttribute('role','img');svg.setAttribute('aria-label',tt('Geita på vei opp fjellsiden','The goat on its way up the mountainside'));
   const mk=(tag,at,par)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);(par||svg).appendChild(e);return e};
   const GX=FL.GX,GY=FL.GY,X=h=>GX+h*FL.PX,Y=h=>GY-Math.min(h,FL.SUMMIT)*FL.PY;let sd=11;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
   const defs=mk('defs',{}),grad=(id,at,stops)=>{const g=mk('linearGradient',Object.assign({id},at),defs);stops.forEach(([o,c,a])=>mk('stop',Object.assign({offset:o,'stop-color':c},a==null?{}:{'stop-opacity':a}),g));return g};
@@ -916,7 +918,7 @@ function flScene(full,scale){const SCL=scale||1,ns='http://www.w3.org/2000/svg',
   const th=Math.atan2(FL.PY,FL.PX),nx=Math.sin(th),ny=Math.cos(th);
   const SD=full?340:150;grad('flsh',{gradientUnits:'userSpaceOnUse',x1:GX,y1:GY,x2:GX+nx*SD,y2:GY+ny*SD},[[0,'#ffffff',.5],[5/SD,'#ffffff',.12],[18/SD,'#000000',0],[1,'#0b1d2c',.42]]);
   grad('flfar',{x1:0,y1:0,x2:0,y2:1},[[0,'#eef4fb'],[1,'#a9c3dd']]);grad('flfar2',{x1:0,y1:0,x2:0,y2:1},[[0,'#8fb2c9'],[1,'#6f9aa6']]);grad('flmid',{x1:0,y1:0,x2:0,y2:1},[[0,'#6fae8c'],[1,'#3f7d63']]);
-  grad('flgoat',{x1:0,y1:0,x2:0,y2:1},[[0,'#ffffff'],[1,'#d5dcec']]);grad('flhorn',{x1:0,y1:0,x2:1,y2:1},[[0,'#ffd76a'],[1,'#c98a00']]);grad('flscarf',{x1:0,y1:0,x2:0,y2:1},[[0,'#ff5a4d'],[1,'#b81224']]);
+  grad('flgoat',{x1:0,y1:0,x2:0,y2:1},[[0,'#ffffff'],[1,'#d5dcec']]);grad('flhorn',{x1:0,y1:0,x2:1,y2:1},[[0,'#ffd76a'],[1,'#c98a00']]);grad('flscarf',{x1:0,y1:0,x2:0,y2:1},[[0,['#ff5a4d','#4d8bff','#ffd34d','#b06cff'][VR]],[1,['#b81224','#1a3fb8','#d68f00','#5a1fb8'][VR]]]);
   const rg=mk('radialGradient',{id:'flsun'},defs);[[0,'#fff8d8',1],[.35,'#ffe9a0',.9],[1,'#ffe9a0',0]].forEach(([o,c,a])=>mk('stop',{offset:o,'stop-color':c,'stop-opacity':a},rg));
   const sym=(id,draw)=>{const s=mk('g',{id},defs);draw(s)};
   sym('flpine',s=>{mk('rect',{x:-1.2,y:-5,width:2.4,height:6,fill:'#5a3d2b'},s);[[9,-4,-13],[7.4,-10,-19],[5.6,-16,-25]].forEach(([w,b,t])=>{mk('polygon',{points:(-w)+','+b+' 0,'+t+' 0,'+b,fill:'#2f8f5a'},s);mk('polygon',{points:'0,'+b+' 0,'+t+' '+w+','+b,fill:'#1d6a44'},s)})});
@@ -955,7 +957,7 @@ function flScene(full,scale){const SCL=scale||1,ns='http://www.w3.org/2000/svg',
   const body=mk('g',{},G);mk('ellipse',{cx:0,cy:-14,rx:12.6,ry:7.8,fill:'url(#flgoat)',stroke:'#23283c','stroke-width':1.1},body);mk('path',{d:'M-8,-8.2 q2,3 4,0 q2,3 4,0 q2,3 4,0 q2,3 4,0',fill:'#eef1f8',stroke:'#23283c','stroke-width':.9,'stroke-linejoin':'round'},body);mk('path',{d:'M-6,-19.5 q3,-2 7,-1.5',fill:'none',stroke:'#fff','stroke-width':1.6,'stroke-linecap':'round',opacity:.9},body);
   [{x:-7.2,off:0},{x:8,off:Math.PI}].forEach(l=>legs.push(Object.assign(l,leg(0))));
   const neck=mk('g',{},G);mk('path',{d:'M6,-16 L12.500,-24 L16,-19 L11,-11Z',fill:'url(#flgoat)',stroke:'#23283c','stroke-width':1.1,'stroke-linejoin':'round'},neck);
-  const scarfT=mk('path',{fill:'url(#flscarf)',stroke:'#7d0c18','stroke-width':.6},neck);mk('path',{d:'M7.500,-17.500 L13.500,-13 L15,-16 L9.500,-20.500Z',fill:'url(#flscarf)',stroke:'#7d0c18','stroke-width':.6},neck);
+  const scarfT=mk('path',{fill:'url(#flscarf)',stroke:'#23283c','stroke-width':.6},neck);mk('path',{d:'M7.500,-17.500 L13.500,-13 L15,-16 L9.500,-20.500Z',fill:'url(#flscarf)',stroke:'#7d0c18','stroke-width':.6},neck);
   const head=mk('g',{},neck);mk('path',{d:'M10,-27 q-7,-9 -14,-5',fill:'none',stroke:'#23283c','stroke-width':3.6,'stroke-linecap':'round'},head);mk('path',{d:'M10,-27 q-7,-9 -14,-5',fill:'none',stroke:'url(#flhorn)','stroke-width':2.3,'stroke-linecap':'round'},head);
   mk('path',{d:'M12.500,-28 q-3,-10 -11,-9',fill:'none',stroke:'#23283c','stroke-width':3.6,'stroke-linecap':'round'},head);mk('path',{d:'M12.500,-28 q-3,-10 -11,-9',fill:'none',stroke:'url(#flhorn)','stroke-width':2.3,'stroke-linecap':'round'},head);
   const ear=mk('ellipse',{cx:8.5,cy:-25.500,rx:3.4,ry:1.7,fill:'#e9edf6',stroke:'#23283c','stroke-width':.9,transform:'rotate(-25 8.500 -25.500)'},head);
@@ -987,7 +989,7 @@ function flScene(full,scale){const SCL=scale||1,ns='http://www.w3.org/2000/svg',
   return {svg,start:kick,set:(h,ms)=>{if(!ms||calm){cur=from=to=h;dur=0}else{from=cur;to=h;t0=performance.now();dur=ms}kick();if(calm||!svg.isConnected)requestAnimationFrame(()=>{if(svg.isConnected&&!raf)frame(performance.now())})},
     onStep:f=>{onStep=f},joy:()=>{react='joy';rt=performance.now()/1000},nod:()=>{react='no';rt=performance.now()/1000},walk:()=>{},
     bubble:(text,cls)=>{if(!text){bub.setAttribute('class','bub');return}bt.textContent=text;const w=Math.min(250,text.length*6.6+24);br.setAttribute('x',-w/2);br.setAttribute('width',w);bub.setAttribute('class','bub on '+(cls||''))},
-    sky:(wrap,h)=>{const c=FL.SKY[Math.min(FL.SKY.length-1,Math.floor(h/600))];wrap.style.background='linear-gradient('+c[0]+','+c[1]+')'}}}
+    sky:(wrap,h)=>{const S2=[FL.SKY,FL.SKYB,FL.SKYC][VR%3],c=S2[Math.min(S2.length-1,Math.floor(h/600))];wrap.style.background='linear-gradient('+c[0]+','+c[1]+')'}}}
 
 async function fluktStart(room,msg){let pool;try{pool=await loadPool()}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
   const all=pool.rare.filter(q=>q.a.length>=4),rnd=rng(room.seed),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
@@ -995,13 +997,13 @@ async function fluktStart(room,msg){let pool;try{pool=await loadPool()}catch(e){
   PLAY={room};stopTimer();mode('flukt');stage.textContent='';
   const bk=el('button','go',tt('Start flukten','Start the escape'));bk.type='button';
   const rules=el('ul','flrules');[tt('Du er en fjellgeit på vei mot toppen på 3000 moh.','You are a mountain goat heading for the summit at 3,000 metres.'),tt('Seks spørsmål der mange svar er riktige. Du gir ett svar på hvert og har 25 sekunder.','Six questions with many right answers. You give one answer to each and have 25 seconds.'),tt('Jo sjeldnere svaret er, jo lenger klatrer du: fra 100 til 500 meter.','The rarer the answer, the further you climb: from 100 to 500 metres.'),tt('Feil svar koster ingenting. Prøv igjen til tiden er ute.','Wrong answers cost nothing. Try again until time runs out.'),tt('Den som kommer høyest i rommet, vinner.','Whoever gets highest in the room wins.')].forEach(t=>rules.appendChild(el('li','',t)));
-  const sc=flScene(),wrap=el('div','flwrap');sc.sky(wrap,0);wrap.appendChild(sc.svg);
+  const sc=flScene(false,1,room.seed),wrap=el('div','flwrap');sc.sky(wrap,0);wrap.appendChild(sc.svg);
   stage.append(wrap,el('p','eyebrow',tt('Rom · ','Room · ')+room.name),el('h1','h1',tt('Flukten','The Escape')),rules,bk);
   sc.set(0,0);bk.onclick=()=>{FLS.wake();FLS.pop();fluktRun(room,qs)}}
 
 function fluktRun(room,qs){let h=0,i=0,tEnd,tick=null,over=false,busy=false,shown=0,lastSec=99;const fmt=n=>n.toLocaleString(EN?'en-GB':'nb-NO');
   stage.textContent='';window.scrollTo(0,0);document.querySelectorAll('.flfull').forEach(x=>x.remove());
-  const sc=flScene(true),full=el('div','flfull'),flash=el('i','flflash'),stp=el('div','flstp'),pass=el('div','flpass'),top=el('div','fltop2'),hud=el('div','flhud flglass'),hg=el('b','','0'),hn=el('span'),dots=el('div','fldots'),qc=el('div','flq flglass'),sheet=el('div','flsheet flglass'),bar=el('div','flbar'),bf=el('i');bar.appendChild(bf);
+  const sc=flScene(true,1,room.seed),full=el('div','flfull'),flash=el('i','flflash'),stp=el('div','flstp'),pass=el('div','flpass'),top=el('div','fltop2'),hud=el('div','flhud flglass'),hg=el('b','','0'),hn=el('span'),dots=el('div','fldots'),qc=el('div','flq flglass'),sheet=el('div','flsheet flglass'),bar=el('div','flbar'),bf=el('i');bar.appendChild(bf);
   const hb=el('div','flh');hb.append(hg,el('small','',' moh'));qs.forEach(()=>dots.appendChild(el('i')));
   const snd=el('button','flsnd');snd.type='button';const sndSet=()=>{snd.textContent=FLS.on?tt('Lyd på','Sound on'):tt('Lyd av','Sound off');snd.classList.toggle('off',!FLS.on);snd.setAttribute('aria-pressed',String(FLS.on))};snd.onclick=()=>{FLS.toggle();sndSet();if(FLS.on)FLS.pop()};sndSet();
   const quit=el('button','flsnd','✕');quit.type='button';quit.setAttribute('aria-label',tt('Avslutt flukten','Leave the escape'));
@@ -1088,7 +1090,7 @@ function jxMedal(p){const s=jxEl('svg',{viewBox:'0 0 120 150',class:'jxmedal','a
 
 // ---- the "rare answer" round, played on the same mountain as The Escape ----
 const RXM={2:100,5:200,10:300,15:400,20:500},RXK=1.2;let RX=null;
-function rxBuild(n){const sc=flScene(true,RXK),full=el('div','flfull'),flash=el('i','flflash'),stp=el('div','flstp'),pass=el('div','flpass'),top=el('div','fltop2'),hud=el('div','flhud flglass'),hg=el('b','','0'),hn=el('span'),dots=el('div','fldots'),qc=el('div','flq flglass'),sheet=el('div','flsheet flglass'),bar=el('div','flbar'),bf=el('i');bar.appendChild(bf);
+function rxBuild(n){const sd=PLAY&&PLAY.room?PLAY.room.seed:[...String(QUIZ_ID)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7),sc=flScene(true,RXK,sd),full=el('div','flfull'),flash=el('i','flflash'),stp=el('div','flstp'),pass=el('div','flpass'),top=el('div','fltop2'),hud=el('div','flhud flglass'),hg=el('b','','0'),hn=el('span'),dots=el('div','fldots'),qc=el('div','flq flglass'),sheet=el('div','flsheet flglass'),bar=el('div','flbar'),bf=el('i');bar.appendChild(bf);
   const fmt=v=>v.toLocaleString(EN?'en-GB':'nb-NO'),marks=FL.MARKS.map(m=>[Math.round(m[0]/RXK),m[1],m[2]]),TOPH=marks[marks.length-1][0];
   const hb=el('div','flh');hb.append(hg,el('small','',' moh'));for(let k=0;k<n;k++)dots.appendChild(el('i'));
   const snd=el('button','flsnd');snd.type='button';const sndSet=()=>{snd.textContent=FLS.on?tt('Lyd på','Sound on'):tt('Lyd av','Sound off');snd.classList.toggle('off',!FLS.on);snd.setAttribute('aria-pressed',String(FLS.on))};snd.onclick=()=>{FLS.toggle();sndSet();if(FLS.on)FLS.pop()};sndSet();
