@@ -154,24 +154,44 @@ body[data-m="home"] .stage,body[data-m="menu"] .stage,body[data-m="end"] .stage{
 .kind.kq{border-color:var(--r1)}.kind.kq b{color:var(--r1)}
 .kind.kf{background:radial-gradient(130% 90% at 80% 0,#2a3060,#141729 75%);border-color:#141729;color:#fff}.kind.kf span,.kind.kf em{color:#b5bbd6}
 .kind:active{transform:translateY(4px);border-bottom-width:2px}
+button.tile{border:0;font:inherit;color:var(--ink);min-height:244px;padding:16px 12px 18px}
+button.tile.light{background:var(--surface);border:1px solid var(--line)}
+button.tile.dark{background:radial-gradient(130% 80% at 50% 0,#2a3060,#141729 72%);color:#fff}
+button.tile.dark .eyebrow{color:#b5bbd6}
+button.tile .ticon{width:76%;height:auto;margin:auto 0 4px;animation:shpop .5s .1s cubic-bezier(.2,1.5,.4,1) both}
+button.tile:nth-child(2) .ticon{animation-delay:.22s}
+button.tile .eyebrow,button.tile .tt{display:block}
+button.tile .pill{display:inline-block}
+.rlist{display:flex;flex-direction:column;gap:8px}
+.rrow{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.rrow .dot{width:12px;height:12px;border-radius:50%;background:var(--r1)}.rrow .dot.fl{background:#ffc83d}
+.rrow b{display:block;font-size:18px}.rrow small{display:block;color:var(--mute);font-size:14px}
+.rrow em{font-style:normal;font-weight:700;color:var(--good);font-variant-numeric:tabular-nums}
+.rrow.closed em{color:var(--mute);font-weight:400}
+.codein{font:800 34px/1 var(--disp)!important;letter-spacing:.2em;text-align:center;text-transform:uppercase}
+.stage>.ph{margin-bottom:-10px;margin-top:4px}
 body[data-m="flukt"] .stage{padding-top:14px}
-.flwrap{background:linear-gradient(#0f1430,#2b3566);border-radius:22px;overflow:hidden;color:#fff}
+.flwrap{background:linear-gradient(#0a1226,#1d2f55);border-radius:22px;overflow:hidden;color:#fff;transition:background 1s}
 .flwrap.sticky{position:sticky;top:8px;z-index:4;box-shadow:0 8px 20px rgba(10,12,30,.25)}
-.flscene{display:block;width:100%;height:auto;max-height:34vh}
-.flscene .st{fill:#fff;opacity:.7}.flscene .far{fill:#fff;opacity:.1}
-.flscene .mt{fill:#3c4878}.flscene .mt2{fill:#2c3660}.flscene .cap{fill:#eef0fa}
-.flscene .rt{fill:none;stroke:#eef0fa;stroke-width:1.4;stroke-dasharray:2 4;stroke-linecap:round;opacity:.7}
-.flscene .flag{fill:#ffc83d;stroke:#eef0fa;stroke-width:1}
-.flscene .mk{fill:#eef0fa}.flscene text{fill:#cfd5f2;font:700 8px var(--body)}
-.flscene .goat,.flscene .wolf{transition:transform .5s cubic-bezier(.3,1.3,.5,1)}
-.flscene .wolf{transition:transform .12s linear}
+.flscene{display:block;width:100%;height:auto;max-height:32vh}
+.flscene .stars{transition:opacity 1s}.flscene .stars circle{fill:#fff}
+.flscene .far{fill:#fff;opacity:.12}.flscene .side{fill:#2a3f5c}.flscene .peak{fill:#22344d}.flscene .shade{fill:#18263a}.flscene .snow{fill:#f3ecdf}
+.flscene .fore,.flscene .pine{fill:#0d1724}
+.flscene .tk{stroke:#f3ecdf;stroke-width:1.6;stroke-linecap:round}
+.flscene text{fill:#fff;font:700 9.5px var(--body);letter-spacing:.03em}
+.flscene .flag{fill:#d8232a;stroke:#f3ecdf;stroke-width:1.2}
+.flscene .goat{transition:transform .9s cubic-bezier(.3,1.25,.4,1)}
 .flscene .goat ellipse,.flscene .goat circle,.flscene .goat rect{fill:#fff}
 .flscene .goat .gh{fill:none;stroke:#ffc83d;stroke-width:1.8;stroke-linecap:round}.flscene .goat .gb{stroke:#fff;stroke-width:1.6;stroke-linecap:round}.flscene .goat .ge{fill:#141729!important}
-.flscene .wolf ellipse,.flscene .wolf rect,.flscene .wolf polygon{fill:#11142a}.flscene .wolf .wt{fill:none;stroke:#11142a;stroke-width:3;stroke-linecap:round}.flscene .wolf .we{fill:#ff5a4d}
-.flscene .goat.hop>g{animation:hop .45s}
-@keyframes hop{40%{transform:translateY(-9px)}}
+.flscene .goat.hop>g{animation:hop .5s}
+@keyframes hop{35%{transform:translateY(-12px)}70%{transform:translateY(0)}85%{transform:translateY(-3px)}}
+.flstamps{display:flex;flex-direction:column;gap:10px;align-items:flex-start}.flstamps:empty{display:none}
+.stamp{border:3px solid var(--good);color:var(--good);padding:5px 12px 4px;font:800 22px/1.1 var(--disp);text-transform:uppercase;letter-spacing:.03em;transform:rotate(-2.5deg);animation:stamp .32s cubic-bezier(.2,1.3,.4,1) both;border-radius:4px}
+.stamp small{display:block;font:700 15px/1.3 var(--body);text-transform:none;letter-spacing:0}
+@keyframes stamp{from{transform:rotate(-2.5deg) scale(2.2);opacity:0}}
 .flhud{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:baseline;padding:8px 16px 10px}
-.flhud b{font:800 30px/1 var(--disp);font-variant-numeric:tabular-nums}
+.flhud b{font:800 34px/1 var(--disp);font-variant-numeric:tabular-nums}
+.flhud small{font-size:15px;font-weight:700;color:#cfd5f2}
 .flhud span{font-size:14px;color:#cfd5f2;text-align:right;font-variant-numeric:tabular-nums}
 .flhud em{grid-column:1/-1;font-style:normal;font-size:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#cfd5f2}
 .flbar{height:6px;background:rgba(255,255,255,.18)}.flbar i{display:block;height:100%;width:100%;background:#ffc83d}.flbar.low i{background:#ff5a4d}
@@ -179,9 +199,6 @@ body[data-m="flukt"] .stage{padding-top:14px}
 .flbody .q{margin-top:0}
 .flbody .total{font-size:64px}
 .flinfo{font-size:16px;color:var(--mute);margin-top:-6px}.flinfo.good{color:var(--good);font-weight:700}.flinfo.bad{color:var(--bad);font-weight:700}
-.flgot{display:flex;flex-wrap:wrap;gap:8px}.flgot:empty{display:none}
-.flgot span{background:var(--surface);border:1px solid var(--good);color:var(--good);border-radius:12px;padding:6px 10px;font-weight:700;font-size:15px;animation:pop .3s}
-.flgot b{margin-left:8px;font-variant-numeric:tabular-nums}
 .flrules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.4}
 .fhead{display:flex;align-items:center;gap:14px}
 #clanTop:empty,#clanBottom:empty{display:none}
@@ -735,27 +752,45 @@ async function renderClan(){const my=++clanRun,top=$('clanTop'),box=$('clanBox')
 
 /* rooms: a one-hour contest with its own quiz */
 const minsLeft=r=>Math.ceil((new Date(r.expires_at).getTime()-Date.now())/60000);
+function svgIcon(cls,vb,parts){const ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox',vb);sv.setAttribute('class',cls);sv.setAttribute('aria-hidden','true');parts.forEach(([t,a])=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e)});return sv}
+const ICON={
+  host:()=>svgIcon('ticon','0 0 120 100',[['polygon',{points:'18,78 18,34 40,54 60,22 80,54 102,34 102,78',fill:'#ffc83d'}],['rect',{x:18,y:82,width:84,height:9,rx:4,fill:'#ffc83d'}],['circle',{cx:18,cy:32,r:6,fill:'#ffe08a'}],['circle',{cx:60,cy:20,r:6,fill:'#ffe08a'}],['circle',{cx:102,cy:32,r:6,fill:'#ffe08a'}]]),
+  join:()=>svgIcon('ticon','0 0 120 100',[['rect',{x:12,y:28,width:96,height:48,rx:12,fill:'var(--r1)'}],['circle',{cx:12,cy:52,r:8,fill:'var(--surface)'}],['circle',{cx:108,cy:52,r:8,fill:'var(--surface)'}]].concat([32,46,60,74,88].map(x=>['circle',{cx:x,cy:52,r:4.5,fill:'var(--on)'}]))),
+  quiz:()=>svgIcon('ticon','0 0 120 100',[['path',{d:'M60 8 L98 20 V52 C98 76 80 90 60 96 C40 90 22 76 22 52 V20 Z',fill:'var(--r3)'}],['path',{d:'M22 20 L37.200 15.200 V83 C28 75 22 65 22 52 Z',fill:'var(--r1)'}],['path',{d:'M37.200 15.200 L52.400 10.400 V93.500 C46.500 91 41.500 87.500 37.200 83 Z',fill:'var(--r2)'}],['path',{d:'M67.600 10.400 L82.800 15.200 V83 C78.500 87.500 73.500 91 67.600 93.500 Z',fill:'var(--r4)'}],['path',{d:'M82.800 15.200 L98 20 V52 C98 65 92 75 82.800 83 Z',fill:'var(--r5)'}],['path',{d:'M60 8 L98 20 V52 C98 76 80 90 60 96 C40 90 22 76 22 52 V20 Z',fill:'none',stroke:'#ffc83d','stroke-width':5,'stroke-linejoin':'round'}]]),
+  flukt:()=>svgIcon('ticon','0 0 120 100',[['polygon',{points:'4,96 74,14 116,96',fill:'#3c4878'}],['polygon',{points:'74,14 60,30 68,29 74,36 80,28 88,32',fill:'#eef0fa'}],['ellipse',{cx:46,cy:66,rx:11,ry:7,fill:'#fff'}],['circle',{cx:57,cy:59,r:5,fill:'#fff'}],['rect',{x:38,y:70,width:2.600,height:9,fill:'#fff'}],['rect',{x:43,y:70,width:2.600,height:9,fill:'#fff'}],['rect',{x:48.500,y:70,width:2.600,height:9,fill:'#fff'}],['rect',{x:53,y:70,width:2.600,height:9,fill:'#fff'}],['path',{d:'M56 55 q-5 -8 -11 -5 M59 54 q-1 -9 -8 -9',fill:'none',stroke:'#ffc83d','stroke-width':2.200,'stroke-linecap':'round'}]])};
+function bigTile(cls,icon,eyebrow,title,pill,fn){const t=el('button','tile '+cls);t.type='button';t.append(icon,el('span','eyebrow',eyebrow),el('span','tt',title),el('span','pill '+(cls.indexOf('dark')>=0?'gold':'blue'),pill));t.onclick=fn;return t}
+
 async function roomHome(){screen();const title=tt('Spill mot venner','Play against friends');
   if(!cloudOn()||!sb){stage.append(backBtn(),el('h1','h1',title),el('p','lead',tt('Rom er ikke slått på i denne utgaven.','Rooms are not switched on in this edition.')));return}
   if(!me)return authScreen(false);
+  const pre=new URLSearchParams(location.search).get('rom')||'';if(pre&&!roomHome.used){roomHome.used=true;return roomJoin(pre)}
   const head=el('div','fhead'),txt=el('div');txt.append(el('h1','h1',title),el('p','fsub',tt('Du er ','You are ')+tagName(prof)));head.append(peopleIcon('ficon'),txt);
-  const msg=el('p','msg'),pre=new URLSearchParams(location.search).get('rom')||'';
-  const ph=panel(tt('Host et rom','Host a room')),hf=el('form','row'),hi=el('input');hi.id='room-name';hi.placeholder=tt('Navn på rommet','Name of the room');hi.maxLength=24;hi.autocomplete='off';hi.setAttribute('aria-label',tt('Navn på rommet','Name of the room'));
-  const hb=el('button','',tt('Host rom','Host room'));hb.type='submit';hf.append(hi,hb);ph.append(el('p','hint',tt('Gi rommet et navn. Etterpå velger du spill og får en kode til vennene dine.','Give the room a name. Then you choose the game and get a code for your friends.')),hf);
-  hf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const nm=hi.value.trim();if(nm.length<2){msg.textContent=tt('Rommet må ha et navn på minst to tegn.','The room needs a name of at least two characters.');return}chooseKind(nm)};
-  const pj=panel(tt('Bli med i et rom','Join a room')),jf=el('form','row'),ji=el('input');ji.id='room-code';ji.placeholder=tt('Romkode','Room code');ji.autocapitalize='characters';ji.autocomplete='off';ji.maxLength=6;ji.value=pre.toUpperCase().slice(0,6);ji.setAttribute('aria-label',tt('Romkode','Room code'));
-  const jb=el('button','',tt('Bli med','Join'));jb.type='submit';jf.append(ji,jb);pj.append(el('p','hint',tt('Skriv koden du har fått av den som hoster.','Type the code you got from the host.')),jf);
-  jf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const q=await sb.rpc('join_room',{room_code:ji.value.trim()});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
-  const mine=panel(tt('Rommene dine','Your rooms')),list=el('div','clist');mine.appendChild(list);
-  const out=el('button','link',tt('Logg ut','Sign out'));out.type='button';out.onclick=async()=>{await sb.auth.signOut();me=null;prof=null;home()};
-  stage.append(backBtn(),head,ph,pj,msg,mine,out);list.appendChild(el('p','hint',tt('Henter rommene dine …','Loading your rooms …')));
-  const r=await sb.from('room_players').select('room_id,rooms(id,name,code,seed,kind,created_at,expires_at)').eq('user_id',me.id);list.textContent='';
+  const tiles=el('div','tiles');tiles.append(bigTile('dark',ICON.host(),tt('Du bestemmer','You decide'),tt('Host et rom','Host a room'),tt('Lag rom','Create'),roomHost),bigTile('light',ICON.join(),tt('Har du en kode?','Got a code?'),tt('Bli med i et rom','Join a room'),tt('Skriv kode','Enter code'),()=>roomJoin('')));
+  const mine=el('div','rlist'),lab=el('h2','ph',tt('Rommene dine','Your rooms'));
+  stage.append(backBtn(),head,tiles,lab,mine);mine.appendChild(el('p','hint',tt('Henter rommene dine …','Loading your rooms …')));
+  const r=await sb.from('room_players').select('room_id,rooms(id,name,code,seed,kind,created_at,expires_at)').eq('user_id',me.id);mine.textContent='';
   const rs=((r.data||[]).map(x=>x.rooms).filter(Boolean)).filter(x=>Date.now()-new Date(x.expires_at).getTime()<86400000).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  if(!rs.length){list.appendChild(el('p','hint',tt('Ingen rom ennå.','No rooms yet.')));return}
-  rs.forEach(x=>{const b=el('button'),ml=minsLeft(x);b.type='button';b.append(el('span','',x.name+(x.kind==='flukt'?tt(' · Flukten',' · The Escape'):'')),el('small','',ml>0?ml+' min':tt('Stengt','Closed')));b.onclick=()=>roomView(x);list.appendChild(b)})}
+  if(!rs.length){mine.appendChild(el('p','hint',tt('Du har ingen rom ennå. Host et rom, eller bli med i et med kode.','You have no rooms yet. Host one, or join one with a code.')));return}
+  rs.forEach(x=>{const b=el('button','rrow'+(minsLeft(x)>0?'':' closed')),ml=minsLeft(x),tx=el('span');b.type='button';tx.append(el('b','',x.name),el('small','',x.kind==='flukt'?tt('Flukten','The Escape'):tt('Vanlig quiz','Regular quiz')));
+    b.append(el('i',x.kind==='flukt'?'dot fl':'dot'),tx,el('em','',ml>0?ml+' min':tt('Stengt','Closed')));b.onclick=()=>roomView(x);mine.appendChild(b)})}
+
+function roomHost(){screen();const msg=el('p','msg'),bk=el('button','link back',tt('‹ Spill mot venner','‹ Play against friends'));bk.type='button';bk.onclick=roomHome;
+  const [lab,inp]=field(tt('Navn på rommet','Name of the room'),'room-name','text','off',tt('f.eks. Julekveld','e.g. Game night'));inp.maxLength=24;const form=el('div','form');form.appendChild(lab);
+  const make=async kind=>{msg.textContent='';const nm=inp.value.trim();if(nm.length<2){msg.textContent=tt('Gi rommet et navn på minst to tegn først.','Give the room a name of at least two characters first.');inp.focus();return}
+    const q=await sb.rpc('create_room',{room_name:nm,room_kind:kind});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
+  const tiles=el('div','tiles');tiles.append(bigTile('light kq',ICON.quiz(),tt('Åpent i 1 time','Open for 1 hour'),tt('Vanlig quiz','Regular quiz'),tt('Velg','Choose'),()=>make('quiz')),bigTile('dark kf',ICON.flukt(),tt('Åpent i 15 minutter','Open for 15 minutes'),tt('Flukten','The Escape'),tt('Velg','Choose'),()=>make('flukt')));
+  const info=el('ul','flrules');[tt('Vanlig quiz: 25 spørsmål i fem runder med egne spørsmål. Best poengsum vinner.','Regular quiz: 25 questions in five rounds with their own questions. The best score wins.'),tt('Flukten: du er en fjellgeit på vei mot toppen. Åtte spørsmål med 25 sekunder på hvert. Sjeldne svar gir lange hopp, og den som kommer høyest, vinner.','The Escape: you are a mountain goat heading for the summit. Eight questions with 25 seconds each. Rare answers give long leaps, and whoever gets highest wins.')].forEach(t=>info.appendChild(el('li','',t)));
+  stage.append(bk,el('h1','h1',tt('Host et rom','Host a room')),form,el('h2','ph',tt('Velg spill','Choose the game')),tiles,msg,info)}
+function chooseKind(){return roomHost()}
+
+function roomJoin(pre){screen();const msg=el('p','msg'),bk=el('button','link back',tt('‹ Spill mot venner','‹ Play against friends'));bk.type='button';bk.onclick=roomHome;
+  const f=el('form','form'),[lab,ji]=field(tt('Romkode','Room code'),'room-code','text','off','K7M2QX');ji.maxLength=6;ji.autocapitalize='characters';ji.className='codein';ji.value=String(pre||'').toUpperCase().slice(0,6);
+  const go=el('button','go rc',tt('Bli med','Join'));go.type='submit';f.append(lab,msg,go);
+  f.onsubmit=async e=>{e.preventDefault();msg.textContent='';const q=await sb.rpc('join_room',{room_code:ji.value.trim()});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
+  stage.append(bk,el('h1','h1',tt('Bli med i et rom','Join a room')),el('p','lead',tt('Skriv koden på seks tegn som du har fått av den som hoster.','Type the six-character code you got from the host.')),f)}
 
 async function roomView(room){screen();PLAY=null;const board=el('ol','board'),msg=el('p','msg'),st=el('p','rstat');
-  const bk=el('button','link back',tt('‹ Rom','‹ Rooms'));bk.type='button';bk.onclick=roomHome;
+  const bk=el('button','link back',tt('‹ Spill mot venner','‹ Play against friends'));bk.type='button';bk.onclick=roomHome;
   const ps=panel(tt('Poengtavle','Score board'));ps.appendChild(board);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
   const fl=room.kind==='flukt',play=el('button','go',fl?tt('Spill Flukten','Play The Escape'):tt('Spill rommets quiz','Play the room quiz'));play.type='button';play.hidden=true;play.onclick=()=>fl?fluktStart(room,msg):playRoom(room,msg);
   const url=location.origin+location.pathname+'?rom='+room.code,inv=tt('Bli med i rommet «','Join my room «')+room.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+room.code+')';
@@ -800,65 +835,61 @@ function settings(){screen();const msg=el('p','msg');stage.append(backBtn(),el('
   const out=el('button','link',tt('Logg ut','Sign out'));out.type='button';out.onclick=async()=>{await sb.auth.signOut();me=null;prof=null;home()};
   stage.append(pu,pp,msg,pl,out)}
 
-function chooseKind(name){screen();const msg=el('p','msg');const bk=el('button','link back',tt('‹ Rom','‹ Rooms'));bk.type='button';bk.onclick=roomHome;
-  const mk=(kind,title,time,text,cls)=>{const b=el('button','kind '+cls);b.type='button';b.append(el('b','',title),el('em','',time),el('span','',text));
-    b.onclick=async()=>{msg.textContent='';const q=await sb.rpc('create_room',{room_name:name,room_kind:kind});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};return b};
-  stage.append(bk,el('p','eyebrow',tt('Host et rom','Host a room')),el('h1','h1',name),el('p','lead',tt('Hva skal dere spille?','What do you want to play?')),
-    mk('quiz',tt('Vanlig quiz','Regular quiz'),tt('Åpent i 1 time','Open for 1 hour'),tt('25 spørsmål i fem runder, som dagens quiz, men med egne spørsmål. Best poengsum vinner.','25 questions in five rounds, like today\'s quiz but with its own questions. The best score wins.'),'kq'),
-    mk('flukt',tt('Flukten','The Escape'),tt('Åpent i 15 minutter','Open for 15 minutes'),tt('Du er en fjellgeit med ulven i hælene. Sjeldne svar gir lange hopp oppover fjellet. Den som kommer høyest, vinner.','You are a mountain goat with the wolf at your heels. Rare answers give long leaps up the mountain. Whoever gets highest wins.'),'kf'),msg)}
-
-/* Flukten: a mountain goat flees up the mountain. Rare answers give long leaps; the wolf climbs while the clock runs. */
-const FL={SUMMIT:2000,START:250,WOLF:7,STEP:8,SLIP:30,SECS:30,ROUNDS:8,MAXANS:3,
-  ROUTE:[[26,206],[150,184],[66,158],[206,134],[104,108],[244,84],[162,58],[268,24]]};
-function flPos(h){const P=FL.ROUTE,seg=[];let tot=0;for(let i=1;i<P.length;i++){const l=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);seg.push(l);tot+=l}
-  let d=Math.max(0,Math.min(1,h/FL.SUMMIT))*tot;for(let i=0;i<seg.length;i++){if(d<=seg[i]||i===seg.length-1){const k=Math.min(1,d/seg[i]);return [P[i][0]+(P[i+1][0]-P[i][0])*k,P[i][1]+(P[i+1][1]-P[i][1])*k,P[i+1][0]>=P[i][0]?1:-1]}d-=seg[i]}}
-function flScene(){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 300 216');svg.setAttribute('class','flscene');svg.setAttribute('role','img');svg.setAttribute('aria-label',tt('Fjellet med geita og ulven','The mountain with the goat and the wolf'));
+/* Flukten: a mountain goat climbs the mountain. Rare answers give long leaps. 25 seconds per question, no penalties. */
+const FL={SUMMIT:3000,STEP:8,SECS:25,ROUNDS:8,MAXANS:3,A:[46,196],B:[214,30],
+  MARKS:[[600,'Skoggrensa','Tree line'],[1200,'Steinura','The scree'],[1800,'Breen','The glacier'],[2400,'Ryggen','The ridge'],[3000,'Toppen','The summit']],
+  SKY:[['#0a1226','#1d2f55'],['#101a38','#33497a'],['#20244f','#66578c'],['#37376f','#c27e6c'],['#57508a','#eaa05c'],['#4f93c0','#f3d3a0']]};
+const flPos=h=>{const k=Math.max(0,Math.min(1,h/FL.SUMMIT));return [FL.A[0]+(FL.B[0]-FL.A[0])*k,FL.A[1]+(FL.B[1]-FL.A[1])*k]};
+function flScene(){const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 400 210');svg.setAttribute('class','flscene');svg.setAttribute('role','img');svg.setAttribute('aria-label',tt('Fjellet med geita på vei opp','The mountain with the goat on its way up'));
   const mk=(tag,at,par)=>{const e=document.createElementNS(ns,tag);for(const k in at)e.setAttribute(k,at[k]);(par||svg).appendChild(e);return e};
-  [[24,22],[70,40],[120,16],[196,30],[20,84],[282,60],[150,44]].forEach(([x,y],i)=>mk('circle',{class:'st',cx:x,cy:y,r:i%2?1:1.5}));
-  mk('polygon',{class:'far',points:'0,150 40,112 84,138 130,96 0,216'});mk('polygon',{class:'far',points:'300,120 250,150 300,216'});
-  mk('polygon',{class:'mt',points:'-10,216 268,18 330,216'});mk('polygon',{class:'mt2',points:'268,18 330,216 286,216 276,110'});mk('polygon',{class:'cap',points:'268,18 236,42 250,40 262,52 272,40 282,48 280,34'});
-  mk('polyline',{class:'rt',points:FL.ROUTE.map(p=>p.join(',')).join(' ')});mk('path',{class:'flag',d:'M268,24 V6 l11,4 l-11,4'});
-  [500,1000,1500].forEach(h=>{const p=flPos(h);mk('circle',{class:'mk',cx:p[0],cy:p[1],r:2.2});const t=mk('text',{x:p[0]+(p[2]>0?-6:6),y:p[1]-5,'text-anchor':p[2]>0?'end':'start'});t.textContent=h});
-  const wolf=mk('g',{class:'wolf'}),wi=mk('g',{},wolf);mk('path',{d:'M-11 -8 q-8 -3 -9 5',class:'wt'},wi);mk('ellipse',{cx:0,cy:-9,rx:11,ry:5},wi);[-8,-3,3,7].forEach(x=>mk('rect',{x,y:-6,width:2.4,height:6.5},wi));mk('polygon',{points:'7,-15 19,-11 8,-6'},wi);mk('polygon',{points:'7,-15 8,-21 11,-15'},wi);mk('circle',{cx:12,cy:-12,r:.9,class:'we'},wi);
+  const stars=mk('g',{class:'stars'});[[22,18],[61,40],[98,12],[131,52],[254,16],[289,44],[322,10],[356,34],[384,62],[36,70],[310,78],[12,48],[372,14],[150,24]].forEach(([x,y],i)=>mk('circle',{cx:x,cy:y,r:i%3?0.9:1.4},stars));
+  mk('polygon',{class:'far',points:'0,156 40,116 78,140 118,104 150,130 400,206 0,206'});mk('polygon',{class:'far',points:'250,206 300,112 352,150 400,118 400,206'});
+  mk('polygon',{class:'side',points:'226,206 316,100 400,180 400,206'});mk('polygon',{class:'peak',points:'34,206 214,26 388,206'});mk('polygon',{class:'shade',points:'214,26 388,206 252,206 230,126 242,90'});
+  mk('polygon',{class:'snow',points:'214,26 184,58 198,54 209,67 221,53 232,64 245,59'});mk('polygon',{class:'fore',points:'0,206 0,180 58,170 110,190 400,196 400,210 0,210'});
+  [[6,184],[18,181],[30,178],[300,196],[318,197],[336,197],[354,198],[372,198],[388,198]].forEach(([x,y])=>mk('polygon',{class:'pine',points:x+','+y+' '+(x+5)+','+(y-15)+' '+(x+10)+','+y}));
+  FL.MARKS.slice(0,4).forEach(([h,no,en])=>{const p=flPos(h);mk('line',{class:'tk',x1:p[0]-3,y1:p[1],x2:p[0]+9,y2:p[1]});const t=mk('text',{x:p[0]+14,y:p[1]+3.5});t.textContent=tt(no,en)+' '+h});
+  mk('path',{class:'flag',d:'M214,28 V8 l12,4.500 l-12,4.500'});const tt2=mk('text',{x:230,y:15});tt2.textContent=tt('Toppen 3000','Summit 3000');
   const goat=mk('g',{class:'goat'}),gi=mk('g',{},goat);[-7,-2.5,2,6].forEach(x=>mk('rect',{x,y:-7,width:2.2,height:7.5},gi));mk('ellipse',{cx:0,cy:-11,rx:9.5,ry:6},gi);mk('circle',{cx:9,cy:-17,r:4.4},gi);mk('path',{d:'M8 -20 q-4 -7 -9 -4 M10.5 -21 q-1 -8 -7 -8',class:'gh'},gi);mk('path',{d:'M10.5 -13 l.8 4.5',class:'gb'},gi);mk('circle',{cx:10.6,cy:-17.6,r:.9,class:'ge'},gi);
-  const put=(g,h)=>{const p=flPos(h);g.style.transform='translate('+p[0].toFixed(1)+'px,'+p[1].toFixed(1)+'px)';g.firstChild.setAttribute('transform','scale('+p[2]+' 1)')};
-  return {svg,goat:h=>put(goat,h),wolf:h=>put(wolf,h),hop:()=>{goat.classList.remove('hop');void goat.getBoundingClientRect();goat.classList.add('hop')}}}
+  return {svg,goat:h=>{const p=flPos(h);goat.style.transform='translate('+(p[0]+2).toFixed(1)+'px,'+(p[1]+1).toFixed(1)+'px) rotate(-22deg)'},hop:()=>{goat.classList.remove('hop');void goat.getBoundingClientRect();goat.classList.add('hop')},
+    sky:(wrap,h)=>{const k=Math.min(FL.SKY.length-1,Math.floor(h/600)),c=FL.SKY[k];wrap.style.background='linear-gradient('+c[0]+','+c[1]+')';stars.style.opacity=k>=4?'.15':k>=3?'.45':'.8'}}}
 
 async function fluktStart(room,msg){let pool;try{pool=await loadPool()}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
   const all=[];pool.rare.forEach(q=>all.push(q));pool.top10.forEach(q=>all.push(q));const rnd=rng(room.seed),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
   const qs=idx.slice(0,FL.ROUNDS).map(i=>{const q=JSON.parse(JSON.stringify(all[i]));q.a.forEach(x=>{x.al=[x.name].concat((x.al||[]).filter(a=>a!==x.name));x.m=(q.t==='rare'?(RP[x.pts]||2):8)*FL.STEP});return q});
   PLAY={room};stopTimer();mode('flukt');stage.textContent='';
   const bk=el('button','go',tt('Start flukten','Start the escape'));bk.type='button';
-  const rules=el('ul','flrules');[tt('Du får åtte spørsmål der mange svar er riktige. Gi opptil tre svar på hvert.','You get eight questions with many right answers. Give up to three answers to each.'),tt('Sjeldne svar gir lange hopp, vanlige svar gir korte.','Rare answers give long leaps, common answers give short ones.'),tt('Ulven klatrer hele tiden mens klokka går. Trykk «Videre» når du vil stoppe klokka.','The wolf climbs all the time while the clock runs. Press “Move on” when you want to stop the clock.'),tt('Feil svar får geita til å skli 30 meter ned.','A wrong answer makes the goat slip 30 metres down.'),tt('Tar ulven deg igjen, er flukten over. Toppen ligger på 2000 moh.','If the wolf catches you, the escape is over. The summit is at 2,000 metres.')].forEach(t=>rules.appendChild(el('li','',t)));
-  const sc=flScene();sc.goat(FL.START);sc.wolf(0);const wrap=el('div','flwrap');wrap.appendChild(sc.svg);
+  const rules=el('ul','flrules');[tt('Du er en fjellgeit på vei mot toppen på 3000 moh.','You are a mountain goat heading for the summit at 3,000 metres.'),tt('Åtte spørsmål der mange svar er riktige. Du har 25 sekunder og kan gi opptil tre svar på hvert.','Eight questions with many right answers. You have 25 seconds and can give up to three answers to each.'),tt('Sjeldne svar gir lange hopp, vanlige svar gir korte. Feil svar koster ingenting.','Rare answers give long leaps, common answers give short ones. Wrong answers cost nothing.'),tt('Den som kommer høyest i rommet, vinner.','Whoever gets highest in the room wins.')].forEach(t=>rules.appendChild(el('li','',t)));
+  const sc=flScene(),wrap=el('div','flwrap');sc.goat(0);sc.sky(wrap,0);wrap.appendChild(sc.svg);
   stage.append(wrap,el('p','eyebrow',tt('Rom · ','Room · ')+room.name),el('h1','h1',tt('Flukten','The Escape')),rules,bk);
   bk.onclick=()=>fluktRun(room,qs)}
 
-function fluktRun(room,qs){let h=FL.START,w=0,i=0,used,count,tEnd,tick=null,over=false;const given=[];
-  stage.textContent='';window.scrollTo(0,0);const sc=flScene(),wrap=el('div','flwrap sticky'),hud=el('div','flhud'),hg=el('b'),hw=el('span'),hc=el('em'),bar=el('div','flbar'),bf=el('i');bar.appendChild(bf);hud.append(hg,hw,hc);wrap.append(sc.svg,hud,bar);
-  const body=el('div','flbody');stage.append(wrap,body);
-  const draw=()=>{sc.goat(h);sc.wolf(w);hg.textContent=Math.round(h)+' moh';hw.textContent=tt('Ulven ','Wolf ')+Math.round(w)+tt(' · forsprang ',' · lead ')+Math.max(0,Math.round(h-w))+' m'};
+function fluktRun(room,qs){let h=0,i=0,used,count,tEnd,tick=null,over=false;
+  stage.textContent='';window.scrollTo(0,0);const sc=flScene(),wrap=el('div','flwrap sticky'),hud=el('div','flhud'),hg=el('b','','0'),hn=el('span'),hc=el('em'),bar=el('div','flbar'),bf=el('i');bar.appendChild(bf);const hb=el('div');hb.append(hg,el('small','',' moh'));hud.append(hb,hn,hc);wrap.append(sc.svg,hud,bar);
+  const body=el('div','flbody');stage.append(wrap,body);let shown=0;
+  const draw=()=>{sc.goat(h);sc.sky(wrap,h);const from=shown,to=Math.round(h);shown=to;if(calm||from===to)hg.textContent=to;else{const t0=performance.now();(function fr(now){const k=Math.min(1,(now-t0)/500);hg.textContent=Math.round(from+(to-from)*k);if(k<1&&shown===to)requestAnimationFrame(fr)})(t0)}
+    const nx=FL.MARKS.find(m=>m[0]>h);hn.textContent=nx?tt('Neste: ','Next: ')+tt(nx[1],nx[2])+' '+nx[0]:tt('Toppen!','The summit!')};
   const stop=()=>{if(tick){clearInterval(tick);tick=null}};
   function round(){const q=qs[i];used=new Set();count=0;body.textContent='';hc.textContent=tt('Spørsmål ','Question ')+(i+1)+tt(' av ',' of ')+qs.length;
     const f=el('form','row'),inp=el('input'),ok=el('button','',tt('Hopp','Leap'));inp.id='fl-ans';inp.type='text';inp.autocomplete='off';inp.autocapitalize='off';inp.spellcheck=false;inp.setAttribute('autocorrect','off');inp.placeholder=tt('Skriv et svar','Type an answer');inp.setAttribute('aria-label',tt('Svaret ditt','Your answer'));ok.type='submit';f.append(inp,ok);
-    const info=el('p','flinfo',tt('Opptil tre svar. Sjeldne svar gir lengst hopp.','Up to three answers. Rare answers leap furthest.')),got=el('div','flgot'),on=el('button','go line',tt('Videre (stopper klokka)','Move on (stops the clock)'));on.type='button';on.onclick=()=>endRound(false);
-    body.append(el('h2','q',q.q),f,info,got,on);if(q.t==='rare'&&/^\d+$/.test(q.a[0].name)||q.enter)inp.inputMode='numeric';try{inp.focus({preventScroll:true})}catch(e){}
-    f.onsubmit=e=>{e.preventDefault();if(over||!tick)return;const v=inp.value;if(!norm(v))return;inp.value='';let k=find(v,q.a,false,used);if(k<0&&find(v,q.a,false)>=0){info.textContent=tt('Det svaret har du allerede brukt.','You have already used that answer.');return}
-      if(k<0)k=find(v,q.a,true,used);if(k<0&&find(v,q.a,true)>=0){info.textContent=tt('Det svaret har du allerede brukt.','You have already used that answer.');return}
-      if(k<0){h=Math.max(0,h-FL.SLIP);shake(f);info.className='flinfo bad';info.textContent=tt('Ikke på lista. Geita sklir 30 meter.','Not on the list. The goat slips 30 metres.');draw();if(w>=h)return finish('caught');return}
-      used.add(k);count++;const a=q.a[k];h+=a.m;given.push(a.name);sc.hop();const c=el('span','',a.name);c.appendChild(el('b','','+'+a.m+' m'));got.appendChild(c);info.className='flinfo good';
-      info.textContent=(a.m>=120?tt('Sjeldent svar! ','Rare answer! '):a.m>=64?tt('Godt svar. ','Good answer. '):tt('Vanlig svar. ','Common answer. '))+(FL.MAXANS-count>0?(FL.MAXANS-count)+tt(' svar igjen.',' answers left.'):'');draw();
-      if(h>=FL.SUMMIT)return finish('summit');if(count>=FL.MAXANS)endRound(false)};
-    tEnd=Date.now()+FL.SECS*1000;let last=Date.now();stop();tick=setInterval(()=>{const now=Date.now();w+=FL.WOLF*(now-last)/1000;last=now;const left=Math.max(0,tEnd-now);bf.style.width=(left/(FL.SECS*10))+'%';bar.classList.toggle('low',left<6000);draw();if(w>=h)return finish('caught');if(left<=0)endRound(true)},100);draw()}
-  function endRound(timeout){if(over)return;stop();const q=qs[i];body.textContent='';bf.style.width='0%';
+    const info=el('p','flinfo',tt('Opptil tre svar. Sjeldne svar gir lengst hopp.','Up to three answers. Rare answers leap furthest.')),stampAt=el('div','flstamps'),on=el('button','go line',tt('Videre','Move on'));on.type='button';on.onclick=()=>endRound(false);
+    body.append(el('h2','q',q.q),f,info,stampAt,on);if(/^\d+$/.test(q.a[0].name))inp.inputMode='numeric';try{inp.focus({preventScroll:true})}catch(e){}
+    f.onsubmit=e=>{e.preventDefault();if(over||!tick)return;const v=inp.value;if(!norm(v))return;inp.value='';const dup=tt('Det svaret har du allerede brukt.','You have already used that answer.');
+      let k=find(v,q.a,false,used);if(k<0&&find(v,q.a,false)>=0){info.className='flinfo';info.textContent=dup;return}
+      if(k<0)k=find(v,q.a,true,used);if(k<0&&find(v,q.a,true)>=0){info.className='flinfo';info.textContent=dup;return}
+      if(k<0){shake(f);info.className='flinfo bad';info.textContent=tt('Ikke på lista. Prøv et annet svar.','Not on the list. Try another answer.');return}
+      used.add(k);count++;const a=q.a[k];h=Math.min(FL.SUMMIT,h+a.m);sc.hop();const st=el('div','stamp',(a.m>=120?tt('Sjeldent','Rare'):a.m>=64?tt('Godt svar','Good answer'):tt('Vanlig','Common')));st.appendChild(el('small','',a.name+' +'+a.m+' m'));stampAt.appendChild(st);
+      info.className='flinfo';info.textContent=FL.MAXANS-count>0?(FL.MAXANS-count)+tt(' svar igjen på dette spørsmålet.',' answers left on this question.'):'';draw();
+      if(h>=FL.SUMMIT)return setTimeout(()=>finish('summit'),700);if(count>=FL.MAXANS)setTimeout(()=>endRound(false),700)};
+    tEnd=Date.now()+FL.SECS*1000;stop();tick=setInterval(()=>{const left=Math.max(0,tEnd-Date.now());bf.style.width=(left/(FL.SECS*10))+'%';bar.classList.toggle('low',left<6000);if(left<=0)endRound(true)},100);bf.style.width='100%';draw()}
+  function endRound(timeout){if(over||!tick)return;stop();const q=qs[i];body.textContent='';bf.style.width='0%';bar.classList.remove('low');
     const tiers=el('div','tiers'),ms=[...new Set(q.a.map(x=>x.m))].sort((a,b)=>b-a);ms.forEach(mv=>{const row=el('div');row.appendChild(el('b','','+'+mv));const sp=el('span');q.a.filter(x=>x.m===mv).forEach((it,j)=>{if(j)sp.append(', ');sp.appendChild(used.has(q.a.indexOf(it))?el('mark','',it.name):document.createTextNode(it.name))});row.appendChild(sp);tiers.appendChild(row)});
     const nx=el('button','go rc',i+1<qs.length?tt('Neste spørsmål','Next question'):tt('Se hvor høyt du kom','See how high you got'));nx.type='button';nx.onclick=()=>{i++;if(i<qs.length)round();else finish('end')};
-    body.append(el('h2','q',q.q),el('p','flinfo',(timeout?tt('Tiden er ute. ','Time is up. '):'')+tt('Ulven hviler mens du leser. Dette var alle svarene:','The wolf rests while you read. These were all the answers:')),tiers);
-    if(q.x){const why=el('p','why');why.append(el('span','lab',tt('Forklaring','Explanation')),document.createTextNode(q.x));body.appendChild(why)}body.appendChild(nx)}
-  async function finish(how){if(over)return;over=true;stop();const score=Math.round(Math.min(h,FL.SUMMIT));if(how==='summit'){h=FL.SUMMIT;draw()}
-    body.textContent='';const line=el('p','lead',tt('Lagrer høyden i rommet …','Saving your height in the room …')),bk=el('button','go rc',tt('Se poengtavla i rommet','See the room score board'));bk.type='button';bk.onclick=()=>roomView(room);
+    body.append(el('h2','q',q.q),el('p','flinfo',(timeout?tt('Tiden er ute. ','Time is up. '):'')+tt('Dette var alle svarene og hva de gir i meter:','These were all the answers and what they give in metres:')),tiers);
+    if(q.x){const why=el('p','why');why.append(el('span','lab',tt('Forklaring','Explanation')),document.createTextNode(q.x));body.appendChild(why)}body.appendChild(nx);nx.scrollIntoView({block:'nearest'})}
+  async function finish(how){if(over)return;over=true;stop();const score=Math.round(Math.min(h,FL.SUMMIT)),at=FL.MARKS.filter(m=>m[0]<=score).pop();
+    body.textContent='';bf.style.width='0%';const line=el('p','lead',tt('Lagrer høyden i rommet …','Saving your height in the room …')),bk=el('button','go rc',tt('Se poengtavla i rommet','See the room score board'));bk.type='button';bk.onclick=()=>roomView(room);
     body.append(el('p','eyebrow',tt('Flukten er over','The escape is over')),el('div','total',score.toLocaleString(EN?'en-GB':'nb-NO')+' moh'),
-      el('h1','verdict',how==='summit'?tt('Du nådde toppen og slapp unna!','You reached the summit and got away!'):how==='caught'?tt('Ulven tok deg igjen.','The wolf caught you.'):tt('Du holdt ulven bak deg hele veien.','You kept the wolf behind you all the way.')),line,bk);
+      el('h1','verdict',how==='summit'?tt('Du nådde toppen!','You reached the summit!'):at?tt('Du kom forbi ','You got past ')+tt(at[1],at[2]).toLowerCase()+'.':tt('Du ble igjen i skogen denne gangen.','You stayed in the forest this time.')),line,bk);
     if(how==='summit')setTimeout(()=>burst(innerWidth/2,innerHeight*.3,true),300);
     const r=await sb.from('room_scores').insert({room_id:room.id,user_id:me.id,score,max:FL.SUMMIT});
     line.textContent=!r.error?tt('Høyden din er levert i rommet «','Your height is in for the room «')+room.name+'».':r.error.code==='23505'?tt('Du har allerede spilt i dette rommet. Det er første forsøk som teller.','You have already played in this room. Only the first attempt counts.'):tt('Rommet tok ikke imot resultatet. Det kan ha stengt.','The room did not accept the result. It may have closed.')}
