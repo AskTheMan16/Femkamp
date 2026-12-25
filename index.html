@@ -862,10 +862,10 @@ async function roomView(room){screen();PLAY=null;const board=el('ol','board'),ms
   else if(open&&mine)st.textContent+=tt('. Du har spilt.','. You have played.')}
 
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
-async function loadPool(){if(POOL)return POOL;const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+async function loadPool(){const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
   const main=await get(EN?'pool.en.json':'pool.json'),alt=await get(EN?'pool.json':'pool.en.json').catch(()=>null);
   if(alt)ORDER.forEach(t=>mergeAlt({id:1,questions:main[t]},{id:1,questions:alt[t]||[]}));POOL=main;return POOL}
-async function playRoom(room,msg){try{const pool=await loadPool(),rnd=rng(room.seed),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+async function playRoom(room,msg){try{const pool=jxCut(await loadPool(),room.created_at),rnd=rng(room.seed),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
     ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.slice(0,take[t]).forEach(i=>qs.push(JSON.parse(JSON.stringify(pool[t][i]))))});
     qs.forEach(q=>{if(q.t==='top10'||q.t==='rare')q.a.forEach(x=>{x.al=(x.al||[]).filter(a=>a!==x.name)})});
     useQuiz({id:'room-'+room.id,label:room.name,questions:qs});PLAY={room};S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}
@@ -991,7 +991,7 @@ function flScene(full,scale,seed){const SCL=scale||1,VR=Math.abs(seed|0)%4,ns='h
     bubble:(text,cls)=>{if(!text){bub.setAttribute('class','bub');return}bt.textContent=text;const w=Math.min(250,text.length*6.6+24);br.setAttribute('x',-w/2);br.setAttribute('width',w);bub.setAttribute('class','bub on '+(cls||''))},
     sky:(wrap,h)=>{const S2=[FL.SKY,FL.SKYB,FL.SKYC][VR%3],c=S2[Math.min(S2.length-1,Math.floor(h/600))];wrap.style.background='linear-gradient('+c[0]+','+c[1]+')'}}}
 
-async function fluktStart(room,msg){let pool;try{pool=await loadPool()}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
+async function fluktStart(room,msg){let pool;try{pool=jxCut(await loadPool(),room.created_at)}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
   const all=pool.rare.filter(q=>q.a.length>=4),rnd=rng(room.seed),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
   const qs=idx.slice(0,FL.ROUNDS).map(i=>{const q=JSON.parse(JSON.stringify(all[i]));q.a.forEach(x=>{x.al=[x.name].concat((x.al||[]).filter(a=>a!==x.name));x.m=x.pts*50});return q});
   PLAY={room};stopTimer();mode('flukt');stage.textContent='';
@@ -1143,12 +1143,19 @@ function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.appen
 // ---- the daily quiz is drawn from the pool: a new one at 08:00 and 20:00 Oslo time, no repeats until the pool is used up ----
 function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;y=g('year');m=g('month');d=g('day');h=g('hour')%24}catch(e){const n=new Date();y=n.getFullYear();m=n.getMonth()+1;d=n.getDate();h=n.getHours()}
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
-function jxDaily(P){const n=jxSlot(),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+// Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
+// and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
+const JXV=26;
+function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
+  const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
+function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
+(function(){const _lp=loadPool;loadPool=async function(){const P=await _lp();if(jxStale(P))await new Promise(()=>{});return P}})();
+function jxDaily(P0){const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+(((n%2)+2)%2?19:7)*36e5),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
   ORDER.forEach((t,ti)=>{const len=P[t].length,r=rng(977*(ti+1)),idx=P[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}
     for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}});
   return {id:'d'+n,label:'',questions:qs}}
 (function(){const _boot=boot,slot0=jxSlot();boot=function(d){const of=window.fetch.bind(window);window.fetch=(u,o)=>{const m=typeof u==='string'&&/^quiz(\.en)?\.json$/.exec(u);if(!m)return of(u,o);
-      return of(m[1]?'pool.en.json':'pool.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>{const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
+      return of(m[1]?'pool.en.json':'pool.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>{if(jxStale(P))return new Promise(()=>{});const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
     return _boot(d)};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B.dataset.m==='home'&&jxSlot()!==slot0)location.reload()})})();
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
