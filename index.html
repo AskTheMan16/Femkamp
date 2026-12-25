@@ -71,6 +71,7 @@ body[data-done="1"] .stage{padding-bottom:130px}
 @keyframes up{from{opacity:0;transform:translateY(30px)}}
 @keyframes beat{to{transform:scale(1.14)}}
 </style>
+<header class="app" id="app"><button class="brand" id="brand" type="button"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="19" width="4.6" height="10" rx="2" fill="var(--r1)"/><rect x="7.9" y="15" width="4.6" height="14" rx="2" fill="var(--r2)"/><rect x="13.7" y="11" width="4.6" height="18" rx="2" fill="var(--r3)"/><rect x="19.5" y="7" width="4.6" height="22" rx="2" fill="var(--r4)"/><rect x="25.4" y="3" width="4.6" height="26" rx="2" fill="var(--r5)"/></svg><span>Femkamp</span></button><div class="langs" role="group" aria-label="Språk / Language"><button type="button" data-l="no">NO</button><button type="button" data-l="en">EN</button></div></header>
 <header class="bar" id="bar">
   <div class="in"><span class="where"><i></i><span id="where"></span></span><span class="right"><span class="streak" id="streak" hidden></span><span id="pts">0 poeng</span><span class="ring" id="ring"><svg viewBox="0 0 36 36" aria-hidden="true"><circle class="bg" cx="18" cy="18" r="15"/><circle class="fg" id="tfill" cx="18" cy="18" r="15" transform="rotate(-90 18 18)"/></svg><b id="clock"></b></span></span></div>
   <div class="track" id="track"></div>
@@ -104,6 +105,36 @@ body[data-m="play"]{background:radial-gradient(130% 46% at 50% -6%,color-mix(in 
 .go.line{box-shadow:none}
 .go:disabled{opacity:.55;cursor:default}
 #qlabel{display:block;color:var(--ink);font-size:17px;margin-top:2px}
+.app{display:none;max-width:560px;margin:0 auto;padding:14px 20px 0;justify-content:space-between;align-items:center}
+body[data-m="home"] .app,body[data-m="menu"] .app,body[data-m="end"] .app{display:flex}
+.brand{display:flex;align-items:center;gap:9px;background:none;border:0;padding:4px 0;font:800 24px/1 var(--disp);letter-spacing:-.02em;color:var(--ink)}
+.mark{width:30px;height:30px;display:block}
+.app .langs{display:flex;gap:0;margin:0;border:2px solid var(--line);border-radius:99px;overflow:hidden;align-self:center}
+.app .langs button{border:0;border-radius:0;background:transparent;padding:6px 12px;font-size:14px;font-weight:700;color:var(--mute)}
+.app .langs button.on{background:var(--ink);color:var(--bg)}
+body[data-m="home"] .stage,body[data-m="menu"] .stage,body[data-m="end"] .stage{padding-top:18px}
+.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px 20px 18px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(90deg,var(--r1) 0 20%,var(--r2) 20% 40%,var(--r3) 40% 60%,var(--r4) 60% 80%,var(--r5) 80%)}
+.hero .eyebrow{font-size:14px;text-transform:uppercase;letter-spacing:.09em}
+.hl{font:800 clamp(40px,12vw,56px)/1 var(--disp);letter-spacing:-.03em;margin-top:-6px}
+#qlabel.hl{font-size:clamp(40px,12vw,56px);margin-top:-6px}
+.meta{color:var(--mute);font-size:16px;margin-top:-4px}
+.hero .go{margin-top:6px}
+.hero .best{min-height:0;font-size:15px}
+.hero .best:empty{display:none}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.ph{font:700 14px var(--body);text-transform:uppercase;letter-spacing:.09em;color:var(--mute)}
+.pt{font-size:17px;line-height:1.45}
+.events{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.events li{display:grid;grid-template-columns:36px 1fr auto;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.events li:first-child{border-top:0;padding-top:2px}
+.events li:last-child{padding-bottom:2px}
+.events b{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:var(--on);font:800 20px/1 var(--disp)}
+.events li:nth-child(1) b{background:var(--r1)}.events li:nth-child(2) b{background:var(--r2)}.events li:nth-child(3) b{background:var(--r3)}.events li:nth-child(4) b{background:var(--r4)}.events li:nth-child(5) b{background:var(--r5)}
+.events span span{display:block;font-weight:700;font-size:18px;line-height:1.2}
+.events small{display:block;color:var(--mute);font-size:14.5px;line-height:1.3}
+.events em{font-style:normal;font-weight:700;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.back{order:-1;align-self:flex-start;text-decoration:none!important;padding:0!important;margin-bottom:-8px;font-size:16px}
 .h1{font:800 44px/1 var(--disp);letter-spacing:-.02em}
 .form{display:flex;flex-direction:column;gap:12px}
 .form label{display:flex;flex-direction:column;gap:5px;font-size:15px;font-weight:700;color:var(--mute)}
@@ -119,7 +150,9 @@ body[data-m="play"]{background:radial-gradient(130% 46% at 50% -6%,color-mix(in 
 .code b{font:800 30px/1 var(--disp);letter-spacing:.12em}
 .code span{display:block;font-size:14px;color:var(--mute)}
 .code button{border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:700;padding:10px 14px;font-size:15px}
-.board{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.board{list-style:none;margin:0;padding:2px 16px;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+.board li:last-child{border-bottom:0}
+.clist:empty{display:none}
 .board li{display:grid;grid-template-columns:34px 1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:18px}
 .board li b{font:800 24px/1 var(--disp);color:var(--mute)}
 .board li.me{font-weight:700}
@@ -141,21 +174,28 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
 .best{color:var(--mute);font-size:16px;min-height:1.5em;text-align:center}
 </style>
 <main class="stage" id="stage">
-  <div class="langs" role="group" aria-label="Språk / Language"><button type="button" data-l="no">Norsk</button><button type="button" data-l="en">English</button></div>
-  <p class="eyebrow"><span data-en="Quiz · 25 questions · about 15 minutes">Quiz · 25 spørsmål · ca. 15 minutter</span><span id="qlabel"></span></p>
-  <h1 class="logo">Femkamp</h1>
-  <p class="lead" data-en="Five rounds, each with its own way of answering, and the hardest give the most. You get an explanation after every answer. Start a clan and see who does best each day.">Fem runder med hver sin måte å svare på, og de vanskeligste gir mest. Etter hvert svar får du en forklaring. Lag en klan og se hvem som gjør det best hver dag.</p>
-  <ol class="bands">
-    <li><b>1</b><span><span data-en="Multiple choice">Flervalg</span><small data-en="Warm-up with no clock">Oppvarming uten klokke</small></span><em data-en="30 points">30 poeng</em></li>
-    <li><b>2</b><span><span data-en="Type the answer">Skriv svaret</span><small data-en="Small typos are accepted">Små skrivefeil godtas</small></span><em data-en="60 points">60 poeng</em></li>
-    <li><b>3</b><span><span data-en="Top 10">Topp 10</span><small data-en="120 seconds and three lives">120 sekunder og tre liv</small></span><em data-en="90 points">90 poeng</em></li>
-    <li><b>4</b><span><span data-en="Map">Kart</span><small data-en="Tap the right country">Trykk på riktig land</small></span><em data-en="50 points">50 poeng</em></li>
-    <li><b>5</b><span><span data-en="Rare answer">Sjeldent svar</span><small data-en="Build a tower of unusual answers">Bygg tårn av uvanlige svar</small></span><em data-en="100 points">100 poeng</em></li>
-  </ol>
-  <button class="go" id="startBtn" type="button" disabled data-en="Loading the quiz …">Henter quizen …</button>
-  <button class="go line" id="clanBtn" type="button" data-en="Clans and friends">Klaner og venner</button>
-  <p class="best" id="who"></p>
-  <p class="best" id="best"></p>
+  <section class="hero">
+    <p class="eyebrow" data-en="Today's pentathlon">Dagens femkamp</p>
+    <h1 class="hl" id="qlabel">Femkamp</h1>
+    <p class="meta" data-en="25 questions · five events · about 15 minutes">25 spørsmål · fem øvelser · ca. 15 minutter</p>
+    <button class="go" id="startBtn" type="button" disabled data-en="Loading the quiz …">Henter quizen …</button>
+    <p class="best" id="best"></p>
+  </section>
+  <section class="panel">
+    <h2 class="ph" data-en="The five events">De fem øvelsene</h2>
+    <ol class="events">
+      <li><b>1</b><span><span data-en="Multiple choice">Flervalg</span><small data-en="Warm-up with no clock">Oppvarming uten klokke</small></span><em>30 p</em></li>
+      <li><b>2</b><span><span data-en="Type the answer">Skriv svaret</span><small data-en="One attempt, small typos accepted">Ett forsøk, små skrivefeil godtas</small></span><em>60 p</em></li>
+      <li><b>3</b><span><span data-en="Top 10">Topp 10</span><small data-en="120 seconds and three lives">120 sekunder og tre liv</small></span><em>90 p</em></li>
+      <li><b>4</b><span><span data-en="Map">Kart</span><small data-en="Tap the right country">Trykk på riktig land</small></span><em>50 p</em></li>
+      <li><b>5</b><span><span data-en="Rare answer">Sjeldent svar</span><small data-en="Build a tower of unusual answers">Bygg tårn av uvanlige svar</small></span><em>100 p</em></li>
+    </ol>
+  </section>
+  <section class="panel">
+    <h2 class="ph" data-en="Friends and clans">Venner og klaner</h2>
+    <p class="pt" id="who" data-en="Start a clan and see who does best on today's quiz.">Lag en klan og se hvem som gjør det best på dagens quiz.</p>
+    <button class="go line" id="clanBtn" type="button" data-en="Sign in or create account">Logg inn eller lag konto</button>
+  </section>
 </main>
 <style>
 /* round intro */
@@ -524,7 +564,7 @@ async function loadProfile(){const r=await sb.from('profiles').select('username,
 async function makeProfile(name){for(let k=0;k<8;k++){const tag=1000+Math.floor(Math.random()*9000),r=await sb.from('profiles').insert({id:me.id,username:name,tag});if(!r.error){prof={username:name,tag};return}if(r.error.code!=='23505')throw r.error}throw new Error(tt('Fant ikke et ledig tall. Prøv et annet brukernavn.','Could not find a free number. Try another username.'))}
 async function cloudInit(){if(!cloudOn())return;try{sb=window.supabase.createClient(CFG.url,CFG.key);const r=await sb.auth.getSession();me=r.data&&r.data.session?r.data.session.user:null;if(me)await loadProfile()}catch(e){sb=null}wire()}
 function field(lab,id,type,ac,ph){const l=el('label','',lab),i=el('input');i.id=id;i.type=type;i.autocomplete=ac;if(ph)i.placeholder=ph;i.autocapitalize='off';i.spellcheck=false;l.appendChild(i);return [l,i]}
-function backBtn(){const b=el('button','go line',tt('Til forsiden','Back to start'));b.type='button';b.onclick=home;return b}
+function backBtn(){const b=el('button','link back',tt('‹ Forsiden','‹ Start'));b.type='button';b.onclick=home;return b}
 function screen(){stopTimer();mode('menu');stage.textContent=''}
 
 function authScreen(signup){screen();const f=el('form','form'),msg=el('p','msg');
@@ -564,7 +604,7 @@ async function clanView(c){screen();const board=el('ol','board'),msg=el('p','msg
   const url=location.origin+location.pathname+'?klan='+c.code;
   cp.onclick=()=>{const t=tt('Bli med i klanen «','Join my clan «')+c.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+c.code+')';try{navigator.clipboard.writeText(t).then(()=>{cp.textContent=tt('Kopiert!','Copied!')},()=>{msg.className='msg ok';msg.textContent=t})}catch(e){msg.className='msg ok';msg.textContent=t}};
   const play=el('button','go',ready?tt('Spill dagens quiz','Play today\'s quiz'):tt('Henter quizen …','Loading the quiz …'));play.type='button';play.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};
-  const all=el('button','go line',tt('Alle klanene mine','All my clans'));all.type='button';all.onclick=clanHome;
+  const all=el('button','link back',tt('‹ Klaner','‹ Clans'));all.type='button';all.onclick=clanHome;
   const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const r=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(r.error){msg.textContent=errText(r.error);return}clanHome()};
   stage.append(el('p','eyebrow',tt('Klan','Clan')),el('h1','h1',c.name),code,el('span','lab',tt('Dagens poeng','Today\'s scores')+(QLABEL?' · '+QLABEL:'')),board,msg,play,all,lv);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
   const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if(m.error){board.textContent='';msg.textContent=errText(m.error);return}
@@ -578,7 +618,7 @@ async function saveScore(line){if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textCont
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
 
 let ready=false;
-function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh)wh.textContent=me&&prof?tt('Logget inn som ','Signed in as ')+tagName(prof):'';pickQuiz();const sb=$('startBtn'),ql=$('qlabel');if(ql)ql.textContent=QLABEL;if(!sb)return;
+function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tt('Du er logget inn som ','You are signed in as ')+tagName(prof)+'.';if(cb)cb.textContent=tt('Åpne klanene mine','Open my clans')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};pickQuiz();const sb=$('startBtn'),ql=$('qlabel');if(ql&&QLABEL)ql.textContent=QLABEL;if(!sb)return;
   if(ready){sb.disabled=false;sb.textContent='Start'}
   sb.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}}
 function boot(d){wire();cloudInit();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
