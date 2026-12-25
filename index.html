@@ -8,8 +8,8 @@
 <meta name="theme-color" content="#2447e0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Femkamp">
-<link rel="apple-touch-icon" sizes="180x180" href="ikon-180.png">
-<link rel="icon" href="ikon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="medalje-180.png">
+<link rel="icon" href="medalje-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&display=swap" rel="stylesheet">
 <style>
@@ -256,12 +256,14 @@ svg.map{background:linear-gradient(180deg,#d6ecfa,#aed4f0)}svg.map path:not(.ok)
 .flqs{margin:0;font-size:14px;font-weight:700;color:var(--mute)}.flx{margin:0;font-size:15px;line-height:1.45}.flsheet .total{font-size:56px}.flsheet .verdict{margin:0;font-size:24px}.flsheet .lead{margin:0}
 .flfull .flstp{top:40%}.flfull .flpass{bottom:auto;top:48%;font-size:26px}
 /* front: the mountain behind the start page */
-.jxsky{display:none;position:absolute;left:0;right:0;top:0;height:228px;overflow:hidden;z-index:0;background:linear-gradient(#8fc3e8,#dff0f7);transition:background 1s}
+.jxsky polygon[fill="url(#flfar)"]{fill:#6f9bd0}.jxsky polygon[fill="url(#flfar2)"]{fill:#4f86a8}.jxsky path[fill="url(#flmid)"]{fill:#3f8f6b}
+.jxsky .goatg ellipse[fill="url(#flgoat)"],.jxsky .goatg path[fill="url(#flgoat)"]{fill:#fff}
+.jxsky{display:none;position:absolute;left:0;right:0;top:0;height:250px;overflow:hidden;z-index:0;background:linear-gradient(#8fc3e8,#dff0f7);transition:background 1s}
 body[data-m="home"] .jxsky,body[data-m="menu"] .jxsky{display:block}body[data-m="menu"] .jxsky{height:132px}body[data-m="menu"] .jxsky .goatg,body[data-m="menu"] .jxsky .dust{display:none}
 .winner[hidden]{display:none!important}
-body[data-sky="dawn"] .jxsky{background:linear-gradient(#f0a98a,#fde4c4)}body[data-sky="dusk"] .jxsky{background:linear-gradient(#5a4f96,#f0a07a)}body[data-sky="night"] .jxsky{background:linear-gradient(#0b1230,#2b3a78)}
+body[data-sky="dawn"] .jxsky{background:linear-gradient(#f0a98a,#fde4c4)}body[data-sky="dusk"] .jxsky{background:linear-gradient(#5a4f96,#f0a07a)}body[data-sky="night"] .jxsky{background:linear-gradient(#27398c,#8a93d6)}
 .jxsky .flscene{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto}
-.jxsky .bub{display:none}body[data-sky="night"] .jxsky .clouds{opacity:.25}body[data-sky="night"] .jxsky .flscene{filter:brightness(.62) saturate(.8)}body[data-sky="dusk"] .jxsky .flscene{filter:saturate(.9) brightness(.92)}
+.jxsky .bub{display:none}body[data-sky="night"] .jxsky .clouds{opacity:.25}body[data-sky="night"] .jxsky .flscene{filter:brightness(.86) saturate(.85)}body[data-sky="dusk"] .jxsky .flscene{filter:saturate(.9) brightness(.92)}
 .jxstars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 42%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 44% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 63% 30%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 78% 14%,#fff 60%,transparent),radial-gradient(1px 1px at 90% 38%,#fff 60%,transparent),radial-gradient(1px 1px at 6% 52%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 54% 48%,#fff 60%,transparent)}
 body[data-sky="night"] .jxstars{opacity:.9}
 body[data-sky="dawn"][data-m="home"] .brand,body[data-sky="dawn"][data-m="menu"] .brand,body[data-sky="day"][data-m="home"] .brand,body[data-sky="day"][data-m="menu"] .brand{color:#141729}
@@ -270,14 +272,17 @@ body[data-m="home"] .app,body[data-m="menu"] .app,body[data-m="home"] .stage,bod
 body[data-sky="night"][data-m="home"] .brand,body[data-sky="night"][data-m="menu"] .brand,body[data-sky="dusk"][data-m="home"] .brand,body[data-sky="dusk"][data-m="menu"] .brand{color:#fff;text-shadow:0 1px 6px rgba(11,18,48,.5)}
 body[data-m="home"] .app .langs,body[data-m="menu"] .app .langs,body[data-m="home"] .jxsnd,body[data-m="menu"] .jxsnd{background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:transparent}
 body[data-m="home"] .stage{padding-top:0;gap:16px}body[data-m="menu"] .stage{padding-top:78px}
-body[data-m="home"] #clanTop{min-height:84px;justify-content:flex-end;display:flex}body[data-m="home"] #clanTop:empty{display:flex}
-body[data-m="home"] .cchip{background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;box-shadow:0 3px 10px rgba(20,23,41,.14)}
+body[data-m="home"] #clanTop{min-height:118px;justify-content:flex-end;display:flex}body[data-m="home"] #clanTop:empty{display:flex}
+body[data-m="home"] .cchip{background:color-mix(in srgb,var(--surface) 66%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;box-shadow:0 3px 10px rgba(20,23,41,.14)}
 body[data-m="home"] .cchip.me{box-shadow:inset 0 0 0 2px var(--r1),0 3px 10px rgba(20,23,41,.14)}
-body[data-m="home"] .tile{min-height:236px;border-radius:26px;box-shadow:0 10px 24px rgba(20,23,41,.2);border:0}
+body[data-m="home"] .tile.tq{background:linear-gradient(160deg,#3a5bff,#1c2fb0);}body[data-m="home"] .tile.tq .eyebrow{color:#ffe08a}
+body[data-m="menu"] .tile.dark{background:linear-gradient(160deg,#3a5bff,#1c2fb0)}
+body[data-m="home"] .tile{min-height:228px;border-radius:26px;box-shadow:0 10px 24px rgba(20,23,41,.2);border:0}
 body[data-m="home"] .tile.tf{background:#ffc83d;color:#141729}body[data-m="home"] .tile.tf .tt{color:#141729}body[data-m="home"] .tile.tf .eyebrow{color:#5b4300}
 body[data-m="home"] .tile.tf .pill{background:#141729;color:#fff;box-shadow:0 4px 0 rgba(20,23,41,.35)}
 body[data-m="home"] .tile .eyebrow{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700}
-body[data-m="home"] .tile.tq .eyebrow{color:#ffd76a}
+
+body[data-m="home"] .tile .jxcrest{width:74%;margin:4px 0 0;overflow:visible}body[data-m="menu"] .tile .jxcrest{width:62%;margin:0;overflow:visible}.brand .mark{width:30px;height:36px;overflow:visible}
 .jxev{display:flex;flex-direction:column;gap:12px;margin-top:6px}.jxh{font:800 24px/1.1 var(--disp);letter-spacing:-.01em;margin:0}
 .jxmed{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
 .jxm{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font:700 12.5px/1.15 var(--body);min-width:0}
@@ -869,9 +874,9 @@ async function roomHome(){screen();const title=tt('Spill mot venner','Play again
     b.append(el('i',x.kind==='flukt'?'dot fl':'dot'),tx,el('em','',ml>0?ml+' min':tt('Se vinner','See winner')));b.onclick=()=>roomView(x);mine.appendChild(b)})}
 
 function roomHost(){screen();const msg=el('p','msg'),bk=el('button','link back',tt('‹ Spill mot venner','‹ Play against friends'));bk.type='button';bk.onclick=roomHome;
-  const [lab,inp]=field(tt('Navn på rommet','Name of the room'),'room-name','text','off',tt('f.eks. Julekveld','e.g. Game night'));inp.maxLength=24;const form=el('div','form');form.appendChild(lab);
+  const [lab,inp]=field(tt('Navn på rommet','Name of the room'),'room-name','text','off',tt('f.eks. Julekveld','e.g. Game night'));inp.maxLength=16;const form=el('div','form');form.appendChild(lab);
   const make=async kind=>{msg.textContent='';const nm=inp.value.trim();if(nm.length<2){msg.textContent=tt('Gi rommet et navn på minst to tegn først.','Give the room a name of at least two characters first.');inp.focus();return}
-    const q=await sb.rpc('create_room',{room_name:nm,room_kind:kind});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
+    msg.textContent=tt('Lager rommet …','Creating the room …');const q=await sb.rpc('create_room',{room_name:await jxSalted(nm,kind),room_kind:kind});msg.textContent='';if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
   const tiles=el('div','tiles');tiles.append(bigTile('light kq',ICON.quiz(),tt('Åpent i 1 time','Open for 1 hour'),tt('Vanlig quiz','Regular quiz'),tt('Velg','Choose'),()=>make('quiz')),bigTile('dark kf',ICON.flukt(),tt('Åpent i 15 minutter','Open for 15 minutes'),tt('Flukten','The Escape'),tt('Velg','Choose'),()=>make('flukt')));
   const info=el('ul','flrules');[tt('Vanlig quiz: 25 spørsmål i fem runder med egne spørsmål. Best poengsum vinner.','Regular quiz: 25 questions in five rounds with their own questions. The best score wins.'),tt('Flukten: du er en fjellgeit på vei mot toppen. Seks spørsmål med 25 sekunder på hvert og ett svar per spørsmål. Jo sjeldnere svar, jo høyere klatrer du, og den som kommer høyest, vinner.','The Escape: you are a mountain goat heading for the summit. Six questions with 25 seconds each and one answer per question. The rarer the answer, the higher you climb, and whoever gets highest wins.')].forEach(t=>info.appendChild(el('li','',t)));
   stage.append(bk,el('h1','h1',tt('Host et rom','Host a room')),form,el('h2','ph',tt('Velg spill','Choose the game')),tiles,msg,info)}
@@ -903,8 +908,8 @@ function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math
 async function loadPool(){const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
   const main=await get(EN?'pool.en.json':'pool.json'),alt=await get(EN?'pool.json':'pool.en.json').catch(()=>null);
   if(alt)ORDER.forEach(t=>mergeAlt({id:1,questions:main[t]},{id:1,questions:alt[t]||[]}));POOL=main;return POOL}
-async function playRoom(room,msg){try{const pool=jxCut(await loadPool(),room.created_at),rnd=rng(room.seed),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
-    ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.slice(0,take[t]).forEach(i=>qs.push(JSON.parse(JSON.stringify(pool[t][i]))))});
+async function playRoom(room,msg){try{const pool=jxCut(await loadPool(),room.created_at),rnd=rng(jxRoomSeed(room)),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+    ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.slice(0,take[t]).forEach(i=>{jxSee(t+':'+i);qs.push(JSON.parse(JSON.stringify(pool[t][i])))})});
     qs.forEach(q=>{if(q.t==='top10'||q.t==='rare')q.a.forEach(x=>{x.al=(x.al||[]).filter(a=>a!==x.name)})});
     useQuiz({id:'room-'+room.id,label:room.name,questions:qs});PLAY={room};S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}
   catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet rommets quiz. Prøv igjen.','Could not load the room quiz. Try again.')}}
@@ -1004,7 +1009,7 @@ function flScene(full,scale,seed){const SCL=scale||1,VR=Math.abs(seed|0)%4,ns='h
   const eye=mk('ellipse',{cx:15,cy:-24.800,rx:1,ry:1.25,fill:'#23283c'},head);mk('circle',{cx:15.300,cy:-25.200,r:.35,fill:'#fff'},head);
   const bub=mk('g',{class:'bub'},cam),br=mk('rect',{y:-13,height:26,rx:9},bub),bp=mk('path',{d:'M-6,12 l6,8 l6,-8z'},bub),bt=mk('text',{y:4.5,'text-anchor':'middle'},bub);bub.setAttribute('transform','translate('+(GX+6)+','+(GY-(full?66:78))+')');
   let cur=0,from=0,to=0,t0=0,dur=0,ph=0,mv=0,zoom=1,last=0,react=null,rt=0,nextBlink=2,blink=0,raf=0,stepped=0,onStep=null;
-  const S=1.55,sl=-th*180/Math.PI;
+  let S=1.55;const sl=-th*180/Math.PI;
   function pose(t,dt){const m=mv,bob=-Math.abs(Math.sin(ph))*1.7*m,br2=1+Math.sin(t*2.1)*.012*(1-m);let jy=0,jr=0,hr=Math.sin(ph)*5*m+Math.sin(t*1.3)*1.5*(1-m);
     if(react){const k=(t-rt)/(react==='joy'?1:.5);if(k>=1)react=null;else if(react==='joy'){jy=-Math.abs(Math.sin(k*Math.PI*2))*15*(1-k*.6);jr=Math.sin(k*Math.PI*4)*6*(1-k);hr-=10*(1-k)}else hr+=Math.sin(k*Math.PI*6)*13*(1-k)}
     goat.setAttribute('transform','translate('+GX+','+(GY+1)+') rotate('+sl.toFixed(1)+') scale('+S+')');G.setAttribute('transform','translate(0,'+(bob+jy).toFixed(2)+') rotate('+(Math.sin(ph*2)*1.6*m+jr).toFixed(2)+' 0 -12) scale(1,'+br2.toFixed(3)+')');
@@ -1024,14 +1029,14 @@ function flScene(full,scale,seed){const SCL=scale||1,VR=Math.abs(seed|0)%4,ns='h
     if(cur>2500){const a=Math.sin(t*6)*2.4,b=Math.cos(t*5)*2;flag.setAttribute('d','M'+(fx0+1.5)+','+(fy0-52)+' q8,'+(a-2).toFixed(1)+' 14,'+(3+b).toFixed(1)+' t12,'+(2+a).toFixed(1)+' l0,13 q-6,'+(-a).toFixed(1)+' -12,'+(-2-b).toFixed(1)+' t-14,-3Z')}
     pose(t,dt);raf=requestAnimationFrame(frame)}
   const kick=()=>{if(!raf)raf=requestAnimationFrame(frame)};flag.setAttribute('d','M'+(fx0+1.5)+','+(fy0-52)+' l26,6 l0,13 l-26,-3Z');
-  return {svg,start:kick,set:(h,ms)=>{if(!ms||calm){cur=from=to=h;dur=0}else{from=cur;to=h;t0=performance.now();dur=ms}kick();if(calm||!svg.isConnected)requestAnimationFrame(()=>{if(svg.isConnected&&!raf)frame(performance.now())})},
+  return {svg,start:kick,size:v=>{S=v},set:(h,ms)=>{if(!ms||calm){cur=from=to=h;dur=0}else{from=cur;to=h;t0=performance.now();dur=ms}kick();if(calm||!svg.isConnected)requestAnimationFrame(()=>{if(svg.isConnected&&!raf)frame(performance.now())})},
     onStep:f=>{onStep=f},joy:()=>{react='joy';rt=performance.now()/1000},nod:()=>{react='no';rt=performance.now()/1000},walk:()=>{},
     bubble:(text,cls)=>{if(!text){bub.setAttribute('class','bub');return}bt.textContent=text;const w=Math.min(250,text.length*6.6+24);br.setAttribute('x',-w/2);br.setAttribute('width',w);bub.setAttribute('class','bub on '+(cls||''))},
     sky:(wrap,h)=>{const S2=[FL.SKY,FL.SKYB,FL.SKYC][VR%3],c=S2[Math.min(S2.length-1,Math.floor(h/600))];wrap.style.background='linear-gradient('+c[0]+','+c[1]+')'}}}
 
 async function fluktStart(room,msg){let pool;try{pool=jxCut(await loadPool(),room.created_at)}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
-  const all=pool.rare.filter(q=>q.a.length>=4),rnd=rng(room.seed),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
-  const qs=idx.slice(0,FL.ROUNDS).map(i=>{const q=JSON.parse(JSON.stringify(all[i]));q.a.forEach(x=>{x.al=[x.name].concat((x.al||[]).filter(a=>a!==x.name));x.m=x.pts*50});return q});
+  const all=pool.rare.filter(q=>q.a.length>=4),rnd=rng(jxRoomSeed(room)),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+  const qs=idx.slice(0,FL.ROUNDS).map(i=>{jxSee('rare:'+pool.rare.indexOf(all[i]));const q=JSON.parse(JSON.stringify(all[i]));q.a.forEach(x=>{x.al=[x.name].concat((x.al||[]).filter(a=>a!==x.name));x.m=x.pts*50});return q});
   PLAY={room};stopTimer();mode('flukt');stage.textContent='';
   const bk=el('button','go',tt('Start flukten','Start the escape'));bk.type='button';
   const rules=el('ul','flrules');[tt('Du er en fjellgeit på vei mot toppen på 3000 moh.','You are a mountain goat heading for the summit at 3,000 metres.'),tt('Seks spørsmål der mange svar er riktige. Du gir ett svar på hvert og har 25 sekunder.','Six questions with many right answers. You give one answer to each and have 25 seconds.'),tt('Jo sjeldnere svaret er, jo lenger klatrer du: fra 100 til 500 meter.','The rarer the answer, the further you climb: from 100 to 500 metres.'),tt('Feil svar koster ingenting. Prøv igjen til tiden er ute.','Wrong answers cost nothing. Try again until time runs out.'),tt('Den som kommer høyest i rommet, vinner.','Whoever gets highest in the room wins.')].forEach(t=>rules.appendChild(el('li','',t)));
@@ -1173,7 +1178,7 @@ function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.appen
     if(st&&st.done)lock(st.score);
     else{if(st&&st.i>0&&st.i<DAILY.Q.length){bt.textContent=tt('Fortsett','Continue');bt.onclick=()=>{S={i:st.i,score:st.score|0,res:Array.isArray(st.res)?st.res:[],pick:st.pick||{},streak:st.streak|0};introSeen=-1;show()}}
       if(sb&&me){const id=DAILY.id;sb.from('scores').select('score').eq('user_id',me.id).eq('quiz_id',id).then(r=>{const row=r&&r.data&&r.data[0];if(row&&DAILY&&DAILY.id===id){runSet({i:DAILY.Q.length,score:row.score,res:[],done:true});const b2=$('startBtn');if(b2&&B.dataset.m==='home'){b2.textContent=tt('Spilt · ','Played · ')+(row.score|0)+' p';b2.onclick=jxPlayed}}},()=>{})}}};
-  const _end2=end;end=function(){_end2();if(PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;runSet({i:Q.length,score:S.score,res:S.res,done:true});
+  const _end2=end;end=function(){_end2();if(PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;try{JXD.forEach(jxSee)}catch(e){}runSet({i:Q.length,score:S.score,res:S.res,done:true});
     stage.querySelectorAll('button').forEach(b=>{if(b.textContent===tt('Spill en gang til','Play again'))b.remove()})};
   const _fin2=finish;finish=function(pts,ok,head,sub,x){const was=done;_fin2(pts,ok,head,sub,x);if(!was)jxSave()};
   try{if(ready)wire()}catch(e){}})();
@@ -1183,25 +1188,53 @@ function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZ
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
 // Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
 // and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
-const JXV=26;
+const JXV=27;
 function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
   const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
 function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
 (function(){const _lp=loadPool;loadPool=async function(){const P=await _lp();if(jxStale(P))await new Promise(()=>{});return P}})();
-function jxDaily(P0){const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+(((n%2)+2)%2?19:7)*36e5),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+let JXD=[];
+function jxDaily(P0){JXD=[];const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+(((n%2)+2)%2?19:7)*36e5),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
   ORDER.forEach((t,ti)=>{const len=P[t].length,r=rng(977*(ti+1)),idx=P[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}
-    for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}});
+    for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;JXD.push(t+':'+idx[at]);qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}});
   return {id:'d'+n,label:'',questions:qs}}
 (function(){const _boot=boot,slot0=jxSlot();boot=function(d){const of=window.fetch.bind(window);window.fetch=(u,o)=>{const m=typeof u==='string'&&/^quiz(\.en)?\.json$/.exec(u);if(!m)return of(u,o);
       return of(m[1]?'pool.en.json':'pool.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>{if(jxStale(P))return new Promise(()=>{});const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
     return _boot(d)};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B.dataset.m==='home'&&jxSlot()!==slot0)location.reload()})})();
 
+// ---- fresh questions for the host: the host's app picks the draw that repeats least of what this device has seen, and
+// hides which draw it was in the room name (invisible characters), so everyone who joins gets exactly the same questions ----
+const JXZ=['\u200B','\u200C','\u200D','\u2060'];
+function jxSeenGet(){try{return JSON.parse(localStorage.getItem('femkamp.seen')||'{}')}catch(e){return {}}}
+function jxSee(k){try{const o=jxSeenGet();o[k]=Math.floor(Date.now()/864e5);localStorage.setItem('femkamp.seen',JSON.stringify(o))}catch(e){}}
+function jxSaltSeed(sa){return (Math.imul(sa+1,2654435761)>>>0)}
+function jxRoomSeed(room){const m=/([\u200B\u200C\u200D\u2060]{8})$/.exec(room.name||'');if(!m)return room.seed;let sa=0;for(const c of m[1])sa=sa*4+JXZ.indexOf(c);return jxSaltSeed(sa)}
+function jxKeys(pool,seed,kind){const rnd=rng(seed),out=[];if(kind==='flukt'){const all=pool.rare.map((q,i)=>[q,i]).filter(x=>x[0].a.length>=4),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}idx.slice(0,FL.ROUNDS).forEach(i=>out.push('rare:'+all[i][1]));return out}
+  const take={mc:6,type:6,top10:3,map:5,rare:5};ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}idx.slice(0,take[t]).forEach(i=>out.push(t+':'+i))});return out}
+async function jxSalted(nm,kind){try{const pool=jxCut(await loadPool(),Date.now()),seen=jxSeenGet(),today=Math.floor(Date.now()/864e5);let best=-1,bs=1e9;
+    for(let n=0;n<500;n++){const sa=Math.floor(Math.random()*65536),ks=jxKeys(pool,jxSaltSeed(sa),kind);let sc=0;ks.forEach(k=>{if(k in seen)sc+=1+1/(1+today-seen[k])});if(sc<bs){bs=sc;best=sa;if(!sc)break}}
+    let z='';for(let b=7;b>=0;b--)z+=JXZ[(best>>(2*b))&3];return nm.slice(0,16)+z}catch(e){return nm}}
+
+// ---- the logo: a fat gold medal with a five-coloured ribbon, a laurel wreath and a 5 ----
+function jxCrest(mode){const s=jxEl('svg',{viewBox:mode==='mark'?'22 0 156 196':'0 0 200 200',class:mode==='mark'?'mark':'emblem jxcrest','aria-hidden':'true'}),d=jxEl('defs',{},s),id='jxc'+(jxCrest.n=(jxCrest.n||0)+1),ink='#141729';
+  const g=jxEl('linearGradient',{id:id+'g',x1:0,y1:0,x2:1,y2:1},d);[[0,'#fff0a8'],[.45,'#ffc83d'],[1,'#e89a00']].forEach(([o,c])=>jxEl('stop',{offset:o,'stop-color':c},g));
+  const R=['#2441d8','#c2185b','#e0561b','#0f8a6a','#6a35c9'],rib=(x0,dx,cols)=>{const gg=jxEl('g',{},s),w=42/cols.length;cols.forEach((c,k)=>jxEl('polygon',{points:(x0+k*w)+',-4 '+(x0+(k+1)*w+.6)+',-4 '+(x0+(k+1)*w+dx+.6)+',84 '+(x0+k*w+dx)+',84',fill:c},gg));jxEl('polygon',{points:x0+',-4 '+(x0+42)+',-4 '+(x0+42+dx)+',84 '+(x0+dx)+',84',fill:'none',stroke:ink,'stroke-width':6,'stroke-linejoin':'round'},gg)};
+  rib(34,36,[R[0],R[1],R[2]]);rib(124,-36,[R[2],R[3],R[4]]);
+  if(mode!=='mark'){[-1,1].forEach(sd=>{for(let k=0;k<5;k++){const a=(118+k*24)*Math.PI/180,x=100+sd*Math.cos(a)*-84,y=124+Math.sin(a)*84*-1+0;const ang=(sd>0?1:-1)*(k*24-40);jxEl('ellipse',{cx:x.toFixed(1),cy:(248-y).toFixed(1),rx:8,ry:17,transform:'rotate('+ang+' '+x.toFixed(1)+' '+(248-y).toFixed(1)+')',fill:'#ffc83d',stroke:ink,'stroke-width':4},s)}})}
+  jxEl('circle',{cx:100,cy:124,r:mode==='mark'?66:60,fill:'url(#'+id+'g)',stroke:ink,'stroke-width':mode==='mark'?10:7},s);
+  if(mode!=='mark'){jxEl('circle',{cx:100,cy:124,r:47,fill:'none',stroke:'#b97d00','stroke-width':3,opacity:.6},s);jxEl('path',{d:'M62,98 q14,-26 44,-28',fill:'none',stroke:'#fff','stroke-width':7,'stroke-linecap':'round',opacity:.7},s)}
+  const t=jxEl('text',{x:100,y:mode==='mark'?156:152,'text-anchor':'middle','font-size':mode==='mark'?96:80,'font-weight':800,fill:ink,style:'font-family:var(--disp)'},s);t.textContent='5';return s}
+(function(){const put=()=>{const mk=document.querySelector('.brand svg.mark');if(mk&&!mk.dataset.jx){const n=jxCrest('mark');n.dataset.jx='1';mk.replaceWith(n)}
+    const em=document.querySelector('#tileQuiz svg.emblem');if(em&&!em.classList.contains('jxcrest'))em.replaceWith(jxCrest())};
+  try{ICON.quiz=()=>jxCrest()}catch(e){}const _w=wire;wire=function(){_w();put()};try{put()}catch(e){}})();
+
 // ---- the screens before the quiz: a living mountain behind the start page, medallions for the five rounds, quieter forms ----
+try{document.documentElement.dataset.theme='light'}catch(e){}
 (function(){const sky=el('div','jxsky');sky.id='jxsky';sky.setAttribute('aria-hidden','true');document.body.insertBefore(sky,document.body.firstChild);
   let sc=null;const hour=()=>{try{return +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',hour12:false}).format(new Date())%24}catch(e){return new Date().getHours()}};
   const paint=()=>{const h=hour(),t=h>=21||h<6?'night':h<9?'dawn':h<16?'day':'dusk';B.dataset.sky=t;
-    if(!sc||!sc.svg.isConnected){sky.textContent='';sc=flScene(false,1,3);sc.svg.setAttribute('viewBox','40 52 320 150');sc.svg.removeAttribute('role');sc.svg.removeAttribute('aria-label');const st=el('i','jxstars'),fade=el('i','jxfade');sky.append(st,sc.svg,fade);sc.set(0,0)}};
+    if(!sc||!sc.svg.isConnected){sky.textContent='';sc=flScene(false,1,0);sc.size(2.1);sc.svg.setAttribute('viewBox','40 40 320 162');sc.svg.removeAttribute('role');sc.svg.removeAttribute('aria-label');const st=el('i','jxstars'),fade=el('i','jxfade');sky.append(st,sc.svg,fade);sc.set(0,0)}};
   const show=()=>{const m=B.dataset.m;if(m==='home'||m==='menu'){paint();if(sc)sc.start()}};
   new MutationObserver(show).observe(B,{attributes:true,attributeFilter:['data-m']});show();setInterval(()=>{if(B.dataset.m==='home'||B.dataset.m==='menu')paint()},600000);
   // countdown to the next quiz
@@ -1213,7 +1246,7 @@ function jxDaily(P0){const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+(((n%2)+2
       box.appendChild(el('h2','jxh',tt('Fem runder, 330 poeng','Five rounds, 330 points')));let cur=-1;
       const pick=k=>{cur=cur===k?-1:k;[...row.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-expanded',String(i===cur))});info.textContent=cur<0?tt('Trykk på en runde for å se hvordan den spilles.','Tap a round to see how it is played.'):EV[cur][1]+' '+tt('Opptil ','Up to ')+EV[cur][2]+tt(' poeng.',' points.')};
       EV.forEach((e,k)=>{const b=el('button','jxm');b.type='button';b.style.setProperty('--c','var(--r'+(k+1)+')');b.append(el('b','',String(k+1)),el('span','',LAB[e[0]]));b.onclick=()=>pick(k);row.appendChild(b)});
-      box.append(row,info);sec.replaceWith(box);pick(-1)}
+      box.append(row,info);sec.remove();const cb0=$('clanBox');if(cb0)cb0.after(box);else stage.appendChild(box);pick(-1)}
     const cb=$('clanBox');if(cb)cb.classList.add('jxclan')};
   try{if(B.dataset.m==='home')wire()}catch(e){}})();
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
