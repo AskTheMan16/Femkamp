@@ -255,6 +255,44 @@ svg.map{background:linear-gradient(180deg,#d6ecfa,#aed4f0)}svg.map path:not(.ok)
 .flsheet.in{animation:flup .38s cubic-bezier(.2,1.2,.4,1) both}@keyframes flup{from{transform:translateY(40px);opacity:0}}
 .flqs{margin:0;font-size:14px;font-weight:700;color:var(--mute)}.flx{margin:0;font-size:15px;line-height:1.45}.flsheet .total{font-size:56px}.flsheet .verdict{margin:0;font-size:24px}.flsheet .lead{margin:0}
 .flfull .flstp{top:40%}.flfull .flpass{bottom:auto;top:48%;font-size:26px}
+/* front: the mountain behind the start page */
+.jxsky{display:none;position:absolute;left:0;right:0;top:0;height:228px;overflow:hidden;z-index:0;background:linear-gradient(#8fc3e8,#dff0f7);transition:background 1s}
+body[data-m="home"] .jxsky,body[data-m="menu"] .jxsky{display:block}body[data-m="menu"] .jxsky{height:132px}body[data-m="menu"] .jxsky .goatg,body[data-m="menu"] .jxsky .dust{display:none}
+.winner[hidden]{display:none!important}
+body[data-sky="dawn"] .jxsky{background:linear-gradient(#f0a98a,#fde4c4)}body[data-sky="dusk"] .jxsky{background:linear-gradient(#5a4f96,#f0a07a)}body[data-sky="night"] .jxsky{background:linear-gradient(#0b1230,#2b3a78)}
+.jxsky .flscene{position:absolute;inset:0;width:100%;height:100%;max-height:none;aspect-ratio:auto}
+.jxsky .bub{display:none}body[data-sky="night"] .jxsky .clouds{opacity:.25}body[data-sky="night"] .jxsky .flscene{filter:brightness(.62) saturate(.8)}body[data-sky="dusk"] .jxsky .flscene{filter:saturate(.9) brightness(.92)}
+.jxstars{position:absolute;inset:0;opacity:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 42%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 44% 12%,#fff 60%,transparent),radial-gradient(1px 1px at 63% 30%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 78% 14%,#fff 60%,transparent),radial-gradient(1px 1px at 90% 38%,#fff 60%,transparent),radial-gradient(1px 1px at 6% 52%,#fff 60%,transparent),radial-gradient(1.3px 1.3px at 54% 48%,#fff 60%,transparent)}
+body[data-sky="night"] .jxstars{opacity:.9}
+body[data-sky="dawn"][data-m="home"] .brand,body[data-sky="dawn"][data-m="menu"] .brand,body[data-sky="day"][data-m="home"] .brand,body[data-sky="day"][data-m="menu"] .brand{color:#141729}
+.jxfade{position:absolute;left:0;right:0;bottom:0;height:54px;background:linear-gradient(transparent,var(--bg))}
+body[data-m="home"] .app,body[data-m="menu"] .app,body[data-m="home"] .stage,body[data-m="menu"] .stage{position:relative;z-index:1}
+body[data-sky="night"][data-m="home"] .brand,body[data-sky="night"][data-m="menu"] .brand,body[data-sky="dusk"][data-m="home"] .brand,body[data-sky="dusk"][data-m="menu"] .brand{color:#fff;text-shadow:0 1px 6px rgba(11,18,48,.5)}
+body[data-m="home"] .app .langs,body[data-m="menu"] .app .langs,body[data-m="home"] .jxsnd,body[data-m="menu"] .jxsnd{background:color-mix(in srgb,var(--surface) 82%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-color:transparent}
+body[data-m="home"] .stage{padding-top:0;gap:16px}body[data-m="menu"] .stage{padding-top:78px}
+body[data-m="home"] #clanTop{min-height:84px;justify-content:flex-end;display:flex}body[data-m="home"] #clanTop:empty{display:flex}
+body[data-m="home"] .cchip{background:color-mix(in srgb,var(--surface) 86%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:0;box-shadow:0 3px 10px rgba(20,23,41,.14)}
+body[data-m="home"] .cchip.me{box-shadow:inset 0 0 0 2px var(--r1),0 3px 10px rgba(20,23,41,.14)}
+body[data-m="home"] .tile{min-height:236px;border-radius:26px;box-shadow:0 10px 24px rgba(20,23,41,.2);border:0}
+body[data-m="home"] .tile.tf{background:#ffc83d;color:#141729}body[data-m="home"] .tile.tf .tt{color:#141729}body[data-m="home"] .tile.tf .eyebrow{color:#5b4300}
+body[data-m="home"] .tile.tf .pill{background:#141729;color:#fff;box-shadow:0 4px 0 rgba(20,23,41,.35)}
+body[data-m="home"] .tile .eyebrow{text-transform:none;letter-spacing:0;font-size:13.5px;font-weight:700}
+body[data-m="home"] .tile.tq .eyebrow{color:#ffd76a}
+.jxev{display:flex;flex-direction:column;gap:12px;margin-top:6px}.jxh{font:800 24px/1.1 var(--disp);letter-spacing:-.01em;margin:0}
+.jxmed{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.jxm{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;color:var(--ink);font:700 12.5px/1.15 var(--body);min-width:0}
+.jxm b{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 28px/1 var(--disp);box-shadow:0 4px 0 color-mix(in srgb,var(--c) 62%,#000);transition:transform .12s}
+.jxm.on b{transform:translateY(-4px) scale(1.08);box-shadow:0 8px 0 color-mix(in srgb,var(--c) 62%,#000)}.jxm span{text-align:center;overflow-wrap:anywhere}
+.jxinfo{margin:0;font-size:16px;line-height:1.45;color:var(--mute);min-height:3em}
+.jxclan{background:none!important;border:0!important;padding:0!important;gap:12px}.jxclan .ph{font:800 24px/1.1 var(--disp);text-transform:none;letter-spacing:-.01em;color:var(--ink);margin:0}
+body[data-m="home"] .best:empty{display:none}
+/* menus: sentence-case headings, signal-yellow main buttons, quieter cards */
+body[data-m="menu"] .ph,body[data-m="home"] .panel .ph{text-transform:none;letter-spacing:0;font:800 19px/1.2 var(--disp);color:var(--ink);margin:0}
+body[data-m="menu"] .eyebrow{text-transform:none;letter-spacing:0;font-size:15px;color:var(--mute)}
+body[data-m="menu"] .panel{border:0;background:var(--surface);box-shadow:0 2px 0 var(--line);border-radius:20px}
+body[data-m="menu"] .stage>.go:not(.line),body[data-m="menu"] .form .go{background:#ffc83d;color:#141729;box-shadow:0 5px 0 #b98a14}
+body[data-m="menu"] .h1{font-size:40px}
+body[data-m="menu"] .tile .eyebrow{text-transform:none;letter-spacing:0;font-size:13.5px}
 .flrules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.4}
 .fhead{display:flex;align-items:center;gap:14px}
 #clanTop:empty,#clanBottom:empty{display:none}
@@ -835,7 +873,7 @@ function roomHost(){screen();const msg=el('p','msg'),bk=el('button','link back',
   const make=async kind=>{msg.textContent='';const nm=inp.value.trim();if(nm.length<2){msg.textContent=tt('Gi rommet et navn på minst to tegn først.','Give the room a name of at least two characters first.');inp.focus();return}
     const q=await sb.rpc('create_room',{room_name:nm,room_kind:kind});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
   const tiles=el('div','tiles');tiles.append(bigTile('light kq',ICON.quiz(),tt('Åpent i 1 time','Open for 1 hour'),tt('Vanlig quiz','Regular quiz'),tt('Velg','Choose'),()=>make('quiz')),bigTile('dark kf',ICON.flukt(),tt('Åpent i 15 minutter','Open for 15 minutes'),tt('Flukten','The Escape'),tt('Velg','Choose'),()=>make('flukt')));
-  const info=el('ul','flrules');[tt('Vanlig quiz: 25 spørsmål i fem runder med egne spørsmål. Best poengsum vinner.','Regular quiz: 25 questions in five rounds with their own questions. The best score wins.'),tt('Flukten: du er en fjellgeit på vei mot toppen. Åtte spørsmål med 25 sekunder på hvert. Sjeldne svar gir lange hopp, og den som kommer høyest, vinner.','The Escape: you are a mountain goat heading for the summit. Eight questions with 25 seconds each. Rare answers give long leaps, and whoever gets highest wins.')].forEach(t=>info.appendChild(el('li','',t)));
+  const info=el('ul','flrules');[tt('Vanlig quiz: 25 spørsmål i fem runder med egne spørsmål. Best poengsum vinner.','Regular quiz: 25 questions in five rounds with their own questions. The best score wins.'),tt('Flukten: du er en fjellgeit på vei mot toppen. Seks spørsmål med 25 sekunder på hvert og ett svar per spørsmål. Jo sjeldnere svar, jo høyere klatrer du, og den som kommer høyest, vinner.','The Escape: you are a mountain goat heading for the summit. Six questions with 25 seconds each and one answer per question. The rarer the answer, the higher you climb, and whoever gets highest wins.')].forEach(t=>info.appendChild(el('li','',t)));
   stage.append(bk,el('h1','h1',tt('Host et rom','Host a room')),form,el('h2','ph',tt('Velg spill','Choose the game')),tiles,msg,info)}
 function chooseKind(){return roomHost()}
 
@@ -950,7 +988,7 @@ function flScene(full,scale,seed){const SCL=scale||1,VR=Math.abs(seed|0)%4,ns='h
   const snow=mk('g',{class:'snow'},cam),flakes=[];const FY0=full?2:0,FY1=full?570:232;for(let i=0;i<(full?60:34);i++)flakes.push({e:mk('circle',{r:.8+rnd()*1.3,fill:'#fff'},snow),x:rnd()*440,y:FY0+rnd()*(FY1-FY0),v:18+rnd()*26,w:rnd()*6});
   const dust=mk('g',{class:'dust'},cam);
   // the goat, drawn around its feet at 0,0 and facing right
-  const goat=mk('g',{},cam),G=mk('g',{},goat);mk('ellipse',{cx:0,cy:1.2,rx:15,ry:3,fill:'#0b1d2c',opacity:.25},goat);goat.appendChild(G);
+  const goat=mk('g',{class:'goatg'},cam),G=mk('g',{},goat);mk('ellipse',{cx:0,cy:1.2,rx:15,ry:3,fill:'#0b1d2c',opacity:.25},goat);goat.appendChild(G);
   const leg=(far)=>{const p=mk('path',{fill:'none',stroke:far?'#b9c2d6':'#ffffff','stroke-width':2.7,'stroke-linecap':'round'},G),o=mk('path',{fill:'none',stroke:'#23283c','stroke-width':3.9,'stroke-linecap':'round'},G),hf=mk('circle',{r:1.5,fill:'#23283c'},G);G.insertBefore(o,p);return{p,o,hf}};
   const HIP=-9,LL=9,legs=[{x:-3.2,off:Math.PI,far:1},{x:4.6,off:0,far:1}].map(l=>Object.assign(l,leg(1)));
   const tail=mk('path',{d:'M-11,-16 q-5,-2 -6,-7',fill:'none',stroke:'#23283c','stroke-width':3.6,'stroke-linecap':'round'},G),tail2=mk('path',{d:'M-11,-16 q-5,-2 -6,-7',fill:'none',stroke:'#fff','stroke-width':2.2,'stroke-linecap':'round'},G);
@@ -1158,6 +1196,26 @@ function jxDaily(P0){const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+(((n%2)+2
       return of(m[1]?'pool.en.json':'pool.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>{if(jxStale(P))return new Promise(()=>{});const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
     return _boot(d)};
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B.dataset.m==='home'&&jxSlot()!==slot0)location.reload()})})();
+
+// ---- the screens before the quiz: a living mountain behind the start page, medallions for the five rounds, quieter forms ----
+(function(){const sky=el('div','jxsky');sky.id='jxsky';sky.setAttribute('aria-hidden','true');document.body.insertBefore(sky,document.body.firstChild);
+  let sc=null;const hour=()=>{try{return +new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',hour12:false}).format(new Date())%24}catch(e){return new Date().getHours()}};
+  const paint=()=>{const h=hour(),t=h>=21||h<6?'night':h<9?'dawn':h<16?'day':'dusk';B.dataset.sky=t;
+    if(!sc||!sc.svg.isConnected){sky.textContent='';sc=flScene(false,1,3);sc.svg.setAttribute('viewBox','40 52 320 150');sc.svg.removeAttribute('role');sc.svg.removeAttribute('aria-label');const st=el('i','jxstars'),fade=el('i','jxfade');sky.append(st,sc.svg,fade);sc.set(0,0)}};
+  const show=()=>{const m=B.dataset.m;if(m==='home'||m==='menu'){paint();if(sc)sc.start()}};
+  new MutationObserver(show).observe(B,{attributes:true,attributeFilter:['data-m']});show();setInterval(()=>{if(B.dataset.m==='home'||B.dataset.m==='menu')paint()},600000);
+  // countdown to the next quiz
+  const left=()=>{let h,mi;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date());h=+p.find(x=>x.type==='hour').value%24;mi=+p.find(x=>x.type==='minute').value}catch(e){const n=new Date();h=n.getHours();mi=n.getMinutes()}
+    const now=h*60+mi,nx=now<480?480:now<1200?1200:1920,d=nx-now,hh=Math.floor(d/60),mm=d%60;return tt('Ny quiz om ','New quiz in ')+(hh?hh+tt(' t ',' h '):'')+mm+' min'};
+  const tick=()=>{const td=$('today');if(td&&B.dataset.m==='home')td.textContent=left()};setInterval(tick,30000);
+  const EV=[['mc',tt('Fire svar, ett er riktig. Ingen klokke.','Four answers, one is right. No clock.'),30],['type',tt('Skriv svaret selv. Små skrivefeil godtas.','Type the answer yourself. Small typos are accepted.'),60],['top10',tt('Finn så mange av ti som du klarer på 120 sekunder med tre liv.','Find as many of ten as you can in 120 seconds with three lives.'),90],['map',tt('Trykk på riktig land på kartet.','Tap the right country on the map.'),50],['rare',tt('Ett svar per spørsmål. Jo sjeldnere svar, jo høyere klatrer geita.','One answer per question. The rarer the answer, the higher the goat climbs.'),100]];
+  const _wire=wire;wire=function(){_wire();tick();const ol=document.querySelector('.stage ol.events');if(ol){const sec=ol.closest('.panel'),box=el('section','jxev'),row=el('div','jxmed'),info=el('p','jxinfo');
+      box.appendChild(el('h2','jxh',tt('Fem runder, 330 poeng','Five rounds, 330 points')));let cur=-1;
+      const pick=k=>{cur=cur===k?-1:k;[...row.children].forEach((b,i)=>{b.classList.toggle('on',i===cur);b.setAttribute('aria-expanded',String(i===cur))});info.textContent=cur<0?tt('Trykk på en runde for å se hvordan den spilles.','Tap a round to see how it is played.'):EV[cur][1]+' '+tt('Opptil ','Up to ')+EV[cur][2]+tt(' poeng.',' points.')};
+      EV.forEach((e,k)=>{const b=el('button','jxm');b.type='button';b.style.setProperty('--c','var(--r'+(k+1)+')');b.append(el('b','',String(k+1)),el('span','',LAB[e[0]]));b.onclick=()=>pick(k);row.appendChild(b)});
+      box.append(row,info);sec.replaceWith(box);pick(-1)}
+    const cb=$('clanBox');if(cb)cb.classList.add('jxclan')};
+  try{if(B.dataset.m==='home')wire()}catch(e){}})();
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
