@@ -208,6 +208,7 @@ body[data-m="flukt"] .stage{padding-top:14px}
 .flscale span.past:before{background:var(--good)}.flscale span.at{color:var(--good)}.flscale span.at:before{width:17px;height:17px;margin-left:-8.500px;top:-20px;background:#fff;border:4px solid var(--good);box-sizing:border-box}
 .flsay{font-size:17px;font-weight:700}
 @keyframes rise{from{transform:translateY(10px);opacity:0}}
+.winner{background:#141729;color:#fff;border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;gap:2px;border-left:8px solid #ffc83d}.winner small{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffc83d}.winner b{font:800 28px/1.15 var(--disp);overflow-wrap:anywhere}.winner span{font-size:17px;color:#dfe2ee}
 .flrules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.4}
 .fhead{display:flex;align-items:center;gap:14px}
 #clanTop:empty,#clanBottom:empty{display:none}
@@ -778,10 +779,10 @@ async function roomHome(){screen();const title=tt('Spill mot venner','Play again
   const mine=el('div','rlist'),lab=el('h2','ph',tt('Rommene dine','Your rooms'));
   stage.append(backBtn(),head,tiles,lab,mine);mine.appendChild(el('p','hint',tt('Henter rommene dine …','Loading your rooms …')));
   const r=await sb.from('room_players').select('room_id,rooms(id,name,code,seed,kind,created_at,expires_at)').eq('user_id',me.id);mine.textContent='';
-  const rs=((r.data||[]).map(x=>x.rooms).filter(Boolean)).filter(x=>Date.now()-new Date(x.expires_at).getTime()<86400000).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  const rs=((r.data||[]).map(x=>x.rooms).filter(Boolean)).filter(x=>minsLeft(x)>-30).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   if(!rs.length){mine.appendChild(el('p','hint',tt('Du har ingen rom ennå. Host et rom, eller bli med i et med kode.','You have no rooms yet. Host one, or join one with a code.')));return}
-  rs.forEach(x=>{const b=el('button','rrow'+(minsLeft(x)>0?'':' closed')),ml=minsLeft(x),tx=el('span');b.type='button';tx.append(el('b','',x.name),el('small','',x.kind==='flukt'?tt('Flukten','The Escape'):tt('Vanlig quiz','Regular quiz')));
-    b.append(el('i',x.kind==='flukt'?'dot fl':'dot'),tx,el('em','',ml>0?ml+' min':tt('Stengt','Closed')));b.onclick=()=>roomView(x);mine.appendChild(b)})}
+  rs.forEach(x=>{const b=el('button','rrow'+(minsLeft(x)>0?'':' closed')),ml=minsLeft(x),tx=el('span');b.type='button';tx.append(el('b','',x.name),el('small','',(x.kind==='flukt'?tt('Flukten','The Escape'):tt('Vanlig quiz','Regular quiz'))+(ml>0?'':tt(' · stengt, borte om ',' · closed, gone in ')+(30+ml)+' min')));
+    b.append(el('i',x.kind==='flukt'?'dot fl':'dot'),tx,el('em','',ml>0?ml+' min':tt('Se vinner','See winner')));b.onclick=()=>roomView(x);mine.appendChild(b)})}
 
 function roomHost(){screen();const msg=el('p','msg'),bk=el('button','link back',tt('‹ Spill mot venner','‹ Play against friends'));bk.type='button';bk.onclick=roomHome;
   const [lab,inp]=field(tt('Navn på rommet','Name of the room'),'room-name','text','off',tt('f.eks. Julekveld','e.g. Game night'));inp.maxLength=24;const form=el('div','form');form.appendChild(lab);
@@ -805,12 +806,13 @@ async function roomView(room){screen();PLAY=null;const board=el('ol','board'),ms
   const url=location.origin+location.pathname+'?rom='+room.code,inv=tt('Bli med i rommet «','Join my room «')+room.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+room.code+')';
   const pi=panel(tt('Inviter venner','Invite friends')),code=el('div','code'),left=el('div');left.append(el('span','',tt('Romkode','Room code')),el('b','',room.code));code.append(left,copyBtn(tt('Kopier invitasjon','Copy invitation'),inv,msg));pi.appendChild(code);
   const rf=el('button','go line',tt('Oppdater poengtavla','Refresh the score board'));rf.type='button';rf.onclick=()=>roomView(room);
-  stage.append(bk,el('p','eyebrow',fl?tt('Rom · Flukten','Room · The Escape'):tt('Rom · Vanlig quiz','Room · Regular quiz')),el('h1','h1',room.name),st,ps,play,pi,msg,rf);
-  const ml=minsLeft(room),open=ml>0;st.className='rstat'+(open?'':' closed');st.textContent=open?tt('Åpent i ','Open for ')+ml+tt(' minutter til',' more minutes'):tt('Rommet er stengt','The room is closed');
+  const ml=minsLeft(room),open=ml>0,win=el('div','winner');win.hidden=true;pi.hidden=!open;
+  stage.append(bk,el('p','eyebrow',fl?tt('Rom · Flukten','Room · The Escape'):tt('Rom · Vanlig quiz','Room · Regular quiz')),el('h1','h1',room.name),st,win,ps,play,pi,msg,rf);if(!open)pi.remove();
+  st.className='rstat'+(open?'':' closed');st.textContent=open?tt('Åpent i ','Open for ')+ml+tt(' minutter til',' more minutes'):tt('Rommet er stengt','The room is closed');
   const m=await sb.from('room_players').select('user_id,profiles(username,tag)').eq('room_id',room.id),sc=await sb.from('room_scores').select('user_id,score,max').eq('room_id',room.id);
   if(m.error){board.textContent='';msg.textContent=errText(m.error);return}
   const unit=fl?' moh':' p',rows=fillBoard(board,m.data,sc.data,me.id,unit),mine=(sc.data||[]).some(x=>x.user_id===me.id),lead=rows[0]&&rows[0].s?rows[0]:null;
-  play.hidden=mine||ml<=(fl?-10:-20);if(!open&&lead){st.textContent=tt('Rommet er stengt. Vinner: ','The room is closed. Winner: ')+lead.name+' ('+lead.s.score+unit+')';board.firstChild.classList.add('win')}
+  play.hidden=mine||ml<=(fl?-10:-20);if(!open){st.textContent=tt('Rommet er stengt. Resultatet vises i ','The room is closed. The result is shown for ')+Math.max(1,30+ml)+tt(' minutter til.',' more minutes.');win.hidden=false;if(lead){win.append(el('small','',tt('Vinner','Winner')),el('b','',lead.name),el('span','',lead.s.score.toLocaleString(EN?'en-GB':'nb-NO')+unit));board.firstChild.classList.add('win')}else win.append(el('small','',tt('Ingen vinner','No winner')),el('span','',tt('Ingen rakk å spille før rommet stengte.','Nobody played before the room closed.')))}
   else if(open&&mine)st.textContent+=tt('. Du har spilt.','. You have played.')}
 
 function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
