@@ -1130,7 +1130,7 @@ try{RULE.rare=tt('Du er en fjellgeit på vei opp. Du gir ett svar på hvert spø
 // ---- the daily quiz can be played once per quiz; progress is kept so a closed app resumes ----
 const runKey=()=>'femkamp.run.'+((DAILY&&DAILY.id)||QUIZ_ID),runGet=()=>{try{return JSON.parse(localStorage.getItem(runKey())||'null')}catch(e){return null}},runSet=o=>{try{localStorage.setItem(runKey(),JSON.stringify(o))}catch(e){}};
 function jxSave(){if(PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;runSet({i:S.i+1,score:S.score,res:S.res,pick:S.pick||{},streak:S.streak||0,done:S.i+1>=Q.length})}
-function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.append(b,el('p','eyebrow',tt('Dagens quiz','Today\'s quiz')),el('div','total',String(st.score|0)),el('h1','verdict',tt('Du har spilt dagens quiz.','You have played today\'s quiz.')),el('p','lead',tt('Hver quiz kan bare tas én gang. Kom tilbake når det ligger ute en ny, eller spill mot venner i et rom.','Each quiz can only be played once. Come back when a new one is out, or play against friends in a room.')));const r=el('button','go',tt('Spill mot venner','Play against friends'));r.type='button';r.onclick=roomHome;stage.appendChild(r)}
+function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.append(b,el('p','eyebrow',tt('Dagens quiz','Today\'s quiz')),el('div','total',String(st.score|0)),el('h1','verdict',tt('Du har spilt dagens quiz.','You have played today\'s quiz.')),el('p','lead',tt('Hver quiz kan bare tas én gang. Det kommer en ny hver dag klokka 08.00 og 20.00. I mellomtiden kan du spille mot venner i et rom.','Each quiz can only be played once. A new one arrives every day at 08:00 and 20:00 Norwegian time. Meanwhile you can play against friends in a room.')));const r=el('button','go',tt('Spill mot venner','Play against friends'));r.type='button';r.onclick=roomHome;stage.appendChild(r)}
 (function(){const _wire=wire;wire=function(){_wire();const bt=$('startBtn');if(!bt||!ready||!DAILY)return;const st=runGet(),lock=sc=>{bt.textContent=tt('Spilt · ','Played · ')+(sc|0)+' p';bt.onclick=jxPlayed};
     if(st&&st.done)lock(st.score);
     else{if(st&&st.i>0&&st.i<DAILY.Q.length){bt.textContent=tt('Fortsett','Continue');bt.onclick=()=>{S={i:st.i,score:st.score|0,res:Array.isArray(st.res)?st.res:[],pick:st.pick||{},streak:st.streak|0};introSeen=-1;show()}}
@@ -1139,6 +1139,18 @@ function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.appen
     stage.querySelectorAll('button').forEach(b=>{if(b.textContent===tt('Spill en gang til','Play again'))b.remove()})};
   const _fin2=finish;finish=function(pts,ok,head,sub,x){const was=done;_fin2(pts,ok,head,sub,x);if(!was)jxSave()};
   try{if(ready)wire()}catch(e){}})();
+
+// ---- the daily quiz is drawn from the pool: a new one at 08:00 and 20:00 Oslo time, no repeats until the pool is used up ----
+function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Oslo',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hour12:false}).formatToParts(new Date()),g=t=>+p.find(x=>x.type===t).value;y=g('year');m=g('month');d=g('day');h=g('hour')%24}catch(e){const n=new Date();y=n.getFullYear();m=n.getMonth()+1;d=n.getDate();h=n.getHours()}
+  return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
+function jxDaily(P){const n=jxSlot(),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+  ORDER.forEach((t,ti)=>{const len=P[t].length,r=rng(977*(ti+1)),idx=P[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}
+    for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}});
+  return {id:'d'+n,label:'',questions:qs}}
+(function(){const _boot=boot,slot0=jxSlot();boot=function(d){const of=window.fetch.bind(window);window.fetch=(u,o)=>{const m=typeof u==='string'&&/^quiz(\.en)?\.json$/.exec(u);if(!m)return of(u,o);
+      return of(m[1]?'pool.en.json':'pool.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>{const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
+    return _boot(d)};
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B.dataset.m==='home'&&jxSlot()!==slot0)location.reload()})})();
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
