@@ -1,105 +1,109 @@
 {
- "id": "2026-12-25-natt",
- "label": "First edition",
+ "id": "2026-12-25-b",
+ "label": "Second edition",
  "questions": [
   {
    "t": "mc",
-   "q": "Roughly how old are the great pyramids of Giza?",
+   "q": "Who discovered penicillin in 1928?",
    "o": [
-    "2,000 years",
-    "3,000 years",
-    "4,500 years",
-    "8,000 years"
+    "Louis Pasteur",
+    "Alexander Fleming",
+    "Marie Curie",
+    "Edward Jenner"
    ],
-   "a": 2,
-   "x": "The Great Pyramid of Khufu was finished around 2560 BC and was the tallest structure in the world for almost 4,000 years. It is so old that Cleopatra lived closer in time to the Moon landing than to the building of the pyramid.",
+   "a": 1,
+   "x": "Fleming came back from holiday and saw that a mould had killed the bacteria in one of his dishes. Penicillin was not mass-produced until the 1940s, and it has saved millions of lives since. Today the problem is that bacteria are becoming resistant because we use too many antibiotics.",
    "v": {
     "tl": [
      [
-      "c. 2560 BC",
-      "The Great Pyramid is finished"
+      "1796",
+      "Jenner makes the first vaccine"
      ],
      [
-      "c. 1323 BC",
-      "Pharaoh Tutankhamun dies"
+      "1860s",
+      "Pasteur shows that germs cause disease"
      ],
      [
-      "30 BC",
-      "Cleopatra dies, Egypt becomes Roman"
+      "1928",
+      "Fleming discovers penicillin"
      ],
      [
-      "AD 1969",
-      "The Moon landing"
+      "1940s",
+      "Penicillin is mass-produced"
      ]
     ],
-    "hi": "c. 2560 BC"
+    "hi": "1928"
    }
   },
   {
    "t": "mc",
-   "q": "What was the Cold War?",
+   "q": "In what year did the First World War end?",
    "o": [
-    "A war over the Arctic between Norway and the Soviet Union",
-    "The Winter War between Finland and the Soviet Union",
-    "A power struggle between the USA and the Soviet Union without direct war between them",
-    "A trade war over oil in the 1970s"
+    "1916",
+    "1918",
+    "1919",
+    "1921"
    ],
-   "a": 2,
-   "x": "From the late 1940s until 1991 the two superpowers competed over weapons, space and allies. They never fought each other directly, but backed opposite sides in wars such as Korea and Vietnam. The world came closest to nuclear war during the Cuban Missile Crisis in 1962.",
+   "a": 1,
+   "x": "The armistice began at 11 o'clock on 11 November 1918. The peace treaty at Versailles was signed the year after, and its harsh terms for Germany are seen as one of the causes of the next world war.",
    "v": {
     "tl": [
      [
-      "1949",
-      "NATO is founded"
+      "1914",
+      "The war begins"
      ],
      [
-      "1961",
-      "The Berlin Wall is built"
+      "1917",
+      "The USA enters the war"
      ],
      [
-      "1962",
-      "The Cuban Missile Crisis"
+      "1918",
+      "Armistice on 11 November"
      ],
      [
-      "1989",
-      "The Berlin Wall falls"
+      "1919",
+      "Treaty of Versailles"
      ],
      [
-      "1991",
-      "The Soviet Union is dissolved"
+      "1939",
+      "The Second World War begins"
      ]
     ],
-    "hi": "1962"
+    "hi": "1918"
    }
   },
   {
    "t": "mc",
-   "q": "How many degrees do the angles of a quadrilateral add up to?",
+   "q": "How is 0.25 written as a fraction?",
    "o": [
-    "180",
-    "270",
-    "360",
-    "540"
+    "1/2",
+    "1/5",
+    "2/5",
+    "1/4"
    ],
-   "a": 2,
-   "x": "A quadrilateral can be split into two triangles, and each triangle has 180 degrees. You can work out any polygon this way: subtract two from the number of corners and multiply by 180.",
+   "a": 3,
+   "x": "0.25 means 25 hundredths. 25/100 can be simplified to 1/4 because 25 goes into 100 four times. In the same way 0.5 = 1/2, 0.2 = 1/5 and 0.75 = 3/4.",
    "v": {
     "rows": [
      [
-      "Triangle",
-      "180°"
+      "0.5",
+      "1/2"
      ],
      [
-      "Quadrilateral, 2 triangles",
-      "360°"
+      "0.25",
+      "1/4"
      ],
      [
-      "Pentagon, 3 triangles",
-      "540°"
+      "0.2",
+      "1/5"
      ],
      [
-      "Hexagon, 4 triangles",
-      "720°"
+      "0.125",
+      "1/8"
+     ],
+     [
+      "0.75",
+      "3/4"
      ]
     ],
     "plain": 1
@@ -107,322 +111,306 @@
   },
   {
    "t": "mc",
-   "q": "What is the deepest lake in the world?",
+   "q": "Which country has the most islands in the world?",
    "o": [
-    "The Caspian Sea",
-    "Lake Baikal",
-    "Lake Tanganyika",
-    "Lake Superior"
-   ],
-   "a": 1,
-   "x": "Lake Baikal in Siberia is 1,642 metres deep and holds about a fifth of all the liquid fresh water on the Earth's surface. It is also the oldest lake in the world, around 25 million years. The Caspian Sea is the largest by area, but it is salty.",
-   "v": {
-    "bars": [
-     [
-      "Baikal",
-      1642
-     ],
-     [
-      "Tanganyika",
-      1470
-     ],
-     [
-      "Caspian Sea",
-      1025
-     ],
-     [
-      "Mjøsa, Norway",
-      453
-     ]
-    ],
-    "unit": " metres at the deepest point"
-   }
-  },
-  {
-   "t": "mc",
-   "q": "What is the main reason sea level is rising?",
-   "o": [
-    "It rains more than before",
-    "The sea floor is rising",
-    "Ice on land is melting, and warmer water takes up more room",
-    "The Moon is pulling harder on the sea"
+    "Indonesia",
+    "The Philippines",
+    "Sweden",
+    "Greece"
    ],
    "a": 2,
-   "x": "About half comes from melting glaciers and the ice sheets on Greenland and Antarctica. Most of the rest is because water expands as it warms. Ice that is already floating in the sea barely raises the level when it melts, just like ice cubes in a glass."
-  },
-  {
-   "t": "mc",
-   "q": "Who was the first woman to win a Nobel Prize?",
-   "o": [
-    "Florence Nightingale",
-    "Marie Curie",
-    "Rosalind Franklin",
-    "Mother Teresa"
-   ],
-   "a": 1,
-   "x": "Marie Curie won the physics prize in 1903 for her research on radioactivity, and the chemistry prize in 1911 for discovering the elements polonium and radium. She is still the only person to win Nobel Prizes in two different sciences.",
-   "v": {
-    "tl": [
-     [
-      "1898",
-      "Discovers polonium and radium"
-     ],
-     [
-      "1903",
-      "Nobel Prize in Physics"
-     ],
-     [
-      "1911",
-      "Nobel Prize in Chemistry"
-     ],
-     [
-      "1934",
-      "Dies from radiation damage"
-     ]
-    ],
-    "hi": "1903"
-   }
-  },
-  {
-   "t": "type",
-   "q": "What percentage is three quarters?",
-   "a": [
-    "75",
-    "seventy-five",
-    "seventy five"
-   ],
-   "x": "One quarter is 25%, so three of them make 75%. Learn the common ones by heart: 1/2 = 50%, 1/4 = 25%, 1/5 = 20% and 1/10 = 10%.",
-   "v": {
-    "rows": [
-     [
-      "1/4",
-      "25%"
-     ],
-     [
-      "2/4 = 1/2",
-      "50%"
-     ],
-     [
-      "3/4",
-      "75%"
-     ]
-    ]
-   }
-  },
-  {
-   "t": "type",
-   "q": "In what year was the union between Norway and Sweden dissolved?",
-   "a": [
-    "1905"
-   ],
-   "x": "The Norwegian parliament declared the union dissolved on 7 June 1905, and a referendum gave an almost unanimous yes. Later that year the Danish Prince Carl was chosen as king and took the name Haakon VII.",
-   "v": {
-    "tl": [
-     [
-      "1814",
-      "Norway's constitution, and union with Sweden"
-     ],
-     [
-      "1905",
-      "The union is dissolved, Haakon VII becomes king"
-     ],
-     [
-      "1940",
-      "Germany occupies Norway"
-     ],
-     [
-      "1945",
-      "Norway is free again"
-     ]
-    ],
-    "hi": "1905"
-   }
-  },
-  {
-   "t": "type",
-   "q": "Which country in Africa has the most inhabitants?",
-   "a": [
-    "Nigeria"
-   ],
-   "x": "Nigeria has around 230 million people and is among the fastest-growing countries in the world. Half the population is under 18.",
+   "x": "Sweden has around 267,000 islands, and Norway follows close behind with around 239,000. Most of them are small and uninhabited. Indonesia is the largest island nation in the world, but has \"only\" about 17,000 islands.",
    "v": {
     "bars": [
      [
-      "Nigeria",
-      230
+      "Sweden",
+      267
      ],
      [
-      "Ethiopia",
-      130
+      "Norway",
+      239
      ],
      [
-      "Egypt",
-      115
+      "Finland",
+      178
      ],
      [
-      "DR Congo",
-      105
+      "Canada",
+      52
+     ],
+     [
+      "Indonesia",
+      17
      ]
     ],
-    "unit": " million inhabitants, approximate"
+    "unit": " thousand islands, approximate"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "What is the main job of the James Webb Space Telescope?",
+   "o": [
+    "To warn about asteroids heading for Earth",
+    "To see the first galaxies in infrared light",
+    "To take weather pictures of Earth",
+    "To send signals to rovers on Mars"
+   ],
+   "a": 1,
+   "x": "The telescope was launched on Christmas Day 2021 and sits 1.5 million kilometres from Earth. Its mirror is 6.5 metres wide and catches infrared light that has travelled for more than 13 billion years. That is how we see what the universe looked like when it was young."
+  },
+  {
+   "t": "mc",
+   "q": "Which city was the capital of the Eastern Roman Empire?",
+   "o": [
+    "Rome",
+    "Athens",
+    "Constantinople",
+    "Alexandria"
+   ],
+   "a": 2,
+   "x": "Emperor Constantine made the city his capital in the year 330, and the empire lived on for almost a thousand years after the Western Roman Empire fell. In 1453 the city was conquered by the Ottomans. Today it is called Istanbul and is the largest city in Turkey.",
+   "v": {
+    "tl": [
+     [
+      "330",
+      "Constantinople becomes the capital"
+     ],
+     [
+      "476",
+      "The Western Roman Empire falls"
+     ],
+     [
+      "1453",
+      "The Ottomans conquer the city"
+     ],
+     [
+      "1930",
+      "The city is officially named Istanbul"
+     ]
+    ],
+    "hi": "1453"
    }
   },
   {
    "t": "type",
-   "q": "What was the surname of the US president for most of the Second World War?",
+   "q": "What is 15 × 15?",
    "a": [
-    "Roosevelt",
-    "Franklin D. Roosevelt",
-    "Franklin Roosevelt",
-    "FDR"
+    "225"
    ],
-   "x": "Franklin D. Roosevelt led the USA from 1933 until he died in April 1945, a few weeks before the war in Europe ended. He is the only person elected president four times. Vice President Harry Truman took over and decided to use the atomic bombs."
-  },
-  {
-   "t": "type",
-   "q": "How many bones does an adult human have?",
-   "a": [
-    "206"
-   ],
-   "x": "A newborn has around 300 bones and pieces of cartilage, but many of them fuse. More than half of the 206 are in the hands and feet. The smallest is the stirrup in the ear, and the largest is the thigh bone."
-  },
-  {
-   "t": "type",
-   "q": "How many seconds are there in an hour?",
-   "a": [
-    "3600"
-   ],
-   "x": "60 seconds in a minute and 60 minutes in an hour give 60 × 60 = 3,600. A day has 86,400 seconds.",
+   "x": "The trick for numbers ending in 5: multiply the first digit by the next number up, and put 25 after it. 1 × 2 = 2, so 225. In the same way 25 × 25 = 625 and 35 × 35 = 1,225.",
    "v": {
     "rows": [
      [
-      "Seconds in a minute",
-      "60"
+      "15 × 15: 1 × 2, then 25",
+      "225"
+     ],
+     [
+      "25 × 25: 2 × 3, then 25",
+      "625"
+     ],
+     [
+      "35 × 35: 3 × 4, then 25",
+      "1225"
+     ]
+    ],
+    "plain": 1
+   }
+  },
+  {
+   "t": "type",
+   "q": "In what year did Christopher Columbus reach the Americas?",
+   "a": [
+    "1492"
+   ],
+   "x": "Columbus sailed for Spain and believed he had reached India. That is why the native peoples were called Indians. He was not the first European there, as Leif Erikson reached North America around the year 1000.",
+   "v": {
+    "tl": [
+     [
+      "c. 1000",
+      "Leif Erikson reaches North America"
+     ],
+     [
+      "1492",
+      "Columbus lands in the Caribbean"
+     ],
+     [
+      "1498",
+      "Vasco da Gama reaches India"
+     ],
+     [
+      "1522",
+      "The first voyage around the world is completed"
+     ]
+    ],
+    "hi": "1492"
+   }
+  },
+  {
+   "t": "type",
+   "q": "What is the highest mountain in the world?",
+   "a": [
+    "Mount Everest",
+    "Everest",
+    "Mt Everest",
+    "Mt. Everest",
+    "Chomolungma"
+   ],
+   "x": "The summit is 8,849 metres above sea level, on the border between Nepal and China. Edmund Hillary and Tenzing Norgay were the first to reach it, in 1953. Measured from its base on the sea floor, the volcano Mauna Kea in Hawaii is actually taller."
+  },
+  {
+   "t": "type",
+   "q": "Which country was invaded by the USA and its allies in 2003, toppling Saddam Hussein?",
+   "a": [
+    "Iraq",
+    "Irak"
+   ],
+   "x": "The USA and Britain justified the invasion by saying Iraq had weapons of mass destruction, but no such weapons were ever found. Saddam Hussein was captured the same year. The war and the unrest that followed lasted for many years."
+  },
+  {
+   "t": "type",
+   "q": "Which planet is the largest in the solar system?",
+   "a": [
+    "Jupiter"
+   ],
+   "x": "Jupiter is so big that more than 1,300 Earths would fit inside it. It is made mostly of hydrogen and helium and has no solid surface. The Great Red Spot is a storm that has raged for hundreds of years."
+  },
+  {
+   "t": "type",
+   "q": "How many minutes are there in a day?",
+   "a": [
+    "1440"
+   ],
+   "x": "24 hours times 60 minutes gives 1,440. A handy rule of thumb is that 1,000 minutes is a little under 17 hours.",
+   "v": {
+    "rows": [
+     [
+      "Hours in a day",
+      "24"
      ],
      [
       "Minutes in an hour",
       "60"
      ],
      [
-      "60 × 60",
-      "3600"
+      "24 × 60",
+      "1440"
      ]
     ]
    }
   },
   {
    "t": "top10",
-   "q": "Name the 10 largest countries in Asia by area.",
-   "h": "The Asian part of Russia counts.",
+   "q": "Name the 10 largest countries in Africa by area.",
    "a": [
     {
-     "name": "Russia",
+     "name": "Algeria",
      "pts": 1,
      "al": [
-      "Russia",
-      "russland"
+      "Algeria",
+      "algerie"
      ]
     },
     {
-     "name": "China",
+     "name": "DR Congo",
      "pts": 1,
      "al": [
-      "China",
-      "kina"
+      "DR Congo",
+      "congo",
+      "democratic republic of the congo",
+      "drc",
+      "congo kinshasa",
+      "kongo",
+      "dr kongo"
      ]
     },
     {
-     "name": "India",
+     "name": "Sudan",
      "pts": 1,
      "al": [
-      "India"
+      "Sudan"
      ]
     },
     {
-     "name": "Kazakhstan",
+     "name": "Libya",
      "pts": 1,
      "al": [
-      "Kazakhstan",
-      "kasakhstan",
-      "kazakstan"
+      "Libya"
      ]
     },
     {
-     "name": "Saudi Arabia",
+     "name": "Chad",
      "pts": 1,
      "al": [
-      "Saudi Arabia",
-      "saudi-arabia",
-      "saudi"
+      "Chad",
+      "tsjad"
      ]
     },
     {
-     "name": "Indonesia",
+     "name": "Niger",
      "pts": 1,
      "al": [
-      "Indonesia"
+      "Niger"
      ]
     },
     {
-     "name": "Iran",
+     "name": "Angola",
      "pts": 1,
      "al": [
-      "Iran"
+      "Angola"
      ]
     },
     {
-     "name": "Mongolia",
+     "name": "Mali",
      "pts": 1,
      "al": [
-      "Mongolia"
+      "Mali"
      ]
     },
     {
-     "name": "Pakistan",
+     "name": "South Africa",
      "pts": 1,
      "al": [
-      "Pakistan"
+      "South Africa",
+      "sør-afrika"
      ]
     },
     {
-     "name": "Turkey",
+     "name": "Ethiopia",
      "pts": 1,
      "al": [
-      "Turkey",
-      "türkiye",
-      "turkiye",
-      "tyrkia"
+      "Ethiopia",
+      "etiopia"
      ]
     }
    ],
-   "x": "Siberia alone is larger than China. Kazakhstan is the largest country in the world with no coast on an ocean. Turkey is included because almost all of the country lies in Asia.",
+   "x": "Algeria became the largest country in Africa when South Sudan broke away from Sudan in 2011. Five of the ten lie wholly or partly in the Sahara. Egypt and Nigeria are large in population, but do not make the list by area.",
    "v": {
     "wm": [
-     "Russland",
-     "Kina",
-     "India",
-     "Kasakhstan",
-     "Saudi-Arabia",
-     "Indonesia",
-     "Iran",
-     "Mongolia",
-     "Pakistan",
-     "Tyrkia"
+     "Algerie",
+     "Kongo",
+     "Sudan",
+     "Libya",
+     "Tsjad",
+     "Niger",
+     "Angola",
+     "Mali",
+     "Sør-Afrika",
+     "Etiopia"
     ],
-    "map": "asia"
+    "map": "afrika"
    }
   },
   {
    "t": "top10",
-   "q": "Name the first 10 triangular numbers.",
-   "h": "Start with 1, add 2, then 3, then 4 and so on.",
+   "q": "The Fibonacci sequence starts 1, 1. Name the next 10 numbers.",
+   "h": "Each number is the sum of the two before it.",
    "enter": true,
    "a": [
     {
-     "name": "1",
+     "name": "2",
      "pts": 1,
      "al": [
-      "1"
+      "2"
      ]
     },
     {
@@ -433,24 +421,24 @@
      ]
     },
     {
-     "name": "6",
+     "name": "5",
      "pts": 1,
      "al": [
-      "6"
+      "5"
      ]
     },
     {
-     "name": "10",
+     "name": "8",
      "pts": 1,
      "al": [
-      "10"
+      "8"
      ]
     },
     {
-     "name": "15",
+     "name": "13",
      "pts": 1,
      "al": [
-      "15"
+      "13"
      ]
     },
     {
@@ -461,24 +449,10 @@
      ]
     },
     {
-     "name": "28",
+     "name": "34",
      "pts": 1,
      "al": [
-      "28"
-     ]
-    },
-    {
-     "name": "36",
-     "pts": 1,
-     "al": [
-      "36"
-     ]
-    },
-    {
-     "name": "45",
-     "pts": 1,
-     "al": [
-      "45"
+      "34"
      ]
     },
     {
@@ -487,198 +461,399 @@
      "al": [
       "55"
      ]
+    },
+    {
+     "name": "89",
+     "pts": 1,
+     "al": [
+      "89"
+     ]
+    },
+    {
+     "name": "144",
+     "pts": 1,
+     "al": [
+      "144"
+     ]
     }
    ],
-   "x": "The name comes from the fact that you can arrange that many balls in a triangle, like the pins in bowling: 1 + 2 + 3 + 4 = 10. The hundredth triangular number is 5,050, the sum of all the numbers from 1 to 100.",
+   "x": "Divide a Fibonacci number by the one before it and you get closer and closer to 1.618, known as the golden ratio. 144 is special: it is the twelfth number in the sequence, and 12 × 12 = 144.",
    "v": {
     "seq": [
      1,
+     1,
+     2,
      3,
-     6,
-     10,
-     15,
+     5,
+     8,
+     13,
      21,
-     28,
-     36,
-     45,
-     55
-    ]
+     34,
+     55,
+     89,
+     144
+    ],
+    "hi": 144
    }
   },
   {
    "t": "top10",
-   "q": "Name the last 10 prime ministers of Norway.",
-   "h": "Ten different people, from today back to the 1970s. Surnames are enough.",
+   "q": "Name the 10 US states with the most inhabitants.",
+   "h": "As of 2025.",
    "a": [
     {
-     "name": "Jonas Gahr Støre",
+     "name": "California",
      "pts": 1,
      "al": [
-      "Jonas Gahr Støre",
-      "støre",
-      "jonas gahr store",
-      "store",
-      "gahr støre"
+      "California"
      ]
     },
     {
-     "name": "Erna Solberg",
+     "name": "Texas",
      "pts": 1,
      "al": [
-      "Erna Solberg",
-      "solberg",
-      "erna"
+      "Texas"
      ]
     },
     {
-     "name": "Jens Stoltenberg",
+     "name": "Florida",
      "pts": 1,
      "al": [
-      "Jens Stoltenberg",
-      "stoltenberg",
-      "jens"
+      "Florida"
      ]
     },
     {
-     "name": "Kjell Magne Bondevik",
+     "name": "New York",
      "pts": 1,
      "al": [
-      "Kjell Magne Bondevik",
-      "bondevik"
+      "New York"
      ]
     },
     {
-     "name": "Thorbjørn Jagland",
+     "name": "Pennsylvania",
      "pts": 1,
      "al": [
-      "Thorbjørn Jagland",
-      "jagland"
+      "Pennsylvania"
      ]
     },
     {
-     "name": "Gro Harlem Brundtland",
+     "name": "Illinois",
      "pts": 1,
      "al": [
-      "Gro Harlem Brundtland",
-      "brundtland",
-      "gro"
+      "Illinois"
      ]
     },
     {
-     "name": "Jan P. Syse",
+     "name": "Ohio",
      "pts": 1,
      "al": [
-      "Jan P. Syse",
-      "syse",
-      "jan syse"
+      "Ohio"
      ]
     },
     {
-     "name": "Kåre Willoch",
+     "name": "Georgia",
      "pts": 1,
      "al": [
-      "Kåre Willoch",
-      "willoch"
+      "Georgia"
      ]
     },
     {
-     "name": "Odvar Nordli",
+     "name": "North Carolina",
      "pts": 1,
      "al": [
-      "Odvar Nordli",
-      "nordli"
+      "North Carolina",
+      "nord-carolina"
      ]
     },
     {
-     "name": "Trygve Bratteli",
+     "name": "Michigan",
      "pts": 1,
      "al": [
-      "Trygve Bratteli",
-      "bratteli"
+      "Michigan"
      ]
     }
    ],
-   "x": "Gro Harlem Brundtland became Norway's first female prime minister in 1981. Several of the ten have served more than once, among them Brundtland, Bondevik and Stoltenberg, who later became Secretary General of NATO.",
-   "v": {
-    "tl": [
-     [
-      "1971–76",
-      "Bratteli, with a break"
-     ],
-     [
-      "1976–81",
-      "Nordli"
-     ],
-     [
-      "1981",
-      "Brundtland for the first time"
-     ],
-     [
-      "1981–86",
-      "Willoch"
-     ],
-     [
-      "1986–96",
-      "Brundtland, interrupted by Syse 1989–90"
-     ],
-     [
-      "1996–97",
-      "Jagland"
-     ],
-     [
-      "1997–2005",
-      "Bondevik, interrupted by Stoltenberg 2000–01"
-     ],
-     [
-      "2005–13",
-      "Stoltenberg"
-     ],
-     [
-      "2013–21",
-      "Solberg"
-     ],
-     [
-      "2021–",
-      "Støre"
-     ]
-    ],
-    "hi": ""
-   }
+   "x": "California has almost 40 million inhabitants, more than the whole of Canada. Texas and Florida are growing fastest, while New York and Illinois have stood still. A state's population decides how many electors it gets in the presidential election."
   },
   {
    "t": "map",
-   "q": "Tap Switzerland.",
+   "q": "Tap Czechia.",
    "m": "europa",
-   "a": "Sveits"
+   "a": "Tsjekkia"
   },
   {
    "t": "map",
-   "q": "Tap Croatia.",
+   "q": "Tap Romania.",
    "m": "europa",
-   "a": "Kroatia"
+   "a": "Romania"
   },
   {
    "t": "map",
-   "q": "Tap Kenya.",
+   "q": "Tap Tanzania.",
    "m": "afrika",
-   "a": "Kenya"
+   "a": "Tanzania"
   },
   {
    "t": "map",
-   "q": "Tap Venezuela.",
+   "q": "Tap Peru.",
    "m": "sorAmerika",
-   "a": "Venezuela"
+   "a": "Peru"
   },
   {
    "t": "map",
-   "q": "Tap Thailand.",
+   "q": "Tap Saudi Arabia.",
    "m": "asia",
-   "a": "Thailand"
+   "a": "Saudi-Arabia"
   },
   {
    "t": "rare",
-   "q": "Name a country that borders Germany.",
+   "q": "Name a country that borders France in Europe.",
    "a": [
+    {
+     "name": "Spain",
+     "pts": 2,
+     "al": [
+      "Spain",
+      "spania"
+     ]
+    },
+    {
+     "name": "Germany",
+     "pts": 2,
+     "al": [
+      "Germany",
+      "tyskland"
+     ]
+    },
+    {
+     "name": "Italy",
+     "pts": 4,
+     "al": [
+      "Italy",
+      "italia"
+     ]
+    },
+    {
+     "name": "Belgium",
+     "pts": 4,
+     "al": [
+      "Belgium",
+      "belgia"
+     ]
+    },
+    {
+     "name": "Switzerland",
+     "pts": 6,
+     "al": [
+      "Switzerland",
+      "sveits"
+     ]
+    },
+    {
+     "name": "Luxembourg",
+     "pts": 8,
+     "al": [
+      "Luxembourg",
+      "luxemburg"
+     ]
+    },
+    {
+     "name": "Andorra",
+     "pts": 10,
+     "al": [
+      "Andorra"
+     ]
+    },
+    {
+     "name": "Monaco",
+     "pts": 10,
+     "al": [
+      "Monaco"
+     ]
+    }
+   ],
+   "x": "France has eight neighbours in Europe. Even so, its longest land border is in South America, where French Guiana borders Brazil.",
+   "v": {
+    "wm": [
+     "Spania",
+     "Tyskland",
+     "Italia",
+     "Belgia",
+     "Sveits",
+     "Luxembourg",
+     "Andorra",
+     "Monaco"
+    ],
+    "map": "europa",
+    "cap": "Andorra and Monaco are almost too small to see."
+   }
+  },
+  {
+   "t": "rare",
+   "q": "Name one of the seven continents.",
+   "a": [
+    {
+     "name": "Europe",
+     "pts": 2,
+     "al": [
+      "Europe",
+      "europa"
+     ]
+    },
+    {
+     "name": "Asia",
+     "pts": 2,
+     "al": [
+      "Asia"
+     ]
+    },
+    {
+     "name": "Africa",
+     "pts": 2,
+     "al": [
+      "Africa",
+      "afrika"
+     ]
+    },
+    {
+     "name": "North America",
+     "pts": 4,
+     "al": [
+      "North America",
+      "nord-amerika"
+     ]
+    },
+    {
+     "name": "South America",
+     "pts": 6,
+     "al": [
+      "South America",
+      "sør-amerika"
+     ]
+    },
+    {
+     "name": "Oceania",
+     "pts": 8,
+     "al": [
+      "Oceania",
+      "australia",
+      "australasia",
+      "oseania"
+     ]
+    },
+    {
+     "name": "Antarctica",
+     "pts": 10,
+     "al": [
+      "Antarctica",
+      "antarktis",
+      "the antarctic"
+     ]
+    }
+   ],
+   "x": "Asia is the largest and has more than half the world's population. Antarctica is the only continent with no permanent residents. Europe and Asia are really joined in one landmass, and the divide at the Ural Mountains is an old convention more than a natural border."
+  },
+  {
+   "t": "rare",
+   "q": "Name a letter that is used as a Roman numeral.",
+   "a": [
+    {
+     "name": "I",
+     "pts": 2,
+     "al": [
+      "I"
+     ]
+    },
+    {
+     "name": "V",
+     "pts": 2,
+     "al": [
+      "V"
+     ]
+    },
+    {
+     "name": "X",
+     "pts": 2,
+     "al": [
+      "X"
+     ]
+    },
+    {
+     "name": "C",
+     "pts": 6,
+     "al": [
+      "C"
+     ]
+    },
+    {
+     "name": "M",
+     "pts": 6,
+     "al": [
+      "M"
+     ]
+    },
+    {
+     "name": "L",
+     "pts": 8,
+     "al": [
+      "L"
+     ]
+    },
+    {
+     "name": "D",
+     "pts": 10,
+     "al": [
+      "D"
+     ]
+    }
+   ],
+   "x": "The Romans had seven numerals and no zero. When a smaller symbol stands before a larger one, you subtract: IV is 4 and IX is 9. The year 2026 is written MMXXVI.",
+   "v": {
+    "rows": [
+     [
+      "I",
+      "1"
+     ],
+     [
+      "V",
+      "5"
+     ],
+     [
+      "X",
+      "10"
+     ],
+     [
+      "L",
+      "50"
+     ],
+     [
+      "C",
+      "100"
+     ],
+     [
+      "D",
+      "500"
+     ],
+     [
+      "M",
+      "1000"
+     ]
+    ],
+    "plain": 1
+   }
+  },
+  {
+   "t": "rare",
+   "q": "Name a Nordic country or self-governing territory.",
+   "a": [
+    {
+     "name": "Sweden",
+     "pts": 2,
+     "al": [
+      "Sweden",
+      "sverige"
+     ]
+    },
     {
      "name": "Denmark",
      "pts": 2,
@@ -688,11 +863,70 @@
      ]
     },
     {
-     "name": "Poland",
+     "name": "Norway",
      "pts": 2,
      "al": [
-      "Poland",
-      "polen"
+      "Norway",
+      "norge"
+     ]
+    },
+    {
+     "name": "Finland",
+     "pts": 4,
+     "al": [
+      "Finland"
+     ]
+    },
+    {
+     "name": "Iceland",
+     "pts": 6,
+     "al": [
+      "Iceland",
+      "island"
+     ]
+    },
+    {
+     "name": "Greenland",
+     "pts": 10,
+     "al": [
+      "Greenland",
+      "grønland"
+     ]
+    },
+    {
+     "name": "Faroe Islands",
+     "pts": 10,
+     "al": [
+      "Faroe Islands",
+      "the faroe islands",
+      "faroes",
+      "færøyene"
+     ]
+    },
+    {
+     "name": "Åland",
+     "pts": 10,
+     "al": [
+      "Åland",
+      "aland",
+      "aland islands",
+      "åland islands"
+     ]
+    }
+   ],
+   "x": "The Nordic region is five countries and three self-governing territories. Greenland and the Faroe Islands belong to Denmark, and Åland belongs to Finland, but all three have their own flag and their own seat on the Nordic Council. Scandinavia is only Norway, Sweden and Denmark."
+  },
+  {
+   "t": "rare",
+   "q": "Name a country that uses the euro as its currency.",
+   "h": "Countries in the eurozone, as of 2026.",
+   "a": [
+    {
+     "name": "Germany",
+     "pts": 2,
+     "al": [
+      "Germany",
+      "tyskland"
      ]
     },
     {
@@ -701,6 +935,22 @@
      "al": [
       "France",
       "frankrike"
+     ]
+    },
+    {
+     "name": "Spain",
+     "pts": 2,
+     "al": [
+      "Spain",
+      "spania"
+     ]
+    },
+    {
+     "name": "Italy",
+     "pts": 2,
+     "al": [
+      "Italy",
+      "italia"
      ]
     },
     {
@@ -714,19 +964,25 @@
      ]
     },
     {
-     "name": "Austria",
+     "name": "Finland",
      "pts": 4,
      "al": [
-      "Austria",
-      "østerrike"
+      "Finland"
      ]
     },
     {
-     "name": "Switzerland",
-     "pts": 6,
+     "name": "Greece",
+     "pts": 4,
      "al": [
-      "Switzerland",
-      "sveits"
+      "Greece",
+      "hellas"
+     ]
+    },
+    {
+     "name": "Portugal",
+     "pts": 4,
+     "al": [
+      "Portugal"
      ]
     },
     {
@@ -738,439 +994,123 @@
      ]
     },
     {
-     "name": "Czechia",
+     "name": "Austria",
+     "pts": 6,
+     "al": [
+      "Austria",
+      "østerrike"
+     ]
+    },
+    {
+     "name": "Ireland",
+     "pts": 6,
+     "al": [
+      "Ireland",
+      "irland"
+     ]
+    },
+    {
+     "name": "Estonia",
      "pts": 8,
      "al": [
-      "Czechia",
-      "czech republic",
-      "tsjekkia"
+      "Estonia",
+      "estland"
+     ]
+    },
+    {
+     "name": "Latvia",
+     "pts": 8,
+     "al": [
+      "Latvia"
+     ]
+    },
+    {
+     "name": "Lithuania",
+     "pts": 8,
+     "al": [
+      "Lithuania",
+      "litauen"
+     ]
+    },
+    {
+     "name": "Croatia",
+     "pts": 8,
+     "al": [
+      "Croatia",
+      "kroatia"
      ]
     },
     {
      "name": "Luxembourg",
-     "pts": 10,
+     "pts": 8,
      "al": [
       "Luxembourg",
       "luxemburg"
      ]
+    },
+    {
+     "name": "Slovakia",
+     "pts": 10,
+     "al": [
+      "Slovakia"
+     ]
+    },
+    {
+     "name": "Slovenia",
+     "pts": 10,
+     "al": [
+      "Slovenia"
+     ]
+    },
+    {
+     "name": "Cyprus",
+     "pts": 10,
+     "al": [
+      "Cyprus",
+      "kypros"
+     ]
+    },
+    {
+     "name": "Malta",
+     "pts": 10,
+     "al": [
+      "Malta"
+     ]
+    },
+    {
+     "name": "Bulgaria",
+     "pts": 10,
+     "al": [
+      "Bulgaria"
+     ]
     }
    ],
-   "x": "Germany has nine neighbours, the most in Europe. That has made the country a hub for trade, but also a battlefield throughout history.",
+   "x": "The euro arrived as notes and coins in 2002 and is now used by 21 EU countries. Bulgaria is the newest and joined in 2026. Sweden, Denmark and Poland are in the EU but have kept their own currencies, and Norway is outside both.",
    "v": {
     "wm": [
-     "Danmark",
-     "Polen",
+     "Tyskland",
      "Frankrike",
-     "Nederland",
-     "Østerrike",
-     "Sveits",
-     "Belgia",
-     "Tsjekkia",
-     "Luxembourg"
-    ],
-    "map": "europa",
-    "cap": "The nine neighbouring countries."
-   }
-  },
-  {
-   "t": "rare",
-   "q": "Name a renewable energy source.",
-   "a": [
-    {
-     "name": "Hydropower",
-     "pts": 2,
-     "al": [
-      "Hydropower",
-      "hydro",
-      "water",
-      "water power",
-      "hydroelectric",
-      "hydroelectricity",
-      "vannkraft"
-     ]
-    },
-    {
-     "name": "Solar power",
-     "pts": 2,
-     "al": [
-      "Solar power",
-      "solar",
-      "sun",
-      "solar energy",
-      "solar panels",
-      "solenergi"
-     ]
-    },
-    {
-     "name": "Wind power",
-     "pts": 2,
-     "al": [
-      "Wind power",
-      "wind",
-      "wind energy",
-      "wind turbines",
-      "vindkraft"
-     ]
-    },
-    {
-     "name": "Bioenergy",
-     "pts": 6,
-     "al": [
-      "Bioenergy",
-      "bio",
-      "biomass",
-      "biofuel",
-      "biogas"
-     ]
-    },
-    {
-     "name": "Geothermal",
-     "pts": 8,
-     "al": [
-      "Geothermal",
-      "geothermal energy",
-      "geothermal heat",
-      "jordvarme"
-     ]
-    },
-    {
-     "name": "Wave power",
-     "pts": 8,
-     "al": [
-      "Wave power",
-      "waves",
-      "wave energy",
-      "bølgekraft"
-     ]
-    },
-    {
-     "name": "Tidal power",
-     "pts": 10,
-     "al": [
-      "Tidal power",
-      "tidal",
-      "tides",
-      "tidal energy",
-      "tidevannskraft"
-     ]
-    }
-   ],
-   "x": "Renewable sources do not run out because nature keeps refilling them. Norway gets almost all of its electricity from hydropower. Worldwide, solar and wind are growing fastest, and solar panels have become about 90% cheaper in ten years."
-  },
-  {
-   "t": "rare",
-   "q": "Name a type of quadrilateral.",
-   "a": [
-    {
-     "name": "Square",
-     "pts": 2,
-     "al": [
-      "Square",
-      "kvadrat"
-     ]
-    },
-    {
-     "name": "Rectangle",
-     "pts": 2,
-     "al": [
-      "Rectangle",
-      "rektangel"
-     ]
-    },
-    {
-     "name": "Trapezoid",
-     "pts": 6,
-     "al": [
-      "Trapezoid",
-      "trapezium",
-      "trapes"
-     ]
-    },
-    {
-     "name": "Parallelogram",
-     "pts": 6,
-     "al": [
-      "Parallelogram",
-      "parallellogram"
-     ]
-    },
-    {
-     "name": "Rhombus",
-     "pts": 8,
-     "al": [
-      "Rhombus",
-      "rhomb",
-      "diamond",
-      "rombe"
-     ]
-    },
-    {
-     "name": "Kite",
-     "pts": 10,
-     "al": [
-      "Kite",
-      "drage"
-     ]
-    }
-   ],
-   "x": "A square is really a rectangle, a rhombus and a parallelogram all at once, because it meets the requirements of all three.",
-   "v": {
-    "rows": [
-     [
-      "Parallelogram",
-      "Two pairs of parallel sides"
-     ],
-     [
-      "Rectangle",
-      "Four right angles"
-     ],
-     [
-      "Rhombus",
-      "Four sides of equal length"
-     ],
-     [
-      "Square",
-      "Both"
-     ],
-     [
-      "Trapezoid",
-      "One pair of parallel sides"
-     ],
-     [
-      "Kite",
-      "Two pairs of equal adjacent sides"
-     ]
-    ],
-    "plain": 1
-   }
-  },
-  {
-   "t": "rare",
-   "q": "Name a planet in the solar system that has at least one moon.",
-   "a": [
-    {
-     "name": "Earth",
-     "pts": 2,
-     "al": [
-      "Earth",
-      "the earth",
-      "jorden",
-      "jorda"
-     ]
-    },
-    {
-     "name": "Jupiter",
-     "pts": 4,
-     "al": [
-      "Jupiter"
-     ]
-    },
-    {
-     "name": "Saturn",
-     "pts": 4,
-     "al": [
-      "Saturn"
-     ]
-    },
-    {
-     "name": "Mars",
-     "pts": 6,
-     "al": [
-      "Mars"
-     ]
-    },
-    {
-     "name": "Neptune",
-     "pts": 8,
-     "al": [
-      "Neptune",
-      "neptun"
-     ]
-    },
-    {
-     "name": "Uranus",
-     "pts": 10,
-     "al": [
-      "Uranus"
-     ]
-    }
-   ],
-   "x": "Mercury and Venus are the only ones without moons. Mars has two small ones, Phobos and Deimos. Saturn has the most known moons, and Jupiter's moon Ganymede is bigger than the planet Mercury."
-  },
-  {
-   "t": "rare",
-   "q": "Name a country where Spanish is an official language.",
-   "a": [
-    {
-     "name": "Spain",
-     "pts": 2,
-     "al": [
-      "Spain",
-      "spania"
-     ]
-    },
-    {
-     "name": "Mexico",
-     "pts": 2,
-     "al": [
-      "Mexico"
-     ]
-    },
-    {
-     "name": "Argentina",
-     "pts": 4,
-     "al": [
-      "Argentina"
-     ]
-    },
-    {
-     "name": "Colombia",
-     "pts": 4,
-     "al": [
-      "Colombia",
-      "columbia"
-     ]
-    },
-    {
-     "name": "Chile",
-     "pts": 4,
-     "al": [
-      "Chile"
-     ]
-    },
-    {
-     "name": "Peru",
-     "pts": 6,
-     "al": [
-      "Peru"
-     ]
-    },
-    {
-     "name": "Cuba",
-     "pts": 6,
-     "al": [
-      "Cuba"
-     ]
-    },
-    {
-     "name": "Venezuela",
-     "pts": 6,
-     "al": [
-      "Venezuela"
-     ]
-    },
-    {
-     "name": "Ecuador",
-     "pts": 6,
-     "al": [
-      "Ecuador"
-     ]
-    },
-    {
-     "name": "Bolivia",
-     "pts": 8,
-     "al": [
-      "Bolivia"
-     ]
-    },
-    {
-     "name": "Uruguay",
-     "pts": 8,
-     "al": [
-      "Uruguay"
-     ]
-    },
-    {
-     "name": "Paraguay",
-     "pts": 8,
-     "al": [
-      "Paraguay"
-     ]
-    },
-    {
-     "name": "Costa Rica",
-     "pts": 8,
-     "al": [
-      "Costa Rica"
-     ]
-    },
-    {
-     "name": "Panama",
-     "pts": 8,
-     "al": [
-      "Panama"
-     ]
-    },
-    {
-     "name": "Guatemala",
-     "pts": 8,
-     "al": [
-      "Guatemala"
-     ]
-    },
-    {
-     "name": "Honduras",
-     "pts": 10,
-     "al": [
-      "Honduras"
-     ]
-    },
-    {
-     "name": "Nicaragua",
-     "pts": 10,
-     "al": [
-      "Nicaragua"
-     ]
-    },
-    {
-     "name": "El Salvador",
-     "pts": 10,
-     "al": [
-      "El Salvador"
-     ]
-    },
-    {
-     "name": "Dominican Republic",
-     "pts": 10,
-     "al": [
-      "Dominican Republic",
-      "the dominican republic",
-      "den dominikanske republikk"
-     ]
-    },
-    {
-     "name": "Equatorial Guinea",
-     "pts": 10,
-     "al": [
-      "Equatorial Guinea",
-      "ekvatorial-guinea"
-     ]
-    }
-   ],
-   "x": "Spanish spread with the Spanish conquerors from the 1500s and is now the mother tongue of almost 500 million people. Mexico has the most Spanish speakers. Equatorial Guinea is the only country in Africa with Spanish as an official language, and in Brazil they speak Portuguese.",
-   "v": {
-    "wm": [
      "Spania",
-     "Mexico",
-     "Argentina",
-     "Colombia",
-     "Chile",
-     "Peru",
-     "Cuba",
-     "Venezuela",
-     "Ecuador",
-     "Bolivia",
-     "Uruguay",
-     "Paraguay",
-     "Costa Rica",
-     "Panama",
-     "Guatemala",
-     "Honduras",
-     "Nicaragua",
-     "El Salvador",
-     "Den dominikanske republikk",
-     "Ekvatorial-Guinea"
-    ]
+     "Italia",
+     "Nederland",
+     "Finland",
+     "Hellas",
+     "Portugal",
+     "Belgia",
+     "Østerrike",
+     "Irland",
+     "Estland",
+     "Latvia",
+     "Litauen",
+     "Kroatia",
+     "Luxembourg",
+     "Slovakia",
+     "Slovenia",
+     "Kypros",
+     "Malta",
+     "Bulgaria"
+    ],
+    "map": "europa"
    }
   }
  ]
