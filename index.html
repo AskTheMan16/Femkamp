@@ -666,13 +666,14 @@ function fillBoard(board,members,scores,myId){const by={};(scores||[]).forEach(x
 function copyBtn(label,text,msg){const cp=el('button','',label);cp.type='button';cp.onclick=()=>{try{navigator.clipboard.writeText(text).then(()=>{cp.textContent=tt('Kopiert!','Copied!')},()=>{msg.className='msg ok';msg.textContent=text})}catch(e){msg.className='msg ok';msg.textContent=text}};return cp}
 
 /* clan: joined at the bottom of the start page, score board for today's quiz at the top */
-async function renderClan(){const top=$('clanTop'),box=$('clanBox');if(!box)return;box.textContent='';if(top)top.textContent='';{const cb2=$('clanBottom');if(cb2)cb2.textContent=''}
+let clanRun=0;
+async function renderClan(){const my=++clanRun,top=$('clanTop'),box=$('clanBox');if(!box)return;box.textContent='';if(top)top.textContent='';{const cb2=$('clanBottom');if(cb2)cb2.textContent=''}
   box.appendChild(el('h2','ph',tt('Klan','Clan')));const msg=el('p','msg');
   if(cloudOn()&&!cloudTried){box.appendChild(el('p','hint',tt('Henter …','Loading …')));return}
   if(!cloudOn()||!sb){box.appendChild(el('p','hint',tt('Klaner er ikke slått på i denne utgaven.','Clans are not switched on in this edition.')));return}
   if(!me){const b=el('button','go line',tt('Logg inn eller lag konto','Sign in or create account'));b.type='button';b.onclick=()=>{afterAuth=home;authScreen(false)};
     box.append(el('p','pt',tt('Bli med i en klan og se hvordan vennene dine gjør det på dagens quiz. Det er plass til åtte i hver klan.','Join a clan and see how your friends do on today\'s quiz. Each clan has room for eight.')),b);return}
-  const r=await sb.from('clan_members').select('clan_id,clans(id,name,code)').eq('user_id',me.id);if($('clanBox')!==box)return;
+  const r=await sb.from('clan_members').select('clan_id,clans(id,name,code)').eq('user_id',me.id);if(my!==clanRun||$('clanBox')!==box)return;
   if(r.error){box.appendChild(el('p','msg',errText(r.error)));return}
   const c=((r.data||[]).map(x=>x.clans).filter(Boolean))[0];
   if(!c){const pre=new URLSearchParams(location.search).get('klan')||'';
@@ -688,8 +689,8 @@ async function renderClan(){const top=$('clanTop'),box=$('clanBox');if(!box)retu
   const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const q=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(q.error){msg.textContent=errText(q.error);return}home()};
   const cnt=el('p','pt','');box.append(cnt,code,msg,lv);
   if(!top)return;const bot=$('clanBottom');
-  const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if($('clanBox')!==box||m.error)return;
-  const ids=(m.data||[]).map(x=>x.user_id),qid=DAILY?DAILY.id:QUIZ_ID,sc=ids.length&&qid?await sb.from('scores').select('user_id,score,max').eq('quiz_id',qid).in('user_id',ids):{data:[]};if($('clanBox')!==box)return;
+  const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if(my!==clanRun||$('clanBox')!==box||m.error)return;
+  const ids=(m.data||[]).map(x=>x.user_id),qid=DAILY?DAILY.id:QUIZ_ID,sc=ids.length&&qid?await sb.from('scores').select('user_id,score,max').eq('quiz_id',qid).in('user_id',ids):{data:[]};if(my!==clanRun||$('clanBox')!==box)return;
   const by={};(sc.data||[]).forEach(x=>{by[x.user_id]=x});
   const rows=(m.data||[]).map(x=>({id:x.user_id,name:(x.profiles&&x.profiles.username)||'?',s:by[x.user_id]})).sort((a,b)=>(b.s?b.s.score:-1)-(a.s?a.s.score:-1)||a.name.localeCompare(b.name));
   const strip=(host,part,from)=>{if(!host||!part.length)return;const g=el('div','strip');part.forEach((r,k)=>{const d=el('div','cchip'+(r.id===me.id?' me':'')+(r.s?'':' none')+(r.s&&from+k===0?' first':''));d.append(el('b','',r.s?String(from+k+1):'–'),el('span','',r.name),el('em','',r.s?r.s.score+' p':tt('ikke spilt','not played')));d.title=r.name;g.appendChild(d)});host.appendChild(g)};
