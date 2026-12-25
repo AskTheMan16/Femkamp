@@ -650,7 +650,7 @@ function authScreen(signup){screen();const f=el('form','form'),msg=el('p','msg')
         if(!r.data.session){msg.className='msg ok';msg.textContent=tt('Kontoen er laget. Åpne e-posten vi sendte deg og bekreft, og logg så inn her.','The account is created. Open the email we sent you and confirm, then sign in here.');go.disabled=false;return}
         me=r.data.session.user;await makeProfile(name)}
       else{const r=await sb.auth.signInWithPassword({email,password:pass});if(r.error)throw r.error;me=r.data.user;await loadProfile();
-        if(!prof)await makeProfile((me.user_metadata&&me.user_metadata.username)||tt('Spiller','Player'))}
+        if(!prof)await makeProfile(tt('Gjest','Guest'))}
       clanHome()}catch(err){msg.textContent=errText(err);go.disabled=false}};
   const sw=el('button','link',signup?tt('Har du konto? Logg inn','Have an account? Sign in'):tt('Ny her? Lag en konto','New here? Create an account'));sw.type='button';sw.onclick=()=>authScreen(!signup);
   stage.append(el('h1','h1',signup?tt('Lag konto','Create account'):tt('Logg inn','Sign in')),el('p','lead',signup?tt('Du starter som Gjest med fire tall bak. Navnet bytter du under innstillinger, som du åpner ved å trykke på skjoldet øverst til venstre.','You start as Guest with four digits after it. Change the name under settings, which you open by tapping the shield in the top left.'):tt('Logg inn for å se klanene dine.','Sign in to see your clans.')),f,sw,backBtn())}
