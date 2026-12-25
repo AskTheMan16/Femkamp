@@ -147,6 +147,13 @@ body[data-m="home"] .stage,body[data-m="menu"] .stage,body[data-m="end"] .stage{
 .people .p1,.ficon .p1{fill:var(--r1)}.people .p2,.ficon .p2{fill:color-mix(in srgb,var(--r1) 45%,var(--surface))}
 .stage>.best{margin-top:-8px}.stage>.best:empty{display:none}
 .fhead{display:flex;align-items:center;gap:14px}
+#clanTop:empty{display:none}
+#clanBox .row+.row{margin-top:-2px}
+.rstat{font-weight:700;font-size:18px;color:var(--good);margin-top:-8px}
+.rstat.closed{color:var(--mute)}
+.board li.win{font-weight:700}
+.board li.win b{color:#c9920a}
+.go[hidden]{display:none}
 .ficon{width:64px;height:auto;flex:none}
 .fhead .h1{font-size:34px}
 .fsub{color:var(--mute);font-size:16px;margin-top:4px}
@@ -218,6 +225,7 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
 .best{color:var(--mute);font-size:16px;min-height:1.5em;text-align:center}
 </style>
 <main class="stage" id="stage">
+  <div id="clanTop"></div>
   <div class="tiles">
     <div class="tile tq" id="tileQuiz">
       <svg class="emblem" viewBox="0 0 240 200" role="img" aria-label="Femkamp"><defs><clipPath id="shc"><path d="M120 58 L162 71 V108 C162 137 141 156 120 166 C99 156 78 137 78 108 V71 Z"/></clipPath></defs><g class="leaves"><ellipse class="leaf" style="--k:0" cx="88.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(48.0 88.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="60.3" cy="182.0" rx="5.2" ry="12.5" transform="rotate(68.5 60.3 182.0)"/><ellipse class="leaf" style="--k:2" cx="39.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(89.0 39.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="29.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(109.5 29.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="30.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(130.0 30.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="42.4" cy="62.6" rx="5.2" ry="12.5" transform="rotate(150.5 42.4 62.6)"/><ellipse class="leaf" style="--k:0" cx="151.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(-48.0 151.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="179.7" cy="182.0" rx="5.2" ry="12.5" transform="rotate(-68.5 179.7 182.0)"/><ellipse class="leaf" style="--k:2" cx="200.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(-89.0 200.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="211.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(-109.5 211.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="210.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(-130.0 210.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="197.6" cy="62.6" rx="5.2" ry="12.5" transform="rotate(-150.5 197.6 62.6)"/></g><g class="sw sw1"><g transform="translate(120 108) scale(1.3)">
@@ -231,7 +239,7 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
     </div>
     <div class="tile tf" id="tileFriends">
       <svg class="people" viewBox="0 0 120 100" aria-hidden="true"><circle class="p2" cx="80" cy="34" r="13"/><path class="p2" d="M56 90c0-21 11-31 24-31s24 10 24 31z"/><circle class="p1" cx="46" cy="36" r="17"/><path class="p1" d="M14 94c0-26 14-38 32-38s32 12 32 38z"/></svg>
-      <p class="eyebrow" id="who" data-en="Clans and scores">Klaner og poeng</p>
+      <p class="eyebrow" id="who" data-en="Host a room">Host et rom</p>
       <h2 class="tt" data-en="Play against friends">Spill mot venner</h2>
       <button class="pill blue" id="clanBtn" type="button" data-en="Sign in">Logg inn</button>
     </div>
@@ -247,6 +255,7 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
       <li><b>5</b><span><span data-en="Rare answer">Sjeldent svar</span><small data-en="Build a tower of unusual answers">Bygg tårn av uvanlige svar</small></span><em>100 p</em></li>
     </ol>
   </section>
+  <section class="panel" id="clanBox"></section>
 </main>
 <style>
 /* round intro */
@@ -597,14 +606,14 @@ function end(){stopTimer();stage.textContent='';mode('end');const was=best();set
   const ul=el('ul','sum');ORDER.forEach((t,n)=>{let got=0,max=0;Q.forEach((q,k)=>{if(q.t===t){got+=S.res[k]||0;max+=QMAX[q.t]}});const li=el('li'),trk=el('div','trk'),f=el('i');f.style.width=(got/max*100)+'%';f.style.background='var(--r'+(n+1)+')';trk.appendChild(f);const em=el('em');em.append(stars(got,max),got+' / '+max);li.append(el('span','',LAB[t]),em,trk);ul.appendChild(li)});
   stage.appendChild(ul);
   if(p>=.6)setTimeout(()=>burst(innerWidth/2,innerHeight*.3,true),700);
-  const again=el('button','go',tt('Spill en gang til','Play again'));again.type='button';again.onclick=()=>{S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};const txt=['Femkamp: '+S.score+tt(' av ',' of ')+MAXP+tt(' poeng',' points')].concat(ORDER.map(t=>{const sc=roundScore(t),n=sc[0]/sc[1]>=.8?3:sc[0]/sc[1]>=.5?2:sc[0]>0?1:0;return '★'.repeat(n)+'☆'.repeat(3-n)+' '+LAB[t]+' '+sc[0]+'/'+sc[1]})).join('\n');
+  const again=el('button','go',tt('Spill en gang til','Play again'));again.type='button';again.hidden=!!(PLAY&&PLAY.room);again.onclick=()=>{S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};const txt=['Femkamp: '+S.score+tt(' av ',' of ')+MAXP+tt(' poeng',' points')].concat(ORDER.map(t=>{const sc=roundScore(t),n=sc[0]/sc[1]>=.8?3:sc[0]/sc[1]>=.5?2:sc[0]>0?1:0;return '★'.repeat(n)+'☆'.repeat(3-n)+' '+LAB[t]+' '+sc[0]+'/'+sc[1]})).join('\n');
   const sh=el('button','go line',tt('Kopier resultatet til vennene dine','Copy the result for your friends'));sh.type='button';sh.onclick=()=>{const done=ok=>{sh.textContent=ok?tt('Kopiert! Lim det inn i en chat','Copied! Paste it into a chat'):tt('Marker teksten under og kopier den','Select the text below and copy it');if(!ok&&!stage.querySelector('.share'))stage.insertBefore(el('p','share',txt),sh.nextSibling)};
     try{navigator.clipboard.writeText(txt).then(()=>done(true),()=>done(false))}catch(e){done(false)}};
   const hm=el('button','go line',tt('Til forsiden','Back to start'));hm.type='button';hm.onclick=home;stage.append(again,sh,hm)}
 
 const HOME=stage.innerHTML;
 function pickQuiz(){const bt=best(),be=$('best');if(be)be.textContent=bt?tt('Rekorden din er ','Your record is ')+bt+tt(' av ',' of ')+MAXP+tt(' poeng',' points'):''}
-function home(){stopTimer();mode('home');stage.innerHTML=HOME;wire()}
+function home(){stopTimer();PLAY=null;if(DAILY){QUIZ_ID=DAILY.id;QLABEL=DAILY.label;Q=DAILY.Q;MAXP=DAILY.MAXP}mode('home');stage.innerHTML=HOME;wire()}
 /* accounts, clans and scores (Supabase). Without config.js the game still works, only without clans. */
 const CFG=window.FEMKAMP_CONFIG||{};let sb=null,me=null,prof=null;
 const cloudOn=()=>!!(CFG.url&&CFG.key&&window.supabase&&window.supabase.createClient);
@@ -613,7 +622,7 @@ const NO={'Invalid login credentials':tt('Feil e-post eller passord.','Wrong ema
 const errText=e=>{const m=(e&&e.message)||String(e||'');return (EN?null:NO[m])||(/password/i.test(m)?tt('Passordet må ha minst 6 tegn.','The password must have at least 6 characters.'):/rate limit/i.test(m)?tt('For mange forsøk. Vent litt og prøv igjen.','Too many attempts. Wait a little and try again.'):/fetch|network/i.test(m)?tt('Ingen kontakt med serveren. Sjekk nettet og prøv igjen.','No contact with the server. Check your connection and try again.'):m||tt('Noe gikk galt. Prøv igjen.','Something went wrong. Try again.'))};
 async function loadProfile(){const r=await sb.from('profiles').select('username,tag').eq('id',me.id).maybeSingle();prof=r.data||null}
 async function makeProfile(name){for(let k=0;k<8;k++){const tag=1000+Math.floor(Math.random()*9000),r=await sb.from('profiles').insert({id:me.id,username:name,tag});if(!r.error){prof={username:name,tag};return}if(r.error.code!=='23505')throw r.error}throw new Error(tt('Fant ikke et ledig tall. Prøv et annet brukernavn.','Could not find a free number. Try another username.'))}
-async function cloudInit(){if(!cloudOn())return;try{sb=window.supabase.createClient(CFG.url,CFG.key);const r=await sb.auth.getSession();me=r.data&&r.data.session?r.data.session.user:null;if(me)await loadProfile()}catch(e){sb=null}wire()}
+async function cloudInit(){if(!cloudOn())return;try{sb=window.supabase.createClient(CFG.url,CFG.key);const r=await sb.auth.getSession();me=r.data&&r.data.session?r.data.session.user:null;if(me)await loadProfile()}catch(e){sb=null}cloudTried=true;wire()}
 function field(lab,id,type,ac,ph){const l=el('label','',lab),i=el('input');i.id=id;i.type=type;i.autocomplete=ac;if(ph)i.placeholder=ph;i.autocapitalize='off';i.spellcheck=false;l.appendChild(i);return [l,i]}
 function backBtn(){const b=el('button','link back',tt('‹ Forsiden','‹ Start'));b.type='button';b.onclick=home;return b}
 function screen(){stopTimer();mode('menu');stage.textContent=''}
@@ -637,43 +646,90 @@ function authScreen(signup){screen();const f=el('form','form'),msg=el('p','msg')
 function panel(title){const s=el('section','panel');s.appendChild(el('h2','ph',title));return s}
 function peopleIcon(cls){const ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 120 100');sv.setAttribute('class',cls);sv.setAttribute('aria-hidden','true');
   [['circle',{cx:80,cy:34,r:13,class:'p2'}],['path',{d:'M56 90c0-21 11-31 24-31s24 10 24 31z',class:'p2'}],['circle',{cx:46,cy:36,r:17,class:'p1'}],['path',{d:'M14 94c0-26 14-38 32-38s32 12 32 38z',class:'p1'}]].forEach(([t,a])=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e)});return sv}
+let cloudTried=false,afterAuth=null,PLAY=null,DAILY=null,POOL=null;
+function clanHome(){const f=afterAuth||roomHome;afterAuth=null;return f()}
+function fillBoard(board,members,scores,myId){const by={};(scores||[]).forEach(x=>{by[x.user_id]=x});
+  const rows=(members||[]).map(x=>({id:x.user_id,name:tagName(x.profiles),s:by[x.user_id]})).sort((a,b)=>(b.s?b.s.score:-1)-(a.s?a.s.score:-1)||a.name.localeCompare(b.name));
+  board.textContent='';rows.forEach((r,k)=>{const li=el('li',(r.id===myId?'me ':'')+(r.s?'':'none'));li.append(el('b','',r.s?String(k+1):'–'),el('span','',r.name+(r.id===myId?tt(' (deg)',' (you)'):'')),el('em','',r.s?r.s.score+' p':tt('Ikke spilt ennå','Not played yet')));board.appendChild(li)});return rows}
+function copyBtn(label,text,msg){const cp=el('button','',label);cp.type='button';cp.onclick=()=>{try{navigator.clipboard.writeText(text).then(()=>{cp.textContent=tt('Kopiert!','Copied!')},()=>{msg.className='msg ok';msg.textContent=text})}catch(e){msg.className='msg ok';msg.textContent=text}};return cp}
 
-async function clanHome(){screen();const title=tt('Spill mot venner','Play against friends');
-  if(!cloudOn()||!sb){stage.append(backBtn(),el('h1','h1',title),el('p','lead',tt('Klaner er ikke slått på ennå. Den som har lagt ut appen må fylle inn config.js først. Selve quizen virker som vanlig.','Clans are not switched on yet. Whoever published the app has to fill in config.js first. The quiz itself works as usual.')));return}
+/* clan: joined at the bottom of the start page, score board for today's quiz at the top */
+async function renderClan(){const top=$('clanTop'),box=$('clanBox');if(!box)return;box.textContent='';if(top)top.textContent='';
+  box.appendChild(el('h2','ph',tt('Klan','Clan')));const msg=el('p','msg');
+  if(cloudOn()&&!cloudTried){box.appendChild(el('p','hint',tt('Henter …','Loading …')));return}
+  if(!cloudOn()||!sb){box.appendChild(el('p','hint',tt('Klaner er ikke slått på i denne utgaven.','Clans are not switched on in this edition.')));return}
+  if(!me){const b=el('button','go line',tt('Logg inn eller lag konto','Sign in or create account'));b.type='button';b.onclick=()=>{afterAuth=home;authScreen(false)};
+    box.append(el('p','pt',tt('Bli med i en klan og se hvordan vennene dine gjør det på dagens quiz. Det er plass til åtte i hver klan.','Join a clan and see how your friends do on today\'s quiz. Each clan has room for eight.')),b);return}
+  const r=await sb.from('clan_members').select('clan_id,clans(id,name,code)').eq('user_id',me.id);if($('clanBox')!==box)return;
+  if(r.error){box.appendChild(el('p','msg',errText(r.error)));return}
+  const c=((r.data||[]).map(x=>x.clans).filter(Boolean))[0];
+  if(!c){const pre=new URLSearchParams(location.search).get('klan')||'';
+    const jf=el('form','row'),ji=el('input');ji.id='join-code';ji.placeholder=tt('Klankode','Clan code');ji.autocapitalize='characters';ji.autocomplete='off';ji.maxLength=6;ji.value=pre.toUpperCase().slice(0,6);ji.setAttribute('aria-label',tt('Klankode','Clan code'));
+    const jb=el('button','',tt('Bli med','Join'));jb.type='submit';jf.append(ji,jb);
+    jf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const q=await sb.rpc('join_clan',{clan_code:ji.value.trim()});if(q.error){msg.textContent=errText(q.error);return}home()};
+    const cf=el('form','row'),ci=el('input');ci.id='clan-name';ci.placeholder=tt('Navn på ny klan','Name of new clan');ci.maxLength=24;ci.autocomplete='off';ci.setAttribute('aria-label',tt('Navn på ny klan','Name of new clan'));
+    const cb=el('button','',tt('Lag klan','Create'));cb.type='submit';cf.append(ci,cb);
+    cf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const nm=ci.value.trim();if(nm.length<2){msg.textContent=tt('Klanen må ha et navn på minst to tegn.','The clan needs a name of at least two characters.');return}const q=await sb.rpc('create_clan',{clan_name:nm});if(q.error){msg.textContent=errText(q.error);return}home()};
+    box.append(el('p','pt',tt('Bli med i en klan med kode, eller lag din egen. Da ser dere hverandres poeng på dagens quiz øverst på denne siden. Maks åtte i hver klan.','Join a clan with a code, or create your own. Then you see each other\'s scores on today\'s quiz at the top of this page. Up to eight in each clan.')),jf,cf,msg);return}
+  const url=location.origin+location.pathname+'?klan='+c.code,inv=tt('Bli med i klanen «','Join my clan «')+c.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+c.code+')';
+  const code=el('div','code'),left=el('div');left.append(el('span','',tt('Klankode','Clan code')),el('b','',c.code));code.append(left,copyBtn(tt('Kopier invitasjon','Copy invitation'),inv,msg));
+  const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const q=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(q.error){msg.textContent=errText(q.error);return}home()};
+  const cnt=el('p','pt','');box.append(cnt,code,msg,lv);
+  if(!top)return;const ps=panel(tt('Klanen din · ','Your clan · ')+c.name),board=el('ol','board');ps.appendChild(board);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));top.appendChild(ps);
+  const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if($('clanBox')!==box)return;if(m.error){board.textContent='';return}
+  const ids=(m.data||[]).map(x=>x.user_id),qid=DAILY?DAILY.id:QUIZ_ID,sc=ids.length&&qid?await sb.from('scores').select('user_id,score,max').eq('quiz_id',qid).in('user_id',ids):{data:[]};if($('clanBox')!==box)return;
+  fillBoard(board,m.data,sc.data,me.id);cnt.textContent=tt('Du er med i «','You are in «')+c.name+'». '+ids.length+tt(' av 8 plasser er brukt.',' of 8 places are taken.')}
+
+/* rooms: a one-hour contest with its own quiz */
+const minsLeft=r=>Math.ceil((new Date(r.expires_at).getTime()-Date.now())/60000);
+async function roomHome(){screen();const title=tt('Spill mot venner','Play against friends');
+  if(!cloudOn()||!sb){stage.append(backBtn(),el('h1','h1',title),el('p','lead',tt('Rom er ikke slått på i denne utgaven.','Rooms are not switched on in this edition.')));return}
   if(!me)return authScreen(false);
   const head=el('div','fhead'),txt=el('div');txt.append(el('h1','h1',title),el('p','fsub',tt('Du er ','You are ')+tagName(prof)));head.append(peopleIcon('ficon'),txt);
-  const mine=panel(tt('Mine klaner','My clans')),list=el('div','clist'),msg=el('p','msg');mine.appendChild(list);list.appendChild(el('p','hint',tt('Henter klanene dine …','Loading your clans …')));
-  const pre=new URLSearchParams(location.search).get('klan')||'';
-  const pj=panel(tt('Bli med i en klan','Join a clan')),jf=el('form','row'),ji=el('input');ji.id='join-code';ji.placeholder=tt('Kode, f.eks. K7M2QX','Code, e.g. K7M2QX');ji.autocapitalize='characters';ji.autocomplete='off';ji.maxLength=6;ji.value=pre.toUpperCase().slice(0,6);ji.setAttribute('aria-label',tt('Invitasjonskode','Invitation code'));
-  const jb=el('button','',tt('Bli med','Join'));jb.type='submit';jf.append(ji,jb);pj.append(el('p','hint',tt('Skriv koden du har fått av en venn.','Type the code a friend gave you.')),jf);
-  jf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const r=await sb.rpc('join_clan',{clan_code:ji.value.trim()});if(r.error){msg.textContent=errText(r.error);return}clanView(Array.isArray(r.data)?r.data[0]:r.data)};
-  const pc=panel(tt('Lag en ny klan','Create a new clan')),cf=el('form','row'),ci=el('input');ci.id='clan-name';ci.placeholder=tt('Navn på klanen','Name of the clan');ci.maxLength=24;ci.autocomplete='off';ci.setAttribute('aria-label',tt('Navn på ny klan','Name of new clan'));
-  const cb=el('button','',tt('Lag klan','Create'));cb.type='submit';cf.append(ci,cb);pc.append(el('p','hint',tt('Du får en kode som du sender til vennene dine.','You get a code to send to your friends.')),cf);
-  cf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const nm=ci.value.trim();if(nm.length<2){msg.textContent=tt('Klanen må ha et navn på minst to tegn.','The clan needs a name of at least two characters.');return}const r=await sb.rpc('create_clan',{clan_name:nm});if(r.error){msg.textContent=errText(r.error);return}clanView(Array.isArray(r.data)?r.data[0]:r.data)};
+  const msg=el('p','msg'),pre=new URLSearchParams(location.search).get('rom')||'';
+  const ph=panel(tt('Host et rom','Host a room')),hf=el('form','row'),hi=el('input');hi.id='room-name';hi.placeholder=tt('Navn på rommet','Name of the room');hi.maxLength=24;hi.autocomplete='off';hi.setAttribute('aria-label',tt('Navn på rommet','Name of the room'));
+  const hb=el('button','',tt('Lag rom','Create'));hb.type='submit';hf.append(hi,hb);ph.append(el('p','hint',tt('Du får en kode til vennene dine. Rommet er åpent i én time og har sin egen quiz. Best poengsum vinner.','You get a code for your friends. The room is open for one hour and has its own quiz. The best score wins.')),hf);
+  hf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const nm=hi.value.trim();if(nm.length<2){msg.textContent=tt('Rommet må ha et navn på minst to tegn.','The room needs a name of at least two characters.');return}const q=await sb.rpc('create_room',{room_name:nm});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
+  const pj=panel(tt('Bli med i et rom','Join a room')),jf=el('form','row'),ji=el('input');ji.id='room-code';ji.placeholder=tt('Romkode','Room code');ji.autocapitalize='characters';ji.autocomplete='off';ji.maxLength=6;ji.value=pre.toUpperCase().slice(0,6);ji.setAttribute('aria-label',tt('Romkode','Room code'));
+  const jb=el('button','',tt('Bli med','Join'));jb.type='submit';jf.append(ji,jb);pj.append(el('p','hint',tt('Skriv koden du har fått av den som hoster.','Type the code you got from the host.')),jf);
+  jf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const q=await sb.rpc('join_room',{room_code:ji.value.trim()});if(q.error){msg.textContent=errText(q.error);return}roomView(Array.isArray(q.data)?q.data[0]:q.data)};
+  const mine=panel(tt('Rommene dine','Your rooms')),list=el('div','clist');mine.appendChild(list);
   const out=el('button','link',tt('Logg ut','Sign out'));out.type='button';out.onclick=async()=>{await sb.auth.signOut();me=null;prof=null;home()};
-  stage.append(backBtn(),head,mine,pj,pc,msg,out);
-  const r=await sb.from('clan_members').select('clan_id,clans(id,name,code)').eq('user_id',me.id);list.textContent='';
-  if(r.error){list.appendChild(el('p','msg',errText(r.error)));return}
-  const cs=(r.data||[]).map(x=>x.clans).filter(Boolean);if(!cs.length)list.appendChild(el('p','hint',tt('Du er ikke med i noen klan ennå. Bli med i en med kode, eller lag din egen under.','You are not in a clan yet. Join one with a code, or create your own below.')));
-  cs.forEach(c=>{const b=el('button');b.type='button';b.append(el('span','',c.name),el('small','','›'));b.onclick=()=>clanView(c);list.appendChild(b)})}
+  stage.append(backBtn(),head,ph,pj,msg,mine,out);list.appendChild(el('p','hint',tt('Henter rommene dine …','Loading your rooms …')));
+  const r=await sb.from('room_players').select('room_id,rooms(id,name,code,seed,created_at,expires_at)').eq('user_id',me.id);list.textContent='';
+  const rs=((r.data||[]).map(x=>x.rooms).filter(Boolean)).filter(x=>Date.now()-new Date(x.expires_at).getTime()<86400000).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+  if(!rs.length){list.appendChild(el('p','hint',tt('Ingen rom ennå.','No rooms yet.')));return}
+  rs.forEach(x=>{const b=el('button'),ml=minsLeft(x);b.type='button';b.append(el('span','',x.name),el('small','',ml>0?ml+' min':tt('Stengt','Closed')));b.onclick=()=>roomView(x);list.appendChild(b)})}
 
-async function clanView(c){screen();const board=el('ol','board'),msg=el('p','msg');
-  const bk=el('button','link back',tt('‹ Mine klaner','‹ My clans'));bk.type='button';bk.onclick=clanHome;
-  const ps=panel(tt('Dagens poeng','Today\'s scores'));ps.appendChild(board);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
-  const play=el('button','go',ready?tt('Spill dagens quiz','Play today\'s quiz'):tt('Henter quizen …','Loading the quiz …'));play.type='button';play.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};
-  const pi=panel(tt('Inviter venner','Invite friends')),code=el('div','code'),left=el('div'),cp=el('button','',tt('Kopier invitasjon','Copy invitation'));cp.type='button';left.append(el('span','',tt('Klankode','Clan code')),el('b','',c.code));code.append(left,cp);
-  pi.append(el('p','hint',tt('Send invitasjonen til vennene dine. De lager konto og havner rett i klanen.','Send the invitation to your friends. They create an account and land straight in the clan.')),code);
-  const url=location.origin+location.pathname+'?klan='+c.code;
-  cp.onclick=()=>{const t=tt('Bli med i klanen «','Join my clan «')+c.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+c.code+')';try{navigator.clipboard.writeText(t).then(()=>{cp.textContent=tt('Kopiert!','Copied!')},()=>{msg.className='msg ok';msg.textContent=t})}catch(e){msg.className='msg ok';msg.textContent=t}};
-  const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const r=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(r.error){msg.textContent=errText(r.error);return}clanHome()};
-  stage.append(bk,el('p','eyebrow',tt('Klan','Clan')),el('h1','h1',c.name),ps,play,pi,msg,lv);
-  const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if(m.error){board.textContent='';msg.textContent=errText(m.error);return}
-  const ids=(m.data||[]).map(x=>x.user_id),sc=ids.length&&QUIZ_ID?await sb.from('scores').select('user_id,score,max').eq('quiz_id',QUIZ_ID).in('user_id',ids):{data:[]};
-  const by={};(sc.data||[]).forEach(x=>{by[x.user_id]=x});
-  const rows=(m.data||[]).map(x=>({id:x.user_id,name:tagName(x.profiles),s:by[x.user_id]})).sort((a,b)=>(b.s?b.s.score:-1)-(a.s?a.s.score:-1)||a.name.localeCompare(b.name));
-  board.textContent='';rows.forEach((r,k)=>{const li=el('li',(r.id===me.id?'me ':'')+(r.s?'':'none'));li.append(el('b','',r.s?String(k+1):'–'),el('span','',r.name+(r.id===me.id?tt(' (deg)',' (you)'):'')),el('em','',r.s?r.s.score+' p':tt('Ikke spilt ennå','Not played yet')));board.appendChild(li)})}
+async function roomView(room){screen();PLAY=null;const board=el('ol','board'),msg=el('p','msg'),st=el('p','rstat');
+  const bk=el('button','link back',tt('‹ Rom','‹ Rooms'));bk.type='button';bk.onclick=roomHome;
+  const ps=panel(tt('Poengtavle','Score board'));ps.appendChild(board);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
+  const play=el('button','go',tt('Spill rommets quiz','Play the room quiz'));play.type='button';play.hidden=true;play.onclick=()=>playRoom(room,msg);
+  const url=location.origin+location.pathname+'?rom='+room.code,inv=tt('Bli med i rommet «','Join my room «')+room.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+room.code+')';
+  const pi=panel(tt('Inviter venner','Invite friends')),code=el('div','code'),left=el('div');left.append(el('span','',tt('Romkode','Room code')),el('b','',room.code));code.append(left,copyBtn(tt('Kopier invitasjon','Copy invitation'),inv,msg));pi.appendChild(code);
+  const rf=el('button','go line',tt('Oppdater poengtavla','Refresh the score board'));rf.type='button';rf.onclick=()=>roomView(room);
+  stage.append(bk,el('p','eyebrow',tt('Rom','Room')),el('h1','h1',room.name),st,ps,play,pi,msg,rf);
+  const ml=minsLeft(room),open=ml>0;st.className='rstat'+(open?'':' closed');st.textContent=open?tt('Åpent i ','Open for ')+ml+tt(' minutter til',' more minutes'):tt('Rommet er stengt','The room is closed');
+  const m=await sb.from('room_players').select('user_id,profiles(username,tag)').eq('room_id',room.id),sc=await sb.from('room_scores').select('user_id,score,max').eq('room_id',room.id);
+  if(m.error){board.textContent='';msg.textContent=errText(m.error);return}
+  const rows=fillBoard(board,m.data,sc.data,me.id),mine=(sc.data||[]).some(x=>x.user_id===me.id),lead=rows[0]&&rows[0].s?rows[0]:null;
+  play.hidden=mine||ml<=-20;if(!open&&lead){st.textContent=tt('Rommet er stengt. Vinner: ','The room is closed. Winner: ')+lead.name+' ('+lead.s.score+' p)';board.firstChild.classList.add('win')}
+  else if(open&&mine)st.textContent+=tt('. Du har spilt.','. You have played.')}
 
-async function saveScore(line){if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
+function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}}
+async function loadPool(){if(POOL)return POOL;const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
+  const main=await get(EN?'pool.en.json':'pool.json'),alt=await get(EN?'pool.json':'pool.en.json').catch(()=>null);
+  if(alt)ORDER.forEach(t=>mergeAlt({id:1,questions:main[t]},{id:1,questions:alt[t]||[]}));POOL=main;return POOL}
+async function playRoom(room,msg){try{const pool=await loadPool(),rnd=rng(room.seed),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+    ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.slice(0,take[t]).forEach(i=>qs.push(JSON.parse(JSON.stringify(pool[t][i]))))});
+    qs.forEach(q=>{if(q.t==='top10'||q.t==='rare')q.a.forEach(x=>{x.al=(x.al||[]).filter(a=>a!==x.name)})});
+    useQuiz({id:'room-'+room.id,label:room.name,questions:qs});PLAY={room};S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}
+  catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet rommets quiz. Prøv igjen.','Could not load the room quiz. Try again.')}}
+async function saveRoom(line){const room=PLAY.room,bk=el('button','go rc',tt('Se poengtavla i rommet','See the room score board'));bk.type='button';bk.onclick=()=>roomView(room);line.after(bk);
+  line.textContent=tt('Lagrer poengene i rommet …','Saving your points in the room …');const r=await sb.from('room_scores').insert({room_id:room.id,user_id:me.id,score:S.score,max:MAXP});
+  line.textContent=!r.error?tt('Poengene dine er levert i rommet «','Your points are in for the room «')+room.name+'».':r.error.code==='23505'?tt('Du har allerede spilt i dette rommet. Det er første forsøk som teller.','You have already played in this room. Only the first attempt counts.'):tt('Rommet tok ikke imot poengene. Det kan ha stengt.','The room did not accept the points. It may have closed.')}
+
+async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
 
@@ -681,11 +737,11 @@ function mergeAlt(d,o){if(!d||!o||d.id!==o.id||!Array.isArray(o.questions)||o.qu
   if(q.t==='type'&&Array.isArray(p.a))q.a=q.a.concat(p.a.filter(x=>!q.a.includes(x)));
   if((q.t==='top10'||q.t==='rare')&&p.a.length===q.a.length)q.a.forEach((x,k)=>{x.al=(x.al||[]).concat([p.a[k].name],p.a[k].al||[])})})}
 let ready=false;
-function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tagName(prof);if(cb)cb.textContent=tt('Åpne','Open')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};const tq=$('tileQuiz'),tf=$('tileFriends');if(tq)tq.onclick=e=>{if(e.target.id!=='startBtn')$('startBtn').click()};if(tf)tf.onclick=e=>{if(e.target.id!=='clanBtn')clanHome()};pickQuiz();const sb=$('startBtn'),td=$('today');if(td){let d='';try{d=new Date().toLocaleDateString(EN?'en-GB':'nb-NO',{weekday:'long',day:'numeric',month:'long'})}catch(e){}td.textContent=d}if(!sb)return;
+function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tagName(prof);if(cb)cb.textContent=tt('Åpne','Open')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};const tq=$('tileQuiz'),tf=$('tileFriends');if(tq)tq.onclick=e=>{if(e.target.id!=='startBtn')$('startBtn').click()};if(tf)tf.onclick=e=>{if(e.target.id!=='clanBtn')roomHome()};if(cb)cb.onclick=roomHome;renderClan();pickQuiz();const sb=$('startBtn'),td=$('today');if(td){let d='';try{d=new Date().toLocaleDateString(EN?'en-GB':'nb-NO',{weekday:'long',day:'numeric',month:'long'})}catch(e){}td.textContent=d}if(!sb)return;
   if(ready){sb.disabled=false;sb.textContent='Start'}
   sb.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}}
 function boot(d){wire();cloudInit();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{})}).catch(()=>{});
-  Promise.all([fetch(EN?'quiz.en.json':'quiz.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch(EN?'quiz.json':'quiz.en.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,alt])=>{mergeAlt(data,alt);useQuiz(data);ready=true;wire();
+  Promise.all([fetch(EN?'quiz.en.json':'quiz.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}),fetch(EN?'quiz.json':'quiz.en.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null)]).then(([data,alt])=>{mergeAlt(data,alt);useQuiz(data);DAILY={id:QUIZ_ID,label:QLABEL,Q,MAXP};ready=true;wire();
     if(d&&d.qid===QUIZ_ID&&typeof d.i==='number'&&d.i>=0){S={i:d.i,score:d.score|0,res:Array.isArray(d.res)?d.res:[],pick:d.pick||{}};show()}})
   .catch(()=>{const sb=$('startBtn');if(sb)sb.textContent=tt('Fikk ikke hentet quizen. Last siden på nytt.','Could not load the quiz. Reload the page.')})}
 const hot=window.claude&&window.claude.hot;
