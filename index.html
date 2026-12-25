@@ -31,7 +31,19 @@ button{cursor:pointer}
 :focus-visible{outline:3px solid var(--rc);outline-offset:3px}
 body[data-m="intro"] :focus-visible{outline-color:var(--on)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.jxflag{font-size:108px;line-height:1.15;text-align:center;margin:2px 0 6px}
+.jxflag{font-size:108px;line-height:1.15;text-align:center;margin:2px 0 6px}.jxflag.sm{font-size:56px;text-align:left;margin:0}
+.jxrev{position:fixed;inset:0;z-index:30;background:var(--bg,#f4f5fb);overflow-y:auto;-webkit-overflow-scrolling:touch;color:var(--ink,#141729)}
+.jxrevtop{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top)) 18px 12px;background:var(--bg,#f4f5fb);border-bottom:2px solid var(--line,#dcdfee);font-size:19px}
+.jxrevx{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:999px;padding:9px 18px;background:#141729;color:#fff}
+.jxrevin{max-width:560px;margin:0 auto;padding:6px 18px calc(40px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+.jxrevh{font-size:15px;font-weight:800;color:var(--mute,#5b6078);margin:14px 0 0}
+.jxcard{background:var(--surface,#fff);border-radius:18px;padding:14px 16px 16px;box-shadow:0 2px 0 var(--line,#dcdfee);border-left:6px solid #2a9d5c;display:flex;flex-direction:column;gap:8px}.jxcard.no{border-left-color:#e0263a}
+.jxcard h3{margin:0;font-size:18px;line-height:1.3}.jxn{margin:0;font-size:13px;font-weight:700;color:var(--mute,#5b6078)}
+.jxrow{margin:0;font-size:16px;line-height:1.45}.jxrow .lab{display:block;font-size:12px;font-weight:800;color:var(--mute,#5b6078)}.jxrow.good{color:#1b7a45}.jxrow.bad{color:#c21f31}.jxrow.good .lab,.jxrow.bad .lab{color:var(--mute,#5b6078)}
+.jxlist{margin:0;padding-left:22px;font-size:16px;line-height:1.5;color:#c21f31}.jxlist li.hit{color:#1b7a45;font-weight:700}
+.jxmore,.jxlink{font:inherit;font-weight:800;font-size:15px;border:0;border-radius:12px;padding:11px 14px;background:#2441d8;color:#fff;text-align:center;text-decoration:none;display:block}.jxlink.line,.jxmore{background:transparent;color:#2441d8;box-shadow:inset 0 0 0 2px #2441d8}
+.jxlinks{display:flex;flex-direction:column;gap:8px}.jxrevbtn{background:#2441d8}
+
 </style>
 </head>
 <body data-m="home">
@@ -1175,11 +1187,11 @@ try{RULE.rare=tt('Du er en fjellgeit på vei opp. Du gir ett svar på hvert spø
 // ---- the daily quiz can be played once per quiz; progress is kept so a closed app resumes ----
 const runKey=()=>'femkamp.run.'+((DAILY&&DAILY.id)||QUIZ_ID)+(me?'.'+me.id:''),runGet=()=>{try{return JSON.parse(localStorage.getItem(runKey())||'null')}catch(e){return null}},runSet=o=>{try{localStorage.setItem(runKey(),JSON.stringify(o))}catch(e){}};
 var JXP=false;function jxAgain(){JXP=true;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}
-function jxSave(){if(JXP||PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;runSet({i:S.i+1,score:S.score,res:S.res,pick:S.pick||{},streak:S.streak||0,done:S.i+1>=Q.length})}
+function jxSave(){if(JXP||PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;runSet({i:S.i+1,score:S.score,res:S.res,pick:S.pick||{},log:S.log||{},streak:S.streak||0,done:S.i+1>=Q.length})}
 function jxPlayed(){const st=runGet()||{};screen();const b=backBtn();stage.append(b,el('p','eyebrow',tt('Dagens quiz','Today\'s quiz')),el('div','total',String(st.score|0)),el('h1','verdict',tt('Du har spilt dagens quiz.','You have played today\'s quiz.')),el('p','lead',tt('Hver quiz kan bare tas én gang. Det kommer en ny hver dag klokka 08.00 og 20.00. I mellomtiden kan du spille mot venner i et rom.','Each quiz can only be played once. A new one arrives every day at 08:00 and 20:00 Norwegian time. Meanwhile you can play against friends in a room.')));const r=el('button','go',tt('Spill mot venner','Play against friends'));r.type='button';r.onclick=roomHome;stage.appendChild(r)}
 (function(){const _wire=wire;wire=function(){_wire();const bt=$('startBtn');if(!bt||!ready||!DAILY)return;const st=runGet(),lock=sc=>{bt.textContent=tt('Spill igjen · ','Play again · ')+(sc|0)+tt(' p teller',' p counts');bt.onclick=jxAgain};
     if(st&&st.done)lock(st.score);
-    else{JXP=false;if(st&&st.i>0&&st.i<DAILY.Q.length){bt.textContent=tt('Fortsett','Continue');bt.onclick=()=>{S={i:st.i,score:st.score|0,res:Array.isArray(st.res)?st.res:[],pick:st.pick||{},streak:st.streak|0};introSeen=-1;show()}}
+    else{JXP=false;if(st&&st.i>0&&st.i<DAILY.Q.length){bt.textContent=tt('Fortsett','Continue');bt.onclick=()=>{S={i:st.i,score:st.score|0,res:Array.isArray(st.res)?st.res:[],pick:st.pick||{},log:st.log||{},streak:st.streak|0};introSeen=-1;show()}}
       if(sb&&me){const id=DAILY.id;sb.from('scores').select('score').eq('user_id',me.id).eq('quiz_id',id).then(r=>{const row=r&&r.data&&r.data[0];if(row&&DAILY&&DAILY.id===id){runSet({i:DAILY.Q.length,score:row.score,res:[],done:true});const b2=$('startBtn');if(b2&&B.dataset.m==='home'){b2.textContent=tt('Spill igjen · ','Play again · ')+(row.score|0)+tt(' p teller',' p counts');b2.onclick=jxAgain}}},()=>{})}}};
   const _end2=end;end=function(){_end2();if(PLAY||!DAILY||QUIZ_ID!==DAILY.id)return;const st0=runGet();
     if(JXP&&st0&&st0.done){const v=stage.querySelector('.verdict')||stage.querySelector('h1');const n=el('p','lead jxprac',tt('Øvingsrunde. Det er første forsøk som teller: ','Practice round. Your first attempt is the one that counts: ')+(st0.score|0)+' p.');if(v)v.after(n);else stage.appendChild(n)}
@@ -1194,7 +1206,7 @@ function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZ
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
 // Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
 // and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
-const JXV=31;
+const JXV=32;
 function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
   const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
 function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
@@ -1271,6 +1283,33 @@ function jxXsLoad(){if(!JXXS){const g=f=>fetch(f).then(r=>r.ok?r.json():{}).catc
 function jxXsApply(P,X){if(!P||!X||P._xs||!P.rare)return P;P._xs=1;const en=tt(0,1)===1;[X.b,en?X.e:X.n].forEach(o=>{if(!o)return;for(const i in o){const q=P.rare[i];if(!q||q.enter||!q.a||!q.a.length)continue;const top=q.a.pop();o[i].forEach(n=>q.a.push({name:n,pts:8,al:[n],x:1}));q.a.push(top)}});return P}
 (function(){const _lp2=loadPool;loadPool=async function(){const P=await _lp2();try{jxXsApply(P,await jxXsLoad())}catch(e){}return P};
   const _jd=jxDaily;let XS0=null;jxXsLoad().then(x=>{XS0=x});jxDaily=function(P0){try{if(XS0)jxXsApply(P0,XS0)}catch(e){}return _jd(P0)}})();
+
+/* ---- review after a finished quiz: your answer, the right answer, the explanation, and a way to ask for more ---- */
+function jxMine(q,ok,head,sub){try{
+  if(q.t==='type'){const a=$('ans');return a?a.value.trim():''}
+  if(q.t==='mc'||q.fl){if(ok)return q.o[q.a];const b=stage.querySelector('.opt.no span');return b?b.textContent:''}
+  if(q.t==='top10')return [...stage.querySelectorAll('.slots li.hit em')].map(e=>e.textContent);
+  if(q.t==='map'){if(ok)return jxMapName(q);const c=MAPS[q.m].c,ps=[...stage.querySelectorAll('svg.map path')],k=ps.findIndex(p=>p.classList.contains('no'));return k>=0?(tt(0,1)===1?c[k].e:c[k].n):''}
+}catch(e){}return ''}
+function jxMapName(q){const c=MAPS[q.m].c.find(c=>c.n===q.a);return c?(tt(0,1)===1?c.e:c.n):q.a}
+(function(){const _f3=finish;finish=function(pts,ok,head,sub,x){const was=done,q=Q[S.i];let mine='';if(!was)mine=jxMine(q,ok,head,sub);_f3(pts,ok,head,sub,x);if(!was){S.log=S.log||{};S.log[S.i]={ok:!!ok,mine};try{jxSave()}catch(e){}}}})();
+function jxAskLinks(q,mine){const w=el('div','jxlinks'),right=q.t==='map'&&!q.fl?jxMapName(q):q.t==='top10'?q.a.map(a=>a.name).join(', '):q.t==='rare'?q.a.filter(a=>!a.x).slice(-12).map(a=>a.name).join(', '):answerText(q);
+  const p=tt('Jeg tok en quiz og vil forstå dette bedre. Svar på norsk, kort og konkret.\n\nSpørsmål: ','I took a quiz and want to understand this better. Answer briefly and concretely.\n\nQuestion: ')+q.q+tt('\nRiktig svar: ','\nCorrect answer: ')+right+(mine?tt('\nJeg svarte: ','\nI answered: ')+mine:'')+(q.x?tt('\nForklaringen i quizen: ','\nThe explanation in the quiz: ')+q.x:'')+tt('\n\nKan du utdype?','\n\nCan you tell me more?');
+  const a=el('a','jxlink',tt('Spør Claude om utdypelse','Ask Claude to explain'));a.href='https://claude.ai/new?q='+encodeURIComponent(p);a.target='_blank';a.rel='noopener';
+  const s=q.t==='map'&&!q.fl?jxMapName(q):q.t==='mc'||q.fl?q.o[q.a]:q.t==='type'?q.a[0]:q.q.replace(/^(Nevn|Name) /,'').replace(/[.?]$/,''),b=el('a','jxlink line',tt('Søk på Wikipedia','Search Wikipedia'));b.href='https://'+tt('no','en')+'.wikipedia.org/w/index.php?search='+encodeURIComponent(s);b.target='_blank';b.rel='noopener';w.append(a,b);return w}
+function jxReview(){const old=document.querySelector('.jxrev');if(old)old.remove();const ov=el('div','jxrev'),top=el('div','jxrevtop'),x=el('button','jxrevx',tt('Lukk','Close'));x.type='button';x.onclick=()=>ov.remove();
+  top.append(el('b','',tt('Gjennomgang','Review')),x);ov.appendChild(top);const wrap=el('div','jxrevin');ov.appendChild(wrap);let lastT='';
+  Q.forEach((q,i)=>{const r=roundOf(i),lg=(S.log&&S.log[i])||{},pts=S.res[i]|0;if(q.t!==lastT){lastT=q.t;wrap.appendChild(el('h2','jxrevh',tt('Runde ','Round ')+r.n+' · '+LAB[q.t]))}
+    const card=el('div','jxcard'+(pts?' ok':' no'));card.appendChild(el('p','jxn',r.pos+tt(' av ',' of ')+r.len+' · '+pts+' p'));card.appendChild(el('h3','',q.q));if(q.fl)card.appendChild(el('p','jxflag sm',q.fl));
+    const row=(lab,val,cls)=>{const p=el('p','jxrow '+(cls||''));p.append(el('span','lab',lab),document.createTextNode(val));card.appendChild(p)};
+    let mine='';
+    if(q.t==='top10'){const found=new Set((Array.isArray(lg.mine)?lg.mine:[]).map(norm));mine=(lg.mine||[]).join(', ');row(tt('Du fant','You found'),found.size+tt(' av ',' of ')+q.a.length,pts?'good':'bad');const ol=el('ol','jxlist');q.a.forEach(a=>{ol.appendChild(el('li',found.has(norm(a.name))?'hit':'',a.name))});card.appendChild(ol)}
+    else if(q.t==='rare'){mine=(S.pick&&S.pick[i])||'';row(tt('Ditt svar','Your answer'),mine||tt('Ikke svart','No answer'),pts?'good':'bad');const mx=Math.max.apply(null,q.a.map(a=>a.pts)),best=q.a.filter(a=>a.pts===mx).map(a=>a.name).join(', ');row(tt('Sjeldneste svar','Rarest answer'),best);row(tt('Andre svar','Other answers'),q.a.filter(a=>!a.x&&a.pts<mx).slice(-14).map(a=>a.name).join(', ')+' …')}
+    else{mine=typeof lg.mine==='string'?lg.mine:'';const right=q.t==='map'&&!q.fl?jxMapName(q):answerText(q);row(tt('Ditt svar','Your answer'),mine||tt('Ikke svart','No answer'),pts?'good':'bad');if(!pts||norm(mine)!==norm(right))row(tt('Riktig svar','Correct answer'),right,'good')}
+    if(q.x)row(tt('Forklaring','Explanation'),q.x,'why2');
+    const more=el('button','jxmore',tt('Spør om utdypelse','Ask for more'));more.type='button';more.onclick=()=>{more.remove();if(ASK&&q.x){const bx=askBox(q);bx.style.display='flex';card.appendChild(bx)}else card.appendChild(jxAskLinks(q,mine))};card.appendChild(more);wrap.appendChild(card)});
+  document.body.appendChild(ov);ov.scrollTop=0}
+(function(){const _e3=end;end=function(){_e3();try{if(!Q||!Q.length)return;const b=el('button','go jxrevbtn',tt('Se gjennom svarene','Review your answers'));b.type='button';b.onclick=jxReview;const first=stage.querySelector('button.go');if(first)first.before(b);else stage.appendChild(b)}catch(e){}}})();
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
