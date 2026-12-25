@@ -619,6 +619,10 @@ function find(input,items,fuzzy,skip){const n=norm(input);if(!n)return -1;
   if(!fuzzy||/^\d+$/.test(n)||WORLD.has(n))return -1;let best=-1,bd=9;
   items.forEach((it,k)=>{if(it.x||(skip&&skip.has(k)))return;it.al.forEach(x=>{const m=norm(x),tol=m.length>=13?3:m.length>=8?2:m.length>=4?1:0,d=lev(n,m);if(d<=tol&&d<bd){bd=d;best=k}})});
   return best}
+// typed answers also count when only the ending of the word differs (utryddet / utryddelse), also with a doubled or missing double letter
+function stem(s){let n=norm(s).replace(/(.)\1+/g,'$1');for(const x of ['elsen','elser','else','ingen','inger','ing','heten','het','ende','ene','ete','ede','et','te','de','er','en','e','t','s']){if(n.length-x.length>=4&&n.endsWith(x)){n=n.slice(0,-x.length);break}}return n}
+function loose(input,als){const n=norm(input);if(!n||/^\d+$/.test(n)||WORLD.has(n))return false;const a=stem(input);if(a.length<4)return false;
+  return als.some(x=>{const m=norm(x);if(m.length<5||/\d/.test(m)||WORLD.has(m))return false;const b=stem(x);return a===b||(a.length>=6&&b.length>=6&&lev(a,b)<=1)})}
 
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function roundOf(i){const t=Q[i].t,idx=Q.map((q,k)=>q.t===t?k:-1).filter(k=>k>=0);return {t,n:ORDER.indexOf(t)+1,pos:idx.indexOf(i)+1,len:idx.length,idx}}
@@ -719,9 +723,9 @@ function lock(r){r.inp.disabled=true;r.b.disabled=true}
 function shake(f){f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake')}
 
 function type(q){const items=[{al:q.a}];
-  const r=inputRow(tt('Skriv svaret','Type the answer'),v=>{if(!norm(v))return;answer(find(v,items,true)===0)});
+  const r=inputRow(tt('Skriv svaret','Type the answer'),v=>{if(!norm(v))return;answer(find(v,items,true)===0||loose(v,q.a))});
   function answer(ok,timeout){lock(r);finish(ok?10:0,ok,ok?tt('Riktig!','Correct!'):timeout?tt('Tiden er ute','Time is up'):tt('Ikke helt','Not quite'),ok?(norm(r.inp.value)===norm(q.a[0])?null:tt('Skrives slik: ','Spelled like this: ')+q.a[0]):tt('Riktig svar: ','Correct answer: ')+q.a[0],q.x)}
-  startTimer(SEC.type,()=>answer(find(r.inp.value,items,true)===0,true))}
+  startTimer(SEC.type,()=>answer(find(r.inp.value,items,true)===0||loose(r.inp.value,q.a),true))}
 
 function top10(q){const got=new Set();let lives=3,bonus=false;const ol=el('ol','slots');
   const lis=q.a.map((it,k)=>{const li=el('li');li.append(el('span','',(k+1)+'.'),el('em'));li.lastChild.style.fontStyle='normal';ol.appendChild(li);return li});
@@ -1206,7 +1210,7 @@ function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZ
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
 // Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
 // and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
-const JXV=33;
+const JXV=34;
 function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
   const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
 function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
