@@ -1,0 +1,1177 @@
+{
+ "id": "2026-12-25-natt",
+ "label": "First edition",
+ "questions": [
+  {
+   "t": "mc",
+   "q": "Roughly how old are the great pyramids of Giza?",
+   "o": [
+    "2,000 years",
+    "3,000 years",
+    "4,500 years",
+    "8,000 years"
+   ],
+   "a": 2,
+   "x": "The Great Pyramid of Khufu was finished around 2560 BC and was the tallest structure in the world for almost 4,000 years. It is so old that Cleopatra lived closer in time to the Moon landing than to the building of the pyramid.",
+   "v": {
+    "tl": [
+     [
+      "c. 2560 BC",
+      "The Great Pyramid is finished"
+     ],
+     [
+      "c. 1323 BC",
+      "Pharaoh Tutankhamun dies"
+     ],
+     [
+      "30 BC",
+      "Cleopatra dies, Egypt becomes Roman"
+     ],
+     [
+      "AD 1969",
+      "The Moon landing"
+     ]
+    ],
+    "hi": "c. 2560 BC"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "What was the Cold War?",
+   "o": [
+    "A war over the Arctic between Norway and the Soviet Union",
+    "The Winter War between Finland and the Soviet Union",
+    "A power struggle between the USA and the Soviet Union without direct war between them",
+    "A trade war over oil in the 1970s"
+   ],
+   "a": 2,
+   "x": "From the late 1940s until 1991 the two superpowers competed over weapons, space and allies. They never fought each other directly, but backed opposite sides in wars such as Korea and Vietnam. The world came closest to nuclear war during the Cuban Missile Crisis in 1962.",
+   "v": {
+    "tl": [
+     [
+      "1949",
+      "NATO is founded"
+     ],
+     [
+      "1961",
+      "The Berlin Wall is built"
+     ],
+     [
+      "1962",
+      "The Cuban Missile Crisis"
+     ],
+     [
+      "1989",
+      "The Berlin Wall falls"
+     ],
+     [
+      "1991",
+      "The Soviet Union is dissolved"
+     ]
+    ],
+    "hi": "1962"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "How many degrees do the angles of a quadrilateral add up to?",
+   "o": [
+    "180",
+    "270",
+    "360",
+    "540"
+   ],
+   "a": 2,
+   "x": "A quadrilateral can be split into two triangles, and each triangle has 180 degrees. You can work out any polygon this way: subtract two from the number of corners and multiply by 180.",
+   "v": {
+    "rows": [
+     [
+      "Triangle",
+      "180°"
+     ],
+     [
+      "Quadrilateral, 2 triangles",
+      "360°"
+     ],
+     [
+      "Pentagon, 3 triangles",
+      "540°"
+     ],
+     [
+      "Hexagon, 4 triangles",
+      "720°"
+     ]
+    ],
+    "plain": 1
+   }
+  },
+  {
+   "t": "mc",
+   "q": "What is the deepest lake in the world?",
+   "o": [
+    "The Caspian Sea",
+    "Lake Baikal",
+    "Lake Tanganyika",
+    "Lake Superior"
+   ],
+   "a": 1,
+   "x": "Lake Baikal in Siberia is 1,642 metres deep and holds about a fifth of all the liquid fresh water on the Earth's surface. It is also the oldest lake in the world, around 25 million years. The Caspian Sea is the largest by area, but it is salty.",
+   "v": {
+    "bars": [
+     [
+      "Baikal",
+      1642
+     ],
+     [
+      "Tanganyika",
+      1470
+     ],
+     [
+      "Caspian Sea",
+      1025
+     ],
+     [
+      "Mjøsa, Norway",
+      453
+     ]
+    ],
+    "unit": " metres at the deepest point"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "What is the main reason sea level is rising?",
+   "o": [
+    "It rains more than before",
+    "The sea floor is rising",
+    "Ice on land is melting, and warmer water takes up more room",
+    "The Moon is pulling harder on the sea"
+   ],
+   "a": 2,
+   "x": "About half comes from melting glaciers and the ice sheets on Greenland and Antarctica. Most of the rest is because water expands as it warms. Ice that is already floating in the sea barely raises the level when it melts, just like ice cubes in a glass."
+  },
+  {
+   "t": "mc",
+   "q": "Who was the first woman to win a Nobel Prize?",
+   "o": [
+    "Florence Nightingale",
+    "Marie Curie",
+    "Rosalind Franklin",
+    "Mother Teresa"
+   ],
+   "a": 1,
+   "x": "Marie Curie won the physics prize in 1903 for her research on radioactivity, and the chemistry prize in 1911 for discovering the elements polonium and radium. She is still the only person to win Nobel Prizes in two different sciences.",
+   "v": {
+    "tl": [
+     [
+      "1898",
+      "Discovers polonium and radium"
+     ],
+     [
+      "1903",
+      "Nobel Prize in Physics"
+     ],
+     [
+      "1911",
+      "Nobel Prize in Chemistry"
+     ],
+     [
+      "1934",
+      "Dies from radiation damage"
+     ]
+    ],
+    "hi": "1903"
+   }
+  },
+  {
+   "t": "type",
+   "q": "What percentage is three quarters?",
+   "a": [
+    "75",
+    "seventy-five",
+    "seventy five"
+   ],
+   "x": "One quarter is 25%, so three of them make 75%. Learn the common ones by heart: 1/2 = 50%, 1/4 = 25%, 1/5 = 20% and 1/10 = 10%.",
+   "v": {
+    "rows": [
+     [
+      "1/4",
+      "25%"
+     ],
+     [
+      "2/4 = 1/2",
+      "50%"
+     ],
+     [
+      "3/4",
+      "75%"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "type",
+   "q": "In what year was the union between Norway and Sweden dissolved?",
+   "a": [
+    "1905"
+   ],
+   "x": "The Norwegian parliament declared the union dissolved on 7 June 1905, and a referendum gave an almost unanimous yes. Later that year the Danish Prince Carl was chosen as king and took the name Haakon VII.",
+   "v": {
+    "tl": [
+     [
+      "1814",
+      "Norway's constitution, and union with Sweden"
+     ],
+     [
+      "1905",
+      "The union is dissolved, Haakon VII becomes king"
+     ],
+     [
+      "1940",
+      "Germany occupies Norway"
+     ],
+     [
+      "1945",
+      "Norway is free again"
+     ]
+    ],
+    "hi": "1905"
+   }
+  },
+  {
+   "t": "type",
+   "q": "Which country in Africa has the most inhabitants?",
+   "a": [
+    "Nigeria"
+   ],
+   "x": "Nigeria has around 230 million people and is among the fastest-growing countries in the world. Half the population is under 18.",
+   "v": {
+    "bars": [
+     [
+      "Nigeria",
+      230
+     ],
+     [
+      "Ethiopia",
+      130
+     ],
+     [
+      "Egypt",
+      115
+     ],
+     [
+      "DR Congo",
+      105
+     ]
+    ],
+    "unit": " million inhabitants, approximate"
+   }
+  },
+  {
+   "t": "type",
+   "q": "What was the surname of the US president for most of the Second World War?",
+   "a": [
+    "Roosevelt",
+    "Franklin D. Roosevelt",
+    "Franklin Roosevelt",
+    "FDR"
+   ],
+   "x": "Franklin D. Roosevelt led the USA from 1933 until he died in April 1945, a few weeks before the war in Europe ended. He is the only person elected president four times. Vice President Harry Truman took over and decided to use the atomic bombs."
+  },
+  {
+   "t": "type",
+   "q": "How many bones does an adult human have?",
+   "a": [
+    "206"
+   ],
+   "x": "A newborn has around 300 bones and pieces of cartilage, but many of them fuse. More than half of the 206 are in the hands and feet. The smallest is the stirrup in the ear, and the largest is the thigh bone."
+  },
+  {
+   "t": "type",
+   "q": "How many seconds are there in an hour?",
+   "a": [
+    "3600"
+   ],
+   "x": "60 seconds in a minute and 60 minutes in an hour give 60 × 60 = 3,600. A day has 86,400 seconds.",
+   "v": {
+    "rows": [
+     [
+      "Seconds in a minute",
+      "60"
+     ],
+     [
+      "Minutes in an hour",
+      "60"
+     ],
+     [
+      "60 × 60",
+      "3600"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "top10",
+   "q": "Name the 10 largest countries in Asia by area.",
+   "h": "The Asian part of Russia counts.",
+   "a": [
+    {
+     "name": "Russia",
+     "pts": 1,
+     "al": [
+      "Russia",
+      "russland"
+     ]
+    },
+    {
+     "name": "China",
+     "pts": 1,
+     "al": [
+      "China",
+      "kina"
+     ]
+    },
+    {
+     "name": "India",
+     "pts": 1,
+     "al": [
+      "India"
+     ]
+    },
+    {
+     "name": "Kazakhstan",
+     "pts": 1,
+     "al": [
+      "Kazakhstan",
+      "kasakhstan",
+      "kazakstan"
+     ]
+    },
+    {
+     "name": "Saudi Arabia",
+     "pts": 1,
+     "al": [
+      "Saudi Arabia",
+      "saudi-arabia",
+      "saudi"
+     ]
+    },
+    {
+     "name": "Indonesia",
+     "pts": 1,
+     "al": [
+      "Indonesia"
+     ]
+    },
+    {
+     "name": "Iran",
+     "pts": 1,
+     "al": [
+      "Iran"
+     ]
+    },
+    {
+     "name": "Mongolia",
+     "pts": 1,
+     "al": [
+      "Mongolia"
+     ]
+    },
+    {
+     "name": "Pakistan",
+     "pts": 1,
+     "al": [
+      "Pakistan"
+     ]
+    },
+    {
+     "name": "Turkey",
+     "pts": 1,
+     "al": [
+      "Turkey",
+      "türkiye",
+      "turkiye",
+      "tyrkia"
+     ]
+    }
+   ],
+   "x": "Siberia alone is larger than China. Kazakhstan is the largest country in the world with no coast on an ocean. Turkey is included because almost all of the country lies in Asia.",
+   "v": {
+    "wm": [
+     "Russland",
+     "Kina",
+     "India",
+     "Kasakhstan",
+     "Saudi-Arabia",
+     "Indonesia",
+     "Iran",
+     "Mongolia",
+     "Pakistan",
+     "Tyrkia"
+    ],
+    "map": "asia"
+   }
+  },
+  {
+   "t": "top10",
+   "q": "Name the first 10 triangular numbers.",
+   "h": "Start with 1, add 2, then 3, then 4 and so on.",
+   "enter": true,
+   "a": [
+    {
+     "name": "1",
+     "pts": 1,
+     "al": [
+      "1"
+     ]
+    },
+    {
+     "name": "3",
+     "pts": 1,
+     "al": [
+      "3"
+     ]
+    },
+    {
+     "name": "6",
+     "pts": 1,
+     "al": [
+      "6"
+     ]
+    },
+    {
+     "name": "10",
+     "pts": 1,
+     "al": [
+      "10"
+     ]
+    },
+    {
+     "name": "15",
+     "pts": 1,
+     "al": [
+      "15"
+     ]
+    },
+    {
+     "name": "21",
+     "pts": 1,
+     "al": [
+      "21"
+     ]
+    },
+    {
+     "name": "28",
+     "pts": 1,
+     "al": [
+      "28"
+     ]
+    },
+    {
+     "name": "36",
+     "pts": 1,
+     "al": [
+      "36"
+     ]
+    },
+    {
+     "name": "45",
+     "pts": 1,
+     "al": [
+      "45"
+     ]
+    },
+    {
+     "name": "55",
+     "pts": 1,
+     "al": [
+      "55"
+     ]
+    }
+   ],
+   "x": "The name comes from the fact that you can arrange that many balls in a triangle, like the pins in bowling: 1 + 2 + 3 + 4 = 10. The hundredth triangular number is 5,050, the sum of all the numbers from 1 to 100.",
+   "v": {
+    "seq": [
+     1,
+     3,
+     6,
+     10,
+     15,
+     21,
+     28,
+     36,
+     45,
+     55
+    ]
+   }
+  },
+  {
+   "t": "top10",
+   "q": "Name the last 10 prime ministers of Norway.",
+   "h": "Ten different people, from today back to the 1970s. Surnames are enough.",
+   "a": [
+    {
+     "name": "Jonas Gahr Støre",
+     "pts": 1,
+     "al": [
+      "Jonas Gahr Støre",
+      "støre",
+      "jonas gahr store",
+      "store",
+      "gahr støre"
+     ]
+    },
+    {
+     "name": "Erna Solberg",
+     "pts": 1,
+     "al": [
+      "Erna Solberg",
+      "solberg",
+      "erna"
+     ]
+    },
+    {
+     "name": "Jens Stoltenberg",
+     "pts": 1,
+     "al": [
+      "Jens Stoltenberg",
+      "stoltenberg",
+      "jens"
+     ]
+    },
+    {
+     "name": "Kjell Magne Bondevik",
+     "pts": 1,
+     "al": [
+      "Kjell Magne Bondevik",
+      "bondevik"
+     ]
+    },
+    {
+     "name": "Thorbjørn Jagland",
+     "pts": 1,
+     "al": [
+      "Thorbjørn Jagland",
+      "jagland"
+     ]
+    },
+    {
+     "name": "Gro Harlem Brundtland",
+     "pts": 1,
+     "al": [
+      "Gro Harlem Brundtland",
+      "brundtland",
+      "gro"
+     ]
+    },
+    {
+     "name": "Jan P. Syse",
+     "pts": 1,
+     "al": [
+      "Jan P. Syse",
+      "syse",
+      "jan syse"
+     ]
+    },
+    {
+     "name": "Kåre Willoch",
+     "pts": 1,
+     "al": [
+      "Kåre Willoch",
+      "willoch"
+     ]
+    },
+    {
+     "name": "Odvar Nordli",
+     "pts": 1,
+     "al": [
+      "Odvar Nordli",
+      "nordli"
+     ]
+    },
+    {
+     "name": "Trygve Bratteli",
+     "pts": 1,
+     "al": [
+      "Trygve Bratteli",
+      "bratteli"
+     ]
+    }
+   ],
+   "x": "Gro Harlem Brundtland became Norway's first female prime minister in 1981. Several of the ten have served more than once, among them Brundtland, Bondevik and Stoltenberg, who later became Secretary General of NATO.",
+   "v": {
+    "tl": [
+     [
+      "1971–76",
+      "Bratteli, with a break"
+     ],
+     [
+      "1976–81",
+      "Nordli"
+     ],
+     [
+      "1981",
+      "Brundtland for the first time"
+     ],
+     [
+      "1981–86",
+      "Willoch"
+     ],
+     [
+      "1986–96",
+      "Brundtland, interrupted by Syse 1989–90"
+     ],
+     [
+      "1996–97",
+      "Jagland"
+     ],
+     [
+      "1997–2005",
+      "Bondevik, interrupted by Stoltenberg 2000–01"
+     ],
+     [
+      "2005–13",
+      "Stoltenberg"
+     ],
+     [
+      "2013–21",
+      "Solberg"
+     ],
+     [
+      "2021–",
+      "Støre"
+     ]
+    ],
+    "hi": ""
+   }
+  },
+  {
+   "t": "map",
+   "q": "Tap Switzerland.",
+   "m": "europa",
+   "a": "Sveits"
+  },
+  {
+   "t": "map",
+   "q": "Tap Croatia.",
+   "m": "europa",
+   "a": "Kroatia"
+  },
+  {
+   "t": "map",
+   "q": "Tap Kenya.",
+   "m": "afrika",
+   "a": "Kenya"
+  },
+  {
+   "t": "map",
+   "q": "Tap Venezuela.",
+   "m": "sorAmerika",
+   "a": "Venezuela"
+  },
+  {
+   "t": "map",
+   "q": "Tap Thailand.",
+   "m": "asia",
+   "a": "Thailand"
+  },
+  {
+   "t": "rare",
+   "q": "Name a country that borders Germany.",
+   "a": [
+    {
+     "name": "Denmark",
+     "pts": 2,
+     "al": [
+      "Denmark",
+      "danmark"
+     ]
+    },
+    {
+     "name": "Poland",
+     "pts": 2,
+     "al": [
+      "Poland",
+      "polen"
+     ]
+    },
+    {
+     "name": "France",
+     "pts": 2,
+     "al": [
+      "France",
+      "frankrike"
+     ]
+    },
+    {
+     "name": "Netherlands",
+     "pts": 4,
+     "al": [
+      "Netherlands",
+      "the netherlands",
+      "holland",
+      "nederland"
+     ]
+    },
+    {
+     "name": "Austria",
+     "pts": 4,
+     "al": [
+      "Austria",
+      "østerrike"
+     ]
+    },
+    {
+     "name": "Switzerland",
+     "pts": 6,
+     "al": [
+      "Switzerland",
+      "sveits"
+     ]
+    },
+    {
+     "name": "Belgium",
+     "pts": 6,
+     "al": [
+      "Belgium",
+      "belgia"
+     ]
+    },
+    {
+     "name": "Czechia",
+     "pts": 8,
+     "al": [
+      "Czechia",
+      "czech republic",
+      "tsjekkia"
+     ]
+    },
+    {
+     "name": "Luxembourg",
+     "pts": 10,
+     "al": [
+      "Luxembourg",
+      "luxemburg"
+     ]
+    }
+   ],
+   "x": "Germany has nine neighbours, the most in Europe. That has made the country a hub for trade, but also a battlefield throughout history.",
+   "v": {
+    "wm": [
+     "Danmark",
+     "Polen",
+     "Frankrike",
+     "Nederland",
+     "Østerrike",
+     "Sveits",
+     "Belgia",
+     "Tsjekkia",
+     "Luxembourg"
+    ],
+    "map": "europa",
+    "cap": "The nine neighbouring countries."
+   }
+  },
+  {
+   "t": "rare",
+   "q": "Name a renewable energy source.",
+   "a": [
+    {
+     "name": "Hydropower",
+     "pts": 2,
+     "al": [
+      "Hydropower",
+      "hydro",
+      "water",
+      "water power",
+      "hydroelectric",
+      "hydroelectricity",
+      "vannkraft"
+     ]
+    },
+    {
+     "name": "Solar power",
+     "pts": 2,
+     "al": [
+      "Solar power",
+      "solar",
+      "sun",
+      "solar energy",
+      "solar panels",
+      "solenergi"
+     ]
+    },
+    {
+     "name": "Wind power",
+     "pts": 2,
+     "al": [
+      "Wind power",
+      "wind",
+      "wind energy",
+      "wind turbines",
+      "vindkraft"
+     ]
+    },
+    {
+     "name": "Bioenergy",
+     "pts": 6,
+     "al": [
+      "Bioenergy",
+      "bio",
+      "biomass",
+      "biofuel",
+      "biogas"
+     ]
+    },
+    {
+     "name": "Geothermal",
+     "pts": 8,
+     "al": [
+      "Geothermal",
+      "geothermal energy",
+      "geothermal heat",
+      "jordvarme"
+     ]
+    },
+    {
+     "name": "Wave power",
+     "pts": 8,
+     "al": [
+      "Wave power",
+      "waves",
+      "wave energy",
+      "bølgekraft"
+     ]
+    },
+    {
+     "name": "Tidal power",
+     "pts": 10,
+     "al": [
+      "Tidal power",
+      "tidal",
+      "tides",
+      "tidal energy",
+      "tidevannskraft"
+     ]
+    }
+   ],
+   "x": "Renewable sources do not run out because nature keeps refilling them. Norway gets almost all of its electricity from hydropower. Worldwide, solar and wind are growing fastest, and solar panels have become about 90% cheaper in ten years."
+  },
+  {
+   "t": "rare",
+   "q": "Name a type of quadrilateral.",
+   "a": [
+    {
+     "name": "Square",
+     "pts": 2,
+     "al": [
+      "Square",
+      "kvadrat"
+     ]
+    },
+    {
+     "name": "Rectangle",
+     "pts": 2,
+     "al": [
+      "Rectangle",
+      "rektangel"
+     ]
+    },
+    {
+     "name": "Trapezoid",
+     "pts": 6,
+     "al": [
+      "Trapezoid",
+      "trapezium",
+      "trapes"
+     ]
+    },
+    {
+     "name": "Parallelogram",
+     "pts": 6,
+     "al": [
+      "Parallelogram",
+      "parallellogram"
+     ]
+    },
+    {
+     "name": "Rhombus",
+     "pts": 8,
+     "al": [
+      "Rhombus",
+      "rhomb",
+      "diamond",
+      "rombe"
+     ]
+    },
+    {
+     "name": "Kite",
+     "pts": 10,
+     "al": [
+      "Kite",
+      "drage"
+     ]
+    }
+   ],
+   "x": "A square is really a rectangle, a rhombus and a parallelogram all at once, because it meets the requirements of all three.",
+   "v": {
+    "rows": [
+     [
+      "Parallelogram",
+      "Two pairs of parallel sides"
+     ],
+     [
+      "Rectangle",
+      "Four right angles"
+     ],
+     [
+      "Rhombus",
+      "Four sides of equal length"
+     ],
+     [
+      "Square",
+      "Both"
+     ],
+     [
+      "Trapezoid",
+      "One pair of parallel sides"
+     ],
+     [
+      "Kite",
+      "Two pairs of equal adjacent sides"
+     ]
+    ],
+    "plain": 1
+   }
+  },
+  {
+   "t": "rare",
+   "q": "Name a planet in the solar system that has at least one moon.",
+   "a": [
+    {
+     "name": "Earth",
+     "pts": 2,
+     "al": [
+      "Earth",
+      "the earth",
+      "jorden",
+      "jorda"
+     ]
+    },
+    {
+     "name": "Jupiter",
+     "pts": 4,
+     "al": [
+      "Jupiter"
+     ]
+    },
+    {
+     "name": "Saturn",
+     "pts": 4,
+     "al": [
+      "Saturn"
+     ]
+    },
+    {
+     "name": "Mars",
+     "pts": 6,
+     "al": [
+      "Mars"
+     ]
+    },
+    {
+     "name": "Neptune",
+     "pts": 8,
+     "al": [
+      "Neptune",
+      "neptun"
+     ]
+    },
+    {
+     "name": "Uranus",
+     "pts": 10,
+     "al": [
+      "Uranus"
+     ]
+    }
+   ],
+   "x": "Mercury and Venus are the only ones without moons. Mars has two small ones, Phobos and Deimos. Saturn has the most known moons, and Jupiter's moon Ganymede is bigger than the planet Mercury."
+  },
+  {
+   "t": "rare",
+   "q": "Name a country where Spanish is an official language.",
+   "a": [
+    {
+     "name": "Spain",
+     "pts": 2,
+     "al": [
+      "Spain",
+      "spania"
+     ]
+    },
+    {
+     "name": "Mexico",
+     "pts": 2,
+     "al": [
+      "Mexico"
+     ]
+    },
+    {
+     "name": "Argentina",
+     "pts": 4,
+     "al": [
+      "Argentina"
+     ]
+    },
+    {
+     "name": "Colombia",
+     "pts": 4,
+     "al": [
+      "Colombia",
+      "columbia"
+     ]
+    },
+    {
+     "name": "Chile",
+     "pts": 4,
+     "al": [
+      "Chile"
+     ]
+    },
+    {
+     "name": "Peru",
+     "pts": 6,
+     "al": [
+      "Peru"
+     ]
+    },
+    {
+     "name": "Cuba",
+     "pts": 6,
+     "al": [
+      "Cuba"
+     ]
+    },
+    {
+     "name": "Venezuela",
+     "pts": 6,
+     "al": [
+      "Venezuela"
+     ]
+    },
+    {
+     "name": "Ecuador",
+     "pts": 6,
+     "al": [
+      "Ecuador"
+     ]
+    },
+    {
+     "name": "Bolivia",
+     "pts": 8,
+     "al": [
+      "Bolivia"
+     ]
+    },
+    {
+     "name": "Uruguay",
+     "pts": 8,
+     "al": [
+      "Uruguay"
+     ]
+    },
+    {
+     "name": "Paraguay",
+     "pts": 8,
+     "al": [
+      "Paraguay"
+     ]
+    },
+    {
+     "name": "Costa Rica",
+     "pts": 8,
+     "al": [
+      "Costa Rica"
+     ]
+    },
+    {
+     "name": "Panama",
+     "pts": 8,
+     "al": [
+      "Panama"
+     ]
+    },
+    {
+     "name": "Guatemala",
+     "pts": 8,
+     "al": [
+      "Guatemala"
+     ]
+    },
+    {
+     "name": "Honduras",
+     "pts": 10,
+     "al": [
+      "Honduras"
+     ]
+    },
+    {
+     "name": "Nicaragua",
+     "pts": 10,
+     "al": [
+      "Nicaragua"
+     ]
+    },
+    {
+     "name": "El Salvador",
+     "pts": 10,
+     "al": [
+      "El Salvador"
+     ]
+    },
+    {
+     "name": "Dominican Republic",
+     "pts": 10,
+     "al": [
+      "Dominican Republic",
+      "the dominican republic",
+      "den dominikanske republikk"
+     ]
+    },
+    {
+     "name": "Equatorial Guinea",
+     "pts": 10,
+     "al": [
+      "Equatorial Guinea",
+      "ekvatorial-guinea"
+     ]
+    }
+   ],
+   "x": "Spanish spread with the Spanish conquerors from the 1500s and is now the mother tongue of almost 500 million people. Mexico has the most Spanish speakers. Equatorial Guinea is the only country in Africa with Spanish as an official language, and in Brazil they speak Portuguese.",
+   "v": {
+    "wm": [
+     "Spania",
+     "Mexico",
+     "Argentina",
+     "Colombia",
+     "Chile",
+     "Peru",
+     "Cuba",
+     "Venezuela",
+     "Ecuador",
+     "Bolivia",
+     "Uruguay",
+     "Paraguay",
+     "Costa Rica",
+     "Panama",
+     "Guatemala",
+     "Honduras",
+     "Nicaragua",
+     "El Salvador",
+     "Den dominikanske republikk",
+     "Ekvatorial-Guinea"
+    ]
+   }
+  }
+ ]
+}
