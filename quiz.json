@@ -1,0 +1,1157 @@
+{
+ "id": "2026-12-25-natt",
+ "label": "Første utgave",
+ "questions": [
+  {
+   "t": "mc",
+   "q": "Omtrent hvor gamle er de store pyramidene i Giza?",
+   "o": [
+    "2000 år",
+    "3000 år",
+    "4500 år",
+    "8000 år"
+   ],
+   "a": 2,
+   "x": "Kheopspyramiden sto ferdig rundt 2560 før vår tidsregning og var verdens høyeste byggverk i nesten 4000 år. Den er så gammel at Kleopatra levde nærmere månelandingen i tid enn byggingen av pyramiden.",
+   "v": {
+    "tl": [
+     [
+      "ca. 2560 fvt.",
+      "Kheopspyramiden står ferdig"
+     ],
+     [
+      "ca. 1323 fvt.",
+      "Farao Tutankhamon dør"
+     ],
+     [
+      "30 fvt.",
+      "Kleopatra dør, Egypt blir romersk"
+     ],
+     [
+      "1969 evt.",
+      "Månelandingen"
+     ]
+    ],
+    "hi": "ca. 2560 fvt."
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Hva var den kalde krigen?",
+   "o": [
+    "En krig om Arktis mellom Norge og Sovjetunionen",
+    "Vinterkrigen mellom Finland og Sovjetunionen",
+    "En maktkamp mellom USA og Sovjetunionen uten direkte krig mellom dem",
+    "En handelskrig om olje på 1970-tallet"
+   ],
+   "a": 2,
+   "x": "Fra slutten av 1940-tallet til 1991 kappet de to supermaktene om våpen, romfart og allierte. De kjempet aldri direkte mot hverandre, men støttet hver sin side i kriger som Korea og Vietnam. Nærmest atomkrig var verden under Cuba-krisen i 1962.",
+   "v": {
+    "tl": [
+     [
+      "1949",
+      "NATO blir stiftet"
+     ],
+     [
+      "1961",
+      "Berlinmuren bygges"
+     ],
+     [
+      "1962",
+      "Cuba-krisen"
+     ],
+     [
+      "1989",
+      "Berlinmuren faller"
+     ],
+     [
+      "1991",
+      "Sovjetunionen oppløses"
+     ]
+    ],
+    "hi": "1962"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Hvor mange grader er vinklene i en firkant til sammen?",
+   "o": [
+    "180",
+    "270",
+    "360",
+    "540"
+   ],
+   "a": 2,
+   "x": "En firkant kan deles i to trekanter, og hver trekant har 180 grader. Slik kan du regne ut alle mangekanter: trekk to fra antall hjørner og gang med 180.",
+   "v": {
+    "rows": [
+     [
+      "Trekant",
+      "180°"
+     ],
+     [
+      "Firkant, 2 trekanter",
+      "360°"
+     ],
+     [
+      "Femkant, 3 trekanter",
+      "540°"
+     ],
+     [
+      "Sekskant, 4 trekanter",
+      "720°"
+     ]
+    ],
+    "plain": 1
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Hva er verdens dypeste innsjø?",
+   "o": [
+    "Kaspihavet",
+    "Bajkalsjøen",
+    "Tanganyikasjøen",
+    "Øvresjøen"
+   ],
+   "a": 1,
+   "x": "Bajkalsjøen i Sibir er 1642 meter dyp og rommer omtrent en femdel av alt flytende ferskvann på jordas overflate. Den er også verdens eldste innsjø, rundt 25 millioner år. Kaspihavet er størst i areal, men er salt.",
+   "v": {
+    "bars": [
+     [
+      "Bajkalsjøen",
+      1642
+     ],
+     [
+      "Tanganyika",
+      1470
+     ],
+     [
+      "Kaspihavet",
+      1025
+     ],
+     [
+      "Mjøsa",
+      453
+     ]
+    ],
+    "unit": " meter på det dypeste"
+   }
+  },
+  {
+   "t": "mc",
+   "q": "Hva er hovedgrunnen til at havnivået stiger?",
+   "o": [
+    "Det regner mer enn før",
+    "Havbunnen hever seg",
+    "Is på land smelter, og varmere vann tar større plass",
+    "Månen trekker sterkere på havet"
+   ],
+   "a": 2,
+   "x": "Rundt halvparten skyldes at isbreer og innlandsisen på Grønland og i Antarktis smelter. Resten kommer mest av at vann utvider seg når det blir varmere. Is som allerede flyter i havet, hever nesten ikke havnivået når den smelter, akkurat som isbiter i et glass."
+  },
+  {
+   "t": "mc",
+   "q": "Hvem var den første kvinnen som fikk en Nobelpris?",
+   "o": [
+    "Florence Nightingale",
+    "Marie Curie",
+    "Rosalind Franklin",
+    "Mor Teresa"
+   ],
+   "a": 1,
+   "x": "Marie Curie fikk fysikkprisen i 1903 for forskningen på radioaktivitet, og kjemiprisen i 1911 for å ha oppdaget grunnstoffene polonium og radium. Hun er fortsatt den eneste som har fått Nobelpris i to forskjellige vitenskaper.",
+   "v": {
+    "tl": [
+     [
+      "1898",
+      "Oppdager polonium og radium"
+     ],
+     [
+      "1903",
+      "Nobelprisen i fysikk"
+     ],
+     [
+      "1911",
+      "Nobelprisen i kjemi"
+     ],
+     [
+      "1934",
+      "Dør av strålingsskader"
+     ]
+    ],
+    "hi": "1903"
+   }
+  },
+  {
+   "t": "type",
+   "q": "Hvor mange prosent er tre firedeler?",
+   "a": [
+    "75",
+    "syttifem"
+   ],
+   "x": "En firedel er 25 %, så tre av dem er 75 %. Lær deg de vanligste utenat: 1/2 = 50 %, 1/4 = 25 %, 1/5 = 20 % og 1/10 = 10 %.",
+   "v": {
+    "rows": [
+     [
+      "1/4",
+      "25 %"
+     ],
+     [
+      "2/4 = 1/2",
+      "50 %"
+     ],
+     [
+      "3/4",
+      "75 %"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "type",
+   "q": "Hvilket år ble unionen mellom Norge og Sverige oppløst?",
+   "a": [
+    "1905"
+   ],
+   "x": "Stortinget erklærte unionen oppløst 7. juni 1905, og en folkeavstemning ga nesten enstemmig ja. Senere samme år ble den danske prins Carl valgt til konge og tok navnet Haakon 7.",
+   "v": {
+    "tl": [
+     [
+      "1814",
+      "Grunnloven, og union med Sverige"
+     ],
+     [
+      "1905",
+      "Unionen oppløses, Haakon 7. blir konge"
+     ],
+     [
+      "1940",
+      "Tyskland okkuperer Norge"
+     ],
+     [
+      "1945",
+      "Norge er fritt igjen"
+     ]
+    ],
+    "hi": "1905"
+   }
+  },
+  {
+   "t": "type",
+   "q": "Hvilket land i Afrika har flest innbyggere?",
+   "a": [
+    "Nigeria"
+   ],
+   "x": "Nigeria har rundt 230 millioner innbyggere og er blant de landene i verden som vokser raskest. Halvparten av befolkningen er under 18 år.",
+   "v": {
+    "bars": [
+     [
+      "Nigeria",
+      230
+     ],
+     [
+      "Etiopia",
+      130
+     ],
+     [
+      "Egypt",
+      115
+     ],
+     [
+      "DR Kongo",
+      105
+     ]
+    ],
+    "unit": " millioner innbyggere, omtrentlige tall"
+   }
+  },
+  {
+   "t": "type",
+   "q": "Hva var etternavnet til USAs president under mesteparten av andre verdenskrig?",
+   "a": [
+    "Roosevelt",
+    "Franklin D. Roosevelt",
+    "Franklin Roosevelt",
+    "FDR"
+   ],
+   "x": "Franklin D. Roosevelt ledet USA fra 1933 til han døde i april 1945, noen uker før krigen i Europa var over. Han er den eneste som er valgt til president fire ganger. Visepresident Harry Truman tok over og bestemte at atombombene skulle brukes."
+  },
+  {
+   "t": "type",
+   "q": "Hvor mange bein har et voksent menneske i kroppen?",
+   "a": [
+    "206"
+   ],
+   "x": "En nyfødt har rundt 300 bein og bruskdeler, men mange vokser sammen. Over halvparten av de 206 sitter i hender og føtter. Det minste er stigbøylen i øret, og det største er lårbeinet."
+  },
+  {
+   "t": "type",
+   "q": "Hvor mange sekunder er det i en time?",
+   "a": [
+    "3600"
+   ],
+   "x": "60 sekunder i et minutt og 60 minutter i en time gir 60 × 60 = 3600. Et døgn har 86 400 sekunder.",
+   "v": {
+    "rows": [
+     [
+      "Sekunder i et minutt",
+      "60"
+     ],
+     [
+      "Minutter i en time",
+      "60"
+     ],
+     [
+      "60 × 60",
+      "3600"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "top10",
+   "q": "Nevn de 10 største landene i Asia målt i areal.",
+   "h": "Den asiatiske delen av Russland teller med.",
+   "a": [
+    {
+     "name": "Russland",
+     "pts": 1,
+     "al": [
+      "Russland",
+      "russia"
+     ]
+    },
+    {
+     "name": "Kina",
+     "pts": 1,
+     "al": [
+      "Kina",
+      "china"
+     ]
+    },
+    {
+     "name": "India",
+     "pts": 1,
+     "al": [
+      "India"
+     ]
+    },
+    {
+     "name": "Kasakhstan",
+     "pts": 1,
+     "al": [
+      "Kasakhstan",
+      "kazakhstan",
+      "kasakstan"
+     ]
+    },
+    {
+     "name": "Saudi-Arabia",
+     "pts": 1,
+     "al": [
+      "Saudi-Arabia",
+      "saudi arabia",
+      "saudiarabia",
+      "saudi"
+     ]
+    },
+    {
+     "name": "Indonesia",
+     "pts": 1,
+     "al": [
+      "Indonesia"
+     ]
+    },
+    {
+     "name": "Iran",
+     "pts": 1,
+     "al": [
+      "Iran"
+     ]
+    },
+    {
+     "name": "Mongolia",
+     "pts": 1,
+     "al": [
+      "Mongolia"
+     ]
+    },
+    {
+     "name": "Pakistan",
+     "pts": 1,
+     "al": [
+      "Pakistan"
+     ]
+    },
+    {
+     "name": "Tyrkia",
+     "pts": 1,
+     "al": [
+      "Tyrkia",
+      "turkey",
+      "türkiye"
+     ]
+    }
+   ],
+   "x": "Sibir alene er større enn Kina. Kasakhstan er verdens største land uten kyst mot hav. Tyrkia kommer med fordi nesten hele landet ligger i Asia.",
+   "v": {
+    "wm": [
+     "Russland",
+     "Kina",
+     "India",
+     "Kasakhstan",
+     "Saudi-Arabia",
+     "Indonesia",
+     "Iran",
+     "Mongolia",
+     "Pakistan",
+     "Tyrkia"
+    ],
+    "map": "asia"
+   }
+  },
+  {
+   "t": "top10",
+   "q": "Nevn de 10 første trekanttallene.",
+   "h": "Start med 1, legg til 2, så 3, så 4 og så videre.",
+   "enter": true,
+   "a": [
+    {
+     "name": "1",
+     "pts": 1,
+     "al": [
+      "1"
+     ]
+    },
+    {
+     "name": "3",
+     "pts": 1,
+     "al": [
+      "3"
+     ]
+    },
+    {
+     "name": "6",
+     "pts": 1,
+     "al": [
+      "6"
+     ]
+    },
+    {
+     "name": "10",
+     "pts": 1,
+     "al": [
+      "10"
+     ]
+    },
+    {
+     "name": "15",
+     "pts": 1,
+     "al": [
+      "15"
+     ]
+    },
+    {
+     "name": "21",
+     "pts": 1,
+     "al": [
+      "21"
+     ]
+    },
+    {
+     "name": "28",
+     "pts": 1,
+     "al": [
+      "28"
+     ]
+    },
+    {
+     "name": "36",
+     "pts": 1,
+     "al": [
+      "36"
+     ]
+    },
+    {
+     "name": "45",
+     "pts": 1,
+     "al": [
+      "45"
+     ]
+    },
+    {
+     "name": "55",
+     "pts": 1,
+     "al": [
+      "55"
+     ]
+    }
+   ],
+   "x": "Navnet kommer av at du kan legge så mange kuler i en trekant, som kjeglene i bowling: 1 + 2 + 3 + 4 = 10. Det hundrede trekanttallet er 5050, summen av alle tallene fra 1 til 100.",
+   "v": {
+    "seq": [
+     1,
+     3,
+     6,
+     10,
+     15,
+     21,
+     28,
+     36,
+     45,
+     55
+    ]
+   }
+  },
+  {
+   "t": "top10",
+   "q": "Nevn de 10 siste statsministrene i Norge.",
+   "h": "Ti ulike personer, fra i dag og bakover til 1970-tallet.",
+   "a": [
+    {
+     "name": "Jonas Gahr Støre",
+     "pts": 1,
+     "al": [
+      "Jonas Gahr Støre",
+      "støre",
+      "jonas gahr store",
+      "store",
+      "gahr støre"
+     ]
+    },
+    {
+     "name": "Erna Solberg",
+     "pts": 1,
+     "al": [
+      "Erna Solberg",
+      "solberg",
+      "erna"
+     ]
+    },
+    {
+     "name": "Jens Stoltenberg",
+     "pts": 1,
+     "al": [
+      "Jens Stoltenberg",
+      "stoltenberg",
+      "jens"
+     ]
+    },
+    {
+     "name": "Kjell Magne Bondevik",
+     "pts": 1,
+     "al": [
+      "Kjell Magne Bondevik",
+      "bondevik"
+     ]
+    },
+    {
+     "name": "Thorbjørn Jagland",
+     "pts": 1,
+     "al": [
+      "Thorbjørn Jagland",
+      "jagland"
+     ]
+    },
+    {
+     "name": "Gro Harlem Brundtland",
+     "pts": 1,
+     "al": [
+      "Gro Harlem Brundtland",
+      "brundtland",
+      "gro"
+     ]
+    },
+    {
+     "name": "Jan P. Syse",
+     "pts": 1,
+     "al": [
+      "Jan P. Syse",
+      "syse",
+      "jan syse"
+     ]
+    },
+    {
+     "name": "Kåre Willoch",
+     "pts": 1,
+     "al": [
+      "Kåre Willoch",
+      "willoch"
+     ]
+    },
+    {
+     "name": "Odvar Nordli",
+     "pts": 1,
+     "al": [
+      "Odvar Nordli",
+      "nordli"
+     ]
+    },
+    {
+     "name": "Trygve Bratteli",
+     "pts": 1,
+     "al": [
+      "Trygve Bratteli",
+      "bratteli"
+     ]
+    }
+   ],
+   "x": "Gro Harlem Brundtland ble Norges første kvinnelige statsminister i 1981. Flere av de ti har sittet i mer enn én omgang, blant dem Brundtland, Bondevik og Stoltenberg.",
+   "v": {
+    "tl": [
+     [
+      "1971–76",
+      "Bratteli, med et avbrekk"
+     ],
+     [
+      "1976–81",
+      "Nordli"
+     ],
+     [
+      "1981",
+      "Brundtland første gang"
+     ],
+     [
+      "1981–86",
+      "Willoch"
+     ],
+     [
+      "1986–96",
+      "Brundtland, avbrutt av Syse 1989–90"
+     ],
+     [
+      "1996–97",
+      "Jagland"
+     ],
+     [
+      "1997–2005",
+      "Bondevik, avbrutt av Stoltenberg 2000–01"
+     ],
+     [
+      "2005–13",
+      "Stoltenberg"
+     ],
+     [
+      "2013–21",
+      "Solberg"
+     ],
+     [
+      "2021–",
+      "Støre"
+     ]
+    ],
+    "hi": ""
+   }
+  },
+  {
+   "t": "map",
+   "q": "Trykk på Sveits.",
+   "m": "europa",
+   "a": "Sveits"
+  },
+  {
+   "t": "map",
+   "q": "Trykk på Kroatia.",
+   "m": "europa",
+   "a": "Kroatia"
+  },
+  {
+   "t": "map",
+   "q": "Trykk på Kenya.",
+   "m": "afrika",
+   "a": "Kenya"
+  },
+  {
+   "t": "map",
+   "q": "Trykk på Venezuela.",
+   "m": "sorAmerika",
+   "a": "Venezuela"
+  },
+  {
+   "t": "map",
+   "q": "Trykk på Thailand.",
+   "m": "asia",
+   "a": "Thailand"
+  },
+  {
+   "t": "rare",
+   "q": "Nevn et land som grenser til Tyskland.",
+   "a": [
+    {
+     "name": "Danmark",
+     "pts": 2,
+     "al": [
+      "Danmark",
+      "denmark"
+     ]
+    },
+    {
+     "name": "Polen",
+     "pts": 2,
+     "al": [
+      "Polen",
+      "poland"
+     ]
+    },
+    {
+     "name": "Frankrike",
+     "pts": 2,
+     "al": [
+      "Frankrike",
+      "france"
+     ]
+    },
+    {
+     "name": "Nederland",
+     "pts": 4,
+     "al": [
+      "Nederland",
+      "holland"
+     ]
+    },
+    {
+     "name": "Østerrike",
+     "pts": 4,
+     "al": [
+      "Østerrike",
+      "austria"
+     ]
+    },
+    {
+     "name": "Sveits",
+     "pts": 6,
+     "al": [
+      "Sveits",
+      "switzerland"
+     ]
+    },
+    {
+     "name": "Belgia",
+     "pts": 6,
+     "al": [
+      "Belgia",
+      "belgium"
+     ]
+    },
+    {
+     "name": "Tsjekkia",
+     "pts": 8,
+     "al": [
+      "Tsjekkia",
+      "czechia",
+      "tsjekkiske republikk"
+     ]
+    },
+    {
+     "name": "Luxembourg",
+     "pts": 10,
+     "al": [
+      "Luxembourg",
+      "luxemburg"
+     ]
+    }
+   ],
+   "x": "Tyskland har ni naboland, flest i Europa. Det har gjort landet til et knutepunkt for handel, men også til en slagmark gjennom historien.",
+   "v": {
+    "wm": [
+     "Danmark",
+     "Polen",
+     "Frankrike",
+     "Nederland",
+     "Østerrike",
+     "Sveits",
+     "Belgia",
+     "Tsjekkia",
+     "Luxembourg"
+    ],
+    "map": "europa",
+    "cap": "De ni nabolandene."
+   }
+  },
+  {
+   "t": "rare",
+   "q": "Nevn en fornybar energikilde.",
+   "a": [
+    {
+     "name": "Vannkraft",
+     "pts": 2,
+     "al": [
+      "Vannkraft",
+      "vann",
+      "vannenergi"
+     ]
+    },
+    {
+     "name": "Solenergi",
+     "pts": 2,
+     "al": [
+      "Solenergi",
+      "sol",
+      "solkraft",
+      "solceller",
+      "solcelle"
+     ]
+    },
+    {
+     "name": "Vindkraft",
+     "pts": 2,
+     "al": [
+      "Vindkraft",
+      "vind",
+      "vindenergi",
+      "vindmøller"
+     ]
+    },
+    {
+     "name": "Bioenergi",
+     "pts": 6,
+     "al": [
+      "Bioenergi",
+      "bio",
+      "biomasse",
+      "biobrensel",
+      "biogass"
+     ]
+    },
+    {
+     "name": "Jordvarme",
+     "pts": 8,
+     "al": [
+      "Jordvarme",
+      "geotermisk",
+      "geotermisk energi",
+      "geotermisk varme"
+     ]
+    },
+    {
+     "name": "Bølgekraft",
+     "pts": 8,
+     "al": [
+      "Bølgekraft",
+      "bølger",
+      "bølgeenergi"
+     ]
+    },
+    {
+     "name": "Tidevannskraft",
+     "pts": 10,
+     "al": [
+      "Tidevannskraft",
+      "tidevann",
+      "tidevannsenergi"
+     ]
+    }
+   ],
+   "x": "Fornybare kilder tar ikke slutt fordi naturen fyller på hele tiden. Norge får nesten all strømmen sin fra vannkraft. På verdensbasis vokser sol og vind raskest, og solceller er blitt rundt 90 % billigere på ti år."
+  },
+  {
+   "t": "rare",
+   "q": "Nevn en type firkant.",
+   "a": [
+    {
+     "name": "Kvadrat",
+     "pts": 2,
+     "al": [
+      "Kvadrat"
+     ]
+    },
+    {
+     "name": "Rektangel",
+     "pts": 2,
+     "al": [
+      "Rektangel"
+     ]
+    },
+    {
+     "name": "Trapes",
+     "pts": 6,
+     "al": [
+      "Trapes"
+     ]
+    },
+    {
+     "name": "Parallellogram",
+     "pts": 6,
+     "al": [
+      "Parallellogram"
+     ]
+    },
+    {
+     "name": "Rombe",
+     "pts": 8,
+     "al": [
+      "Rombe",
+      "rombus"
+     ]
+    },
+    {
+     "name": "Drage",
+     "pts": 10,
+     "al": [
+      "Drage",
+      "dragefirkant"
+     ]
+    }
+   ],
+   "x": "Et kvadrat er egentlig både et rektangel, en rombe og et parallellogram på en gang, fordi det oppfyller kravene til alle tre.",
+   "v": {
+    "rows": [
+     [
+      "Parallellogram",
+      "To par parallelle sider"
+     ],
+     [
+      "Rektangel",
+      "Fire rette vinkler"
+     ],
+     [
+      "Rombe",
+      "Fire like lange sider"
+     ],
+     [
+      "Kvadrat",
+      "Begge deler"
+     ],
+     [
+      "Trapes",
+      "Ett par parallelle sider"
+     ],
+     [
+      "Drage",
+      "To par like nabosider"
+     ]
+    ],
+    "plain": 1
+   }
+  },
+  {
+   "t": "rare",
+   "q": "Nevn en planet i solsystemet som har minst én måne.",
+   "a": [
+    {
+     "name": "Jorden",
+     "pts": 2,
+     "al": [
+      "Jorden",
+      "jorda",
+      "jord",
+      "tellus"
+     ]
+    },
+    {
+     "name": "Jupiter",
+     "pts": 4,
+     "al": [
+      "Jupiter"
+     ]
+    },
+    {
+     "name": "Saturn",
+     "pts": 4,
+     "al": [
+      "Saturn"
+     ]
+    },
+    {
+     "name": "Mars",
+     "pts": 6,
+     "al": [
+      "Mars"
+     ]
+    },
+    {
+     "name": "Neptun",
+     "pts": 8,
+     "al": [
+      "Neptun"
+     ]
+    },
+    {
+     "name": "Uranus",
+     "pts": 10,
+     "al": [
+      "Uranus"
+     ]
+    }
+   ],
+   "x": "Merkur og Venus er de eneste uten måner. Mars har to små, Fobos og Deimos. Saturn har flest kjente måner, og Jupiters måne Ganymedes er større enn planeten Merkur."
+  },
+  {
+   "t": "rare",
+   "q": "Nevn et land der spansk er offisielt språk.",
+   "a": [
+    {
+     "name": "Spania",
+     "pts": 2,
+     "al": [
+      "Spania",
+      "spain"
+     ]
+    },
+    {
+     "name": "Mexico",
+     "pts": 2,
+     "al": [
+      "Mexico"
+     ]
+    },
+    {
+     "name": "Argentina",
+     "pts": 4,
+     "al": [
+      "Argentina"
+     ]
+    },
+    {
+     "name": "Colombia",
+     "pts": 4,
+     "al": [
+      "Colombia",
+      "columbia"
+     ]
+    },
+    {
+     "name": "Chile",
+     "pts": 4,
+     "al": [
+      "Chile"
+     ]
+    },
+    {
+     "name": "Peru",
+     "pts": 6,
+     "al": [
+      "Peru"
+     ]
+    },
+    {
+     "name": "Cuba",
+     "pts": 6,
+     "al": [
+      "Cuba",
+      "kuba"
+     ]
+    },
+    {
+     "name": "Venezuela",
+     "pts": 6,
+     "al": [
+      "Venezuela"
+     ]
+    },
+    {
+     "name": "Ecuador",
+     "pts": 6,
+     "al": [
+      "Ecuador"
+     ]
+    },
+    {
+     "name": "Bolivia",
+     "pts": 8,
+     "al": [
+      "Bolivia"
+     ]
+    },
+    {
+     "name": "Uruguay",
+     "pts": 8,
+     "al": [
+      "Uruguay"
+     ]
+    },
+    {
+     "name": "Paraguay",
+     "pts": 8,
+     "al": [
+      "Paraguay"
+     ]
+    },
+    {
+     "name": "Costa Rica",
+     "pts": 8,
+     "al": [
+      "Costa Rica"
+     ]
+    },
+    {
+     "name": "Panama",
+     "pts": 8,
+     "al": [
+      "Panama"
+     ]
+    },
+    {
+     "name": "Guatemala",
+     "pts": 8,
+     "al": [
+      "Guatemala"
+     ]
+    },
+    {
+     "name": "Honduras",
+     "pts": 10,
+     "al": [
+      "Honduras"
+     ]
+    },
+    {
+     "name": "Nicaragua",
+     "pts": 10,
+     "al": [
+      "Nicaragua"
+     ]
+    },
+    {
+     "name": "El Salvador",
+     "pts": 10,
+     "al": [
+      "El Salvador"
+     ]
+    },
+    {
+     "name": "Den dominikanske republikk",
+     "pts": 10,
+     "al": [
+      "Den dominikanske republikk",
+      "dominikanske republikk"
+     ]
+    },
+    {
+     "name": "Ekvatorial-Guinea",
+     "pts": 10,
+     "al": [
+      "Ekvatorial-Guinea",
+      "equatorial guinea"
+     ]
+    }
+   ],
+   "x": "Spansk spredte seg med de spanske erobrerne fra 1500-tallet og er i dag morsmål for nesten 500 millioner mennesker. Mexico har flest spansktalende. Ekvatorial-Guinea er det eneste landet i Afrika med spansk som offisielt språk, og i Brasil snakker de portugisisk.",
+   "v": {
+    "wm": [
+     "Spania",
+     "Mexico",
+     "Argentina",
+     "Colombia",
+     "Chile",
+     "Peru",
+     "Cuba",
+     "Venezuela",
+     "Ecuador",
+     "Bolivia",
+     "Uruguay",
+     "Paraguay",
+     "Costa Rica",
+     "Panama",
+     "Guatemala",
+     "Honduras",
+     "Nicaragua",
+     "El Salvador",
+     "Den dominikanske republikk",
+     "Ekvatorial-Guinea"
+    ]
+   }
+  }
+ ]
+}
