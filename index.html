@@ -129,6 +129,31 @@ body[data-m="home"] .stage,body[data-m="menu"] .stage,body[data-m="end"] .stage{
 @keyframes shine{from{transform:translateX(-90px) skewX(-18deg)}to{transform:translateX(190px) skewX(-18deg)}}
 .emblem .rim{fill:none;stroke:#ffc83d;stroke-width:4.5;stroke-linejoin:round}
 .emblem .five{font:800 62px "Fraunces",Georgia,serif;fill:#fff;paint-order:stroke;stroke:#141729;stroke-width:5px;stroke-linejoin:round}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tile{border-radius:24px;padding:14px 12px 16px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;text-align:center;min-height:268px;cursor:pointer;overflow:hidden;min-width:0;transition:transform .08s}
+.tile:active{transform:scale(.98)}
+.tq{background:radial-gradient(130% 80% at 50% 0,#2a3060,#141729 72%);color:#fff}
+.tq .emblem{width:112%;max-width:none;margin:2px 0 -6px;flex:none}
+.tf{background:var(--surface);border:1px solid var(--line)}
+.tile .eyebrow{font-size:12.5px;text-transform:uppercase;letter-spacing:.07em;line-height:1.2;overflow-wrap:anywhere}
+.tq .eyebrow{color:#b5bbd6}
+.tile .tt{font:800 25px/1.02 var(--disp);letter-spacing:-.02em;margin:0}
+#qlabel.tt{font-size:25px;color:#fff;margin:0;display:block}
+.pill{border:0;border-radius:99px;font-weight:700;font-size:16px;padding:10px 20px;margin-top:4px;max-width:100%}
+.pill.gold{background:#ffc83d;color:#141729;box-shadow:0 4px 0 #b98a14}
+.pill.blue{background:var(--r1);color:var(--on);box-shadow:0 4px 0 color-mix(in srgb,var(--r1) 68%,#000)}
+.pill:disabled{opacity:.6}
+.people{width:78%;height:auto;margin:auto 0 2px;animation:shpop .55s .45s cubic-bezier(.2,1.5,.4,1) both}
+.people .p1,.ficon .p1{fill:var(--r1)}.people .p2,.ficon .p2{fill:color-mix(in srgb,var(--r1) 45%,var(--surface))}
+.stage>.best{margin-top:-8px}.stage>.best:empty{display:none}
+.fhead{display:flex;align-items:center;gap:14px}
+.ficon{width:64px;height:auto;flex:none}
+.fhead .h1{font-size:34px}
+.fsub{color:var(--mute);font-size:16px;margin-top:4px}
+.panel .hint{margin:0}
+.panel .board{border:0;padding:0;background:none;border-radius:0}
+.panel .clist button small{font-size:24px;line-height:1;color:var(--mute)}
+.panel .code{border:0;padding:0;background:none}
 .hero .eyebrow{color:#b5bbd6}
 .hero .meta{color:#b5bbd6}
 .hero .go{background:#ffc83d;color:#141729;box-shadow:0 5px 0 #b98a14}
@@ -193,18 +218,25 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
 .best{color:var(--mute);font-size:16px;min-height:1.5em;text-align:center}
 </style>
 <main class="stage" id="stage">
-  <section class="hero">
-    <svg class="emblem" viewBox="0 0 240 200" role="img" aria-label="Femkamp"><defs><clipPath id="shc"><path d="M120 58 L162 71 V108 C162 137 141 156 120 166 C99 156 78 137 78 108 V71 Z"/></clipPath></defs><g class="leaves"><ellipse class="leaf" style="--k:0" cx="88.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(48.0 88.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="60.3" cy="182.0" rx="5.2" ry="12.5" transform="rotate(68.5 60.3 182.0)"/><ellipse class="leaf" style="--k:2" cx="39.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(89.0 39.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="29.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(109.5 29.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="30.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(130.0 30.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="42.4" cy="62.6" rx="5.2" ry="12.5" transform="rotate(150.5 42.4 62.6)"/><ellipse class="leaf" style="--k:0" cx="151.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(-48.0 151.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="179.7" cy="182.0" rx="5.2" ry="12.5" transform="rotate(-68.5 179.7 182.0)"/><ellipse class="leaf" style="--k:2" cx="200.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(-89.0 200.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="211.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(-109.5 211.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="210.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(-130.0 210.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="197.6" cy="62.6" rx="5.2" ry="12.5" transform="rotate(-150.5 197.6 62.6)"/></g><g class="sw sw1"><g transform="translate(120 108) scale(1.3)">
+  <div class="tiles">
+    <div class="tile tq" id="tileQuiz">
+      <svg class="emblem" viewBox="0 0 240 200" role="img" aria-label="Femkamp"><defs><clipPath id="shc"><path d="M120 58 L162 71 V108 C162 137 141 156 120 166 C99 156 78 137 78 108 V71 Z"/></clipPath></defs><g class="leaves"><ellipse class="leaf" style="--k:0" cx="88.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(48.0 88.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="60.3" cy="182.0" rx="5.2" ry="12.5" transform="rotate(68.5 60.3 182.0)"/><ellipse class="leaf" style="--k:2" cx="39.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(89.0 39.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="29.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(109.5 29.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="30.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(130.0 30.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="42.4" cy="62.6" rx="5.2" ry="12.5" transform="rotate(150.5 42.4 62.6)"/><ellipse class="leaf" style="--k:0" cx="151.5" cy="198.5" rx="5.2" ry="12.5" transform="rotate(-48.0 151.5 198.5)"/><ellipse class="leaf" style="--k:1" cx="179.7" cy="182.0" rx="5.2" ry="12.5" transform="rotate(-68.5 179.7 182.0)"/><ellipse class="leaf" style="--k:2" cx="200.5" cy="156.6" rx="5.2" ry="12.5" transform="rotate(-89.0 200.5 156.6)"/><ellipse class="leaf" style="--k:3" cx="211.0" cy="125.6" rx="5.2" ry="12.5" transform="rotate(-109.5 211.0 125.6)"/><ellipse class="leaf" style="--k:4" cx="210.0" cy="92.9" rx="5.2" ry="12.5" transform="rotate(-130.0 210.0 92.9)"/><ellipse class="leaf" style="--k:5" cx="197.6" cy="62.6" rx="5.2" ry="12.5" transform="rotate(-150.5 197.6 62.6)"/></g><g class="sw sw1"><g transform="translate(120 108) scale(1.3)">
 <polygon class="bl" points="-4.5,-74 0,-92 4.5,-74 4.5,22 -4.5,22"/><polygon class="bl2" points="0,-92 4.5,-74 4.5,22 0,22"/>
 <rect class="gd" x="-21" y="21" width="42" height="7.5" rx="3.7"/><rect class="gr" x="-4.2" y="28" width="8.4" height="23" rx="2"/><circle class="gd" cx="0" cy="56" r="6.2"/></g></g><g class="sw sw2"><g transform="translate(120 108) scale(1.3)">
 <polygon class="bl" points="-4.5,-74 0,-92 4.5,-74 4.5,22 -4.5,22"/><polygon class="bl2" points="0,-92 4.5,-74 4.5,22 0,22"/>
 <rect class="gd" x="-21" y="21" width="42" height="7.5" rx="3.7"/><rect class="gr" x="-4.2" y="28" width="8.4" height="23" rx="2"/><circle class="gd" cx="0" cy="56" r="6.2"/></g></g><g class="shield"><g clip-path="url(#shc)"><rect x="77.0" y="50" width="17.2" height="124" fill="var(--r1)"/><rect x="94.2" y="50" width="17.2" height="124" fill="var(--r2)"/><rect x="111.4" y="50" width="17.2" height="124" fill="var(--r3)"/><rect x="128.6" y="50" width="17.2" height="124" fill="var(--r4)"/><rect x="145.8" y="50" width="17.2" height="124" fill="var(--r5)"/><rect class="shade" x="120" y="50" width="50" height="124"/><rect class="shine" x="60" y="40" width="26" height="150" transform="skewX(-18)"/></g><path class="rim" d="M120 58 L162 71 V108 C162 137 141 156 120 166 C99 156 78 137 78 108 V71 Z"/><text class="five" x="120" y="134" text-anchor="middle">5</text></g></svg>
-    <p class="eyebrow" id="today"></p>
-    <h1 class="hl" id="qlabel" data-en="Today's quiz">Dagens quiz</h1>
-    <p class="meta" data-en="25 questions · five events · about 15 minutes">25 spørsmål · fem øvelser · ca. 15 minutter</p>
-    <button class="go" id="startBtn" type="button" disabled data-en="Loading the quiz …">Henter quizen …</button>
-    <p class="best" id="best"></p>
-  </section>
+      <p class="eyebrow" id="today"></p>
+      <h1 class="tt" id="qlabel" data-en="Today's quiz">Dagens quiz</h1>
+      <button class="pill gold" id="startBtn" type="button" disabled data-en="Loading …">Henter …</button>
+    </div>
+    <div class="tile tf" id="tileFriends">
+      <svg class="people" viewBox="0 0 120 100" aria-hidden="true"><circle class="p2" cx="80" cy="34" r="13"/><path class="p2" d="M56 90c0-21 11-31 24-31s24 10 24 31z"/><circle class="p1" cx="46" cy="36" r="17"/><path class="p1" d="M14 94c0-26 14-38 32-38s32 12 32 38z"/></svg>
+      <p class="eyebrow" id="who" data-en="Clans and scores">Klaner og poeng</p>
+      <h2 class="tt" data-en="Play against friends">Spill mot venner</h2>
+      <button class="pill blue" id="clanBtn" type="button" data-en="Sign in">Logg inn</button>
+    </div>
+  </div>
+  <p class="best" id="best"></p>
   <section class="panel">
     <h2 class="ph" data-en="The five events">De fem øvelsene</h2>
     <ol class="events">
@@ -214,11 +246,6 @@ body[data-m="intro"] .go{background:var(--on);color:var(--rc);box-shadow:0 5px 0
       <li><b>4</b><span><span data-en="Map">Kart</span><small data-en="Tap the right country">Trykk på riktig land</small></span><em>50 p</em></li>
       <li><b>5</b><span><span data-en="Rare answer">Sjeldent svar</span><small data-en="Build a tower of unusual answers">Bygg tårn av uvanlige svar</small></span><em>100 p</em></li>
     </ol>
-  </section>
-  <section class="panel">
-    <h2 class="ph" data-en="Friends and clans">Venner og klaner</h2>
-    <p class="pt" id="who" data-en="Start a clan and see who does best on today's quiz.">Lag en klan og se hvem som gjør det best på dagens quiz.</p>
-    <button class="go line" id="clanBtn" type="button" data-en="Sign in or create account">Logg inn eller lag konto</button>
   </section>
 </main>
 <style>
@@ -411,7 +438,7 @@ function roundOf(i){const t=Q[i].t,idx=Q.map((q,k)=>q.t===t?k:-1).filter(k=>k>=0
 const bkey=()=>'femkamp.best.'+QUIZ_ID;
 function best(){try{return +localStorage.getItem(bkey())||0}catch(e){return 0}}
 function setBest(v){try{if(v>best())localStorage.setItem(bkey(),String(v))}catch(e){}}
-function mode(m,r){delete B.dataset.done;B.dataset.m=m;if(r)B.dataset.r=r;else delete B.dataset.r;window.scrollTo(0,0)}
+function mode(m,r){delete B.dataset.done;try{const cv=$('fx');cv.getContext('2d').clearRect(0,0,cv.width,cv.height)}catch(e){}B.dataset.m=m;if(r)B.dataset.r=r;else delete B.dataset.r;window.scrollTo(0,0)}
 function countTo(node,from,to,suf){if(calm||from===to){node.textContent=to+suf;return}const t0=performance.now();(function fr(now){const k=Math.min(1,(now-t0)/500);node.textContent=Math.round(from+(to-from)*k)+suf;if(k<1)requestAnimationFrame(fr)})(t0)}
 
 let tEnd=0;
@@ -607,30 +634,39 @@ function authScreen(signup){screen();const f=el('form','form'),msg=el('p','msg')
   const sw=el('button','link',signup?tt('Har du konto? Logg inn','Have an account? Sign in'):tt('Ny her? Lag en konto','New here? Create an account'));sw.type='button';sw.onclick=()=>authScreen(!signup);
   stage.append(el('h1','h1',signup?tt('Lag konto','Create account'):tt('Logg inn','Sign in')),el('p','lead',signup?tt('Du får et brukernavn med fire tall bak, for eksempel Ola#4821. Det er navnet vennene dine ser.','You get a username with four digits after it, for example Sam#4821. That is the name your friends see.'):tt('Logg inn for å se klanene dine.','Sign in to see your clans.')),f,sw,backBtn())}
 
-async function clanHome(){screen();
-  if(!cloudOn()||!sb){stage.append(el('h1','h1',tt('Klaner','Clans')),el('p','lead',tt('Klaner er ikke slått på ennå. Den som har lagt ut appen må fylle inn config.js først. Selve quizen virker som vanlig.','Clans are not switched on yet. Whoever published the app has to fill in config.js first. The quiz itself works as usual.')),backBtn());return}
+function panel(title){const s=el('section','panel');s.appendChild(el('h2','ph',title));return s}
+function peopleIcon(cls){const ns='http://www.w3.org/2000/svg',sv=document.createElementNS(ns,'svg');sv.setAttribute('viewBox','0 0 120 100');sv.setAttribute('class',cls);sv.setAttribute('aria-hidden','true');
+  [['circle',{cx:80,cy:34,r:13,class:'p2'}],['path',{d:'M56 90c0-21 11-31 24-31s24 10 24 31z',class:'p2'}],['circle',{cx:46,cy:36,r:17,class:'p1'}],['path',{d:'M14 94c0-26 14-38 32-38s32 12 32 38z',class:'p1'}]].forEach(([t,a])=>{const e=document.createElementNS(ns,t);for(const k in a)e.setAttribute(k,a[k]);sv.appendChild(e)});return sv}
+
+async function clanHome(){screen();const title=tt('Spill mot venner','Play against friends');
+  if(!cloudOn()||!sb){stage.append(backBtn(),el('h1','h1',title),el('p','lead',tt('Klaner er ikke slått på ennå. Den som har lagt ut appen må fylle inn config.js først. Selve quizen virker som vanlig.','Clans are not switched on yet. Whoever published the app has to fill in config.js first. The quiz itself works as usual.')));return}
   if(!me)return authScreen(false);
-  const list=el('div','clist'),msg=el('p','msg');stage.append(el('h1','h1',tt('Klaner','Clans')),el('p','lead',tt('Du er ','You are ')+tagName(prof)+'.'),list);list.appendChild(el('p','hint',tt('Henter klanene dine …','Loading your clans …')));
+  const head=el('div','fhead'),txt=el('div');txt.append(el('h1','h1',title),el('p','fsub',tt('Du er ','You are ')+tagName(prof)));head.append(peopleIcon('ficon'),txt);
+  const mine=panel(tt('Mine klaner','My clans')),list=el('div','clist'),msg=el('p','msg');mine.appendChild(list);list.appendChild(el('p','hint',tt('Henter klanene dine …','Loading your clans …')));
   const pre=new URLSearchParams(location.search).get('klan')||'';
-  const jf=el('form','row'),ji=el('input');ji.id='join-code';ji.placeholder=tt('Kode, f.eks. K7M2QX','Code, e.g. K7M2QX');ji.autocapitalize='characters';ji.autocomplete='off';ji.maxLength=6;ji.value=pre.toUpperCase().slice(0,6);ji.setAttribute('aria-label',tt('Invitasjonskode','Invitation code'));const jb=el('button','',tt('Bli med','Join'));jb.type='submit';jf.append(ji,jb);
+  const pj=panel(tt('Bli med i en klan','Join a clan')),jf=el('form','row'),ji=el('input');ji.id='join-code';ji.placeholder=tt('Kode, f.eks. K7M2QX','Code, e.g. K7M2QX');ji.autocapitalize='characters';ji.autocomplete='off';ji.maxLength=6;ji.value=pre.toUpperCase().slice(0,6);ji.setAttribute('aria-label',tt('Invitasjonskode','Invitation code'));
+  const jb=el('button','',tt('Bli med','Join'));jb.type='submit';jf.append(ji,jb);pj.append(el('p','hint',tt('Skriv koden du har fått av en venn.','Type the code a friend gave you.')),jf);
   jf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const r=await sb.rpc('join_clan',{clan_code:ji.value.trim()});if(r.error){msg.textContent=errText(r.error);return}clanView(Array.isArray(r.data)?r.data[0]:r.data)};
-  const cf=el('form','row'),ci=el('input');ci.id='clan-name';ci.placeholder=tt('Navn på ny klan','Name of new clan');ci.maxLength=24;ci.autocomplete='off';ci.setAttribute('aria-label',tt('Navn på ny klan','Name of new clan'));const cb=el('button','',tt('Lag klan','Create clan'));cb.type='submit';cf.append(ci,cb);
+  const pc=panel(tt('Lag en ny klan','Create a new clan')),cf=el('form','row'),ci=el('input');ci.id='clan-name';ci.placeholder=tt('Navn på klanen','Name of the clan');ci.maxLength=24;ci.autocomplete='off';ci.setAttribute('aria-label',tt('Navn på ny klan','Name of new clan'));
+  const cb=el('button','',tt('Lag klan','Create'));cb.type='submit';cf.append(ci,cb);pc.append(el('p','hint',tt('Du får en kode som du sender til vennene dine.','You get a code to send to your friends.')),cf);
   cf.onsubmit=async e=>{e.preventDefault();msg.textContent='';const nm=ci.value.trim();if(nm.length<2){msg.textContent=tt('Klanen må ha et navn på minst to tegn.','The clan needs a name of at least two characters.');return}const r=await sb.rpc('create_clan',{clan_name:nm});if(r.error){msg.textContent=errText(r.error);return}clanView(Array.isArray(r.data)?r.data[0]:r.data)};
   const out=el('button','link',tt('Logg ut','Sign out'));out.type='button';out.onclick=async()=>{await sb.auth.signOut();me=null;prof=null;home()};
-  stage.append(el('span','lab',tt('Bli med i en klan','Join a clan')),jf,el('span','lab',tt('Eller lag din egen','Or create your own')),cf,msg,el('hr','sep'),backBtn(),out);
+  stage.append(backBtn(),head,mine,pj,pc,msg,out);
   const r=await sb.from('clan_members').select('clan_id,clans(id,name,code)').eq('user_id',me.id);list.textContent='';
   if(r.error){list.appendChild(el('p','msg',errText(r.error)));return}
-  const cs=(r.data||[]).map(x=>x.clans).filter(Boolean);if(!cs.length)list.appendChild(el('p','hint',tt('Du er ikke med i noen klan ennå. Lag en, eller bli med i en venns klan med koden deres.','You are not in a clan yet. Create one, or join a friend\'s clan with their code.')));
-  cs.forEach(c=>{const b=el('button');b.type='button';b.append(el('span','',c.name),el('small','',tt('Se dagens poeng','See today\'s scores')));b.onclick=()=>clanView(c);list.appendChild(b)})}
+  const cs=(r.data||[]).map(x=>x.clans).filter(Boolean);if(!cs.length)list.appendChild(el('p','hint',tt('Du er ikke med i noen klan ennå. Bli med i en med kode, eller lag din egen under.','You are not in a clan yet. Join one with a code, or create your own below.')));
+  cs.forEach(c=>{const b=el('button');b.type='button';b.append(el('span','',c.name),el('small','','›'));b.onclick=()=>clanView(c);list.appendChild(b)})}
 
 async function clanView(c){screen();const board=el('ol','board'),msg=el('p','msg');
-  const code=el('div','code'),left=el('div'),cp=el('button','',tt('Kopier invitasjon','Copy invitation'));cp.type='button';left.append(el('span','',tt('Invitasjonskode','Invitation code')),el('b','',c.code));code.append(left,cp);
+  const bk=el('button','link back',tt('‹ Mine klaner','‹ My clans'));bk.type='button';bk.onclick=clanHome;
+  const ps=panel(tt('Dagens poeng','Today\'s scores'));ps.appendChild(board);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
+  const play=el('button','go',ready?tt('Spill dagens quiz','Play today\'s quiz'):tt('Henter quizen …','Loading the quiz …'));play.type='button';play.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};
+  const pi=panel(tt('Inviter venner','Invite friends')),code=el('div','code'),left=el('div'),cp=el('button','',tt('Kopier invitasjon','Copy invitation'));cp.type='button';left.append(el('span','',tt('Klankode','Clan code')),el('b','',c.code));code.append(left,cp);
+  pi.append(el('p','hint',tt('Send invitasjonen til vennene dine. De lager konto og havner rett i klanen.','Send the invitation to your friends. They create an account and land straight in the clan.')),code);
   const url=location.origin+location.pathname+'?klan='+c.code;
   cp.onclick=()=>{const t=tt('Bli med i klanen «','Join my clan «')+c.name+tt('» på Femkamp: ','» on Femkamp: ')+url+tt(' (kode ',' (code ')+c.code+')';try{navigator.clipboard.writeText(t).then(()=>{cp.textContent=tt('Kopiert!','Copied!')},()=>{msg.className='msg ok';msg.textContent=t})}catch(e){msg.className='msg ok';msg.textContent=t}};
-  const play=el('button','go',ready?tt('Spill dagens quiz','Play today\'s quiz'):tt('Henter quizen …','Loading the quiz …'));play.type='button';play.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()};
-  const all=el('button','link back',tt('‹ Klaner','‹ Clans'));all.type='button';all.onclick=clanHome;
   const lv=el('button','link',tt('Forlat klanen','Leave the clan'));lv.type='button';lv.onclick=async()=>{if(lv.dataset.sure!=='1'){lv.dataset.sure='1';lv.textContent=tt('Trykk en gang til for å forlate «','Tap once more to leave «')+c.name+'»';return}const r=await sb.from('clan_members').delete().eq('clan_id',c.id).eq('user_id',me.id);if(r.error){msg.textContent=errText(r.error);return}clanHome()};
-  stage.append(el('p','eyebrow',tt('Klan','Clan')),el('h1','h1',c.name),code,el('span','lab',tt('Dagens poeng','Today\'s scores')),board,msg,play,all,lv);board.appendChild(el('li','none',tt('Henter poeng …','Loading scores …')));
+  stage.append(bk,el('p','eyebrow',tt('Klan','Clan')),el('h1','h1',c.name),ps,play,pi,msg,lv);
   const m=await sb.from('clan_members').select('user_id,profiles(username,tag)').eq('clan_id',c.id);if(m.error){board.textContent='';msg.textContent=errText(m.error);return}
   const ids=(m.data||[]).map(x=>x.user_id),sc=ids.length&&QUIZ_ID?await sb.from('scores').select('user_id,score,max').eq('quiz_id',QUIZ_ID).in('user_id',ids):{data:[]};
   const by={};(sc.data||[]).forEach(x=>{by[x.user_id]=x});
@@ -645,7 +681,7 @@ function mergeAlt(d,o){if(!d||!o||d.id!==o.id||!Array.isArray(o.questions)||o.qu
   if(q.t==='type'&&Array.isArray(p.a))q.a=q.a.concat(p.a.filter(x=>!q.a.includes(x)));
   if((q.t==='top10'||q.t==='rare')&&p.a.length===q.a.length)q.a.forEach((x,k)=>{x.al=(x.al||[]).concat([p.a[k].name],p.a[k].al||[])})})}
 let ready=false;
-function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tt('Du er logget inn som ','You are signed in as ')+tagName(prof)+'.';if(cb)cb.textContent=tt('Åpne klanene mine','Open my clans')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};pickQuiz();const sb=$('startBtn'),td=$('today');if(td){let d='';try{d=new Date().toLocaleDateString(EN?'en-GB':'nb-NO',{weekday:'long',day:'numeric',month:'long'})}catch(e){}td.textContent=d}if(!sb)return;
+function wire(){document.querySelectorAll('.langs button').forEach(b=>{b.onclick=()=>{try{localStorage.setItem('femkamp.lang',b.dataset.l)}catch(e){}location.reload()}});const cb=$('clanBtn');if(cb)cb.onclick=clanHome;const wh=$('who');if(wh&&me&&prof){wh.textContent=tagName(prof);if(cb)cb.textContent=tt('Åpne','Open')}const br=$('brand');if(br)br.onclick=()=>{if(B.dataset.m!=='home')home()};const tq=$('tileQuiz'),tf=$('tileFriends');if(tq)tq.onclick=e=>{if(e.target.id!=='startBtn')$('startBtn').click()};if(tf)tf.onclick=e=>{if(e.target.id!=='clanBtn')clanHome()};pickQuiz();const sb=$('startBtn'),td=$('today');if(td){let d='';try{d=new Date().toLocaleDateString(EN?'en-GB':'nb-NO',{weekday:'long',day:'numeric',month:'long'})}catch(e){}td.textContent=d}if(!sb)return;
   if(ready){sb.disabled=false;sb.textContent='Start'}
   sb.onclick=()=>{if(!ready)return;S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}}
 function boot(d){wire();cloudInit();if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').then(r=>{r.update().catch(()=>{})}).catch(()=>{});
