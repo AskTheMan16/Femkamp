@@ -621,8 +621,10 @@ function find(input,items,fuzzy,skip){const n=norm(input);if(!n)return -1;
   return best}
 // typed answers also count when only the ending of the word differs (utryddet / utryddelse), also with a doubled or missing double letter
 function stem(s){let n=norm(s).replace(/(.)\1+/g,'$1');for(const x of ['elsen','elser','else','ingen','inger','ing','heten','het','ende','ene','ete','ede','et','te','de','er','en','e','t','s']){if(n.length-x.length>=4&&n.endsWith(x)){n=n.slice(0,-x.length);break}}return n}
-function loose(input,als){const n=norm(input);if(!n||/^\d+$/.test(n)||WORLD.has(n))return false;const a=stem(input);if(a.length<4)return false;
-  return als.some(x=>{const m=norm(x);if(m.length<5||/\d/.test(m)||WORLD.has(m))return false;const b=stem(x);return a===b||(a.length>=6&&b.length>=6&&lev(a,b)<=1)})}
+const STOPW=new Set(['den','det','de','en','et','ei','the','a','an']);
+function stems(s){return String(s).toLowerCase().split(/[\s\-\/]+/).filter(w=>w&&!STOPW.has(w)).map(stem).join('')}
+function loose(input,als){const n=norm(input);if(!n||/^\d+$/.test(n)||WORLD.has(n))return false;const a=stems(input);if(a.length<4)return false;
+  return als.some(x=>{const m=norm(x);if(m.length<5||/\d/.test(m)||WORLD.has(m))return false;const b=stems(x);if(a===b)return true;const L=Math.min(a.length,b.length),tol=L>=14?3:L>=10?2:L>=6?1:0;return tol>0&&lev(a,b)<=tol})}
 
 function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function roundOf(i){const t=Q[i].t,idx=Q.map((q,k)=>q.t===t?k:-1).filter(k=>k>=0);return {t,n:ORDER.indexOf(t)+1,pos:idx.indexOf(i)+1,len:idx.length,idx}}
@@ -1210,7 +1212,7 @@ function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZ
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
 // Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
 // and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
-const JXV=34;
+const JXV=35;
 function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
   const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
 function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
