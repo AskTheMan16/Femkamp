@@ -928,8 +928,8 @@ function rng(seed){let a=seed>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math
 async function loadPool(){const get=f=>fetch(f,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()});
   const main=await get(EN?'pool.en.json':'pool.json'),alt=await get(EN?'pool.json':'pool.en.json').catch(()=>null);
   if(alt)ORDER.forEach(t=>mergeAlt({id:1,questions:main[t]},{id:1,questions:alt[t]||[]}));POOL=main;return POOL}
-async function playRoom(room,msg){try{const pool=jxCut(await loadPool(),room.created_at),rnd=rng(jxRoomSeed(room)),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
-    ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}idx.slice(0,take[t]).forEach(i=>{jxSee(t+':'+i);qs.push(JSON.parse(JSON.stringify(pool[t][i])))})});
+async function playRoom(room,msg){try{const P0=await loadPool(),pool=jxCut(P0,room.created_at),on=jxRule(P0,room.created_at),st={m:0},rnd=rng(jxRoomSeed(room)),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
+    ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}jxTake(pool[t],idx,take[t],st,on).forEach(i=>{jxSee(t+':'+i);qs.push(JSON.parse(JSON.stringify(pool[t][i])))})});
     qs.forEach(q=>{if(q.t==='top10'||q.t==='rare')q.a.forEach(x=>{x.al=(x.al||[]).filter(a=>a!==x.name)})});
     useQuiz({id:'room-'+room.id,label:room.name,questions:qs});PLAY={room};S={i:0,score:0,res:[],streak:0};introSeen=-1;show()}
   catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet rommets quiz. Prøv igjen.','Could not load the room quiz. Try again.')}}
@@ -1054,8 +1054,8 @@ function flScene(full,scale,seed){const SCL=scale||1,VR=Math.abs(seed|0)%4,ns='h
     bubble:(text,cls)=>{if(!text){bub.setAttribute('class','bub');return}bt.textContent=text;const w=Math.min(250,text.length*6.6+24);br.setAttribute('x',-w/2);br.setAttribute('width',w);bub.setAttribute('class','bub on '+(cls||''))},
     sky:(wrap,h)=>{const S2=[FL.SKY,FL.SKYB,FL.SKYC][VR%3],c=S2[Math.min(S2.length-1,Math.floor(h/600))];wrap.style.background='linear-gradient('+c[0]+','+c[1]+')'}}}
 
-async function fluktStart(room,msg){let pool;try{pool=jxCut(await loadPool(),room.created_at)}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
-  const all=pool.rare.filter(q=>q.a.length>=4),rnd=rng(jxRoomSeed(room)),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
+async function fluktStart(room,msg){let pool,on=false;try{const P0=await loadPool();pool=jxCut(P0,room.created_at);on=jxRule(P0,room.created_at)}catch(e){if(msg)msg.textContent=tt('Fikk ikke hentet spørsmålene. Prøv igjen.','Could not load the questions. Try again.');return}
+  const all=pool.rare.filter(q=>q.a.length>=4&&!(on&&(q.off||q.k==='m'))),rnd=rng(jxRoomSeed(room)),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}
   const qs=idx.slice(0,FL.ROUNDS).map(i=>{jxSee('rare:'+pool.rare.indexOf(all[i]));const q=JSON.parse(JSON.stringify(all[i]));q.a.forEach(x=>{x.al=[x.name].concat((x.al||[]).filter(a=>a!==x.name));x.m=x.pts*50});return q});
   PLAY={room};stopTimer();mode('flukt');stage.textContent='';
   const bk=el('button','go',tt('Start flukten','Start the escape'));bk.type='button';
@@ -1212,15 +1212,23 @@ function jxSlot(){let y,m,d,h;try{const p=new Intl.DateTimeFormat('en-GB',{timeZ
   return Math.round(Date.UTC(y,m-1,d)/864e5)*2+(h>=20?1:h>=8?0:-1)}
 // Everyone in a room, and everyone on the same daily quiz, must draw from the same list. The pool only grows at the end,
 // and "cuts" record how long each list was at a given time, so a game always uses the pool as it was when it started.
-const JXV=35;
+const JXV=36;
 function jxCut(P,when){const cs=P.cuts||[];if(!cs.length)return P;const t=new Date(when||Date.now()).getTime();let c=cs[0];cs.forEach(x=>{if(new Date(x.at).getTime()<=t)c=x});
   const o={};Object.keys(c.n).forEach(k=>{o[k]=(P[k]||[]).slice(0,c.n[k])});return o}
 function jxStale(P){if((P.app||0)>JXV){let done=false;try{done=sessionStorage.getItem('femkamp.rl')===String(P.app);sessionStorage.setItem('femkamp.rl',String(P.app))}catch(e){done=true}if(!done){location.reload();return true}}return false}
 (function(){const _lp=loadPool;loadPool=async function(){const P=await _lp();if(jxStale(P))await new Promise(()=>{});return P}})();
 let JXD=[];
 function jxDaily(P0){JXD=[];const n=jxSlot(),P=jxCut(P0,Math.floor(n/2)*864e5+(((n%2)+2)%2?19:7)*36e5),take={mc:6,type:6,top10:3,map:5,rare:5},qs=[];
-  ORDER.forEach((t,ti)=>{const len=P[t].length,r=rng(977*(ti+1)),idx=P[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}
-    for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;JXD.push(t+':'+idx[at]);qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}});
+  const on=jxRule(P0,Math.floor(n/2)*864e5+(((n%2)+2)%2?19:7)*36e5);
+  if(!on){ORDER.forEach((t,ti)=>{const len=P[t].length,r=rng(977*(ti+1)),idx=P[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}
+    for(let j=0;j<take[t];j++){const at=(((n*take[t]+j)%len)+len)%len;JXD.push(t+':'+idx[at]);qs.push(JSON.parse(JSON.stringify(P[t][idx[at]])))}})}
+  else{/* two maths questions per quiz, in rounds that change from quiz to quiz; maths and the rest each walk their own fixed order so nothing comes back early */
+    const PAT=[['mc','type'],['type','top10'],['mc','rare'],['mc','type'],['top10','type'],['mc','mc'],['type','rare'],['type','type'],['rare','mc'],['mc','top10']],L=PAT.length,cnt=(t,k)=>PAT[k].filter(x=>x===t).length,sh=(a,seed)=>{const r=rng(seed);for(let i=a.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+    ORDER.forEach((t,ti)=>{const all=P[t].map((_,i)=>i).filter(i=>!P[t][i].off),A=sh(all.filter(i=>P[t][i].k!=='m'),977*(ti+1)),B=sh(all.filter(i=>P[t][i].k==='m'),499*(ti+1));
+      const cyc=PAT.reduce((s,_,k)=>s+cnt(t,k),0),k0=((n%L)+L)%L,full=Math.floor(n/L);let usedM=full*cyc;for(let k=0;k<k0;k++)usedM+=cnt(t,k);
+      const m=B.length?Math.min(cnt(t,k0),take[t]):0,usedA=n*take[t]-usedM,pick=[];for(let j=0;j<take[t]-m;j++)pick.push(A[(((usedA+j)%A.length)+A.length)%A.length]);
+      for(let j=0;j<m;j++)pick.splice((n+ti+j*3)%(pick.length+1),0,B[(((usedM+j)%B.length)+B.length)%B.length]);
+      pick.forEach(i=>{JXD.push(t+':'+i);qs.push(JSON.parse(JSON.stringify(P[t][i])))})})}
   return {id:'d'+n,label:'',questions:qs}}
 (function(){const _boot=boot,slot0=jxSlot();boot=function(d){const of=window.fetch.bind(window);window.fetch=(u,o)=>{const m=typeof u==='string'&&/^quiz(\.en)?\.json$/.exec(u);if(!m)return of(u,o);
       return of(m[1]?'pool.en.json':'pool.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('pool');return r.json()}).then(P=>jxXsLoad().then(X=>{try{jxXsApply(P,X)}catch(e){}return P})).then(P=>{if(jxStale(P))return new Promise(()=>{});const data=jxDaily(P);return {ok:true,json:()=>Promise.resolve(data)}}).catch(()=>of(u,o))};
@@ -1234,10 +1242,10 @@ function jxSeenGet(){try{return JSON.parse(localStorage.getItem('femkamp.seen')|
 function jxSee(k){try{const o=jxSeenGet();o[k]=Math.floor(Date.now()/864e5);localStorage.setItem('femkamp.seen',JSON.stringify(o))}catch(e){}}
 function jxSaltSeed(sa){return (Math.imul(sa+1,2654435761)>>>0)}
 function jxRoomSeed(room){const m=/([\u200B\u200C\u200D\u2060]{8})$/.exec(room.name||'');if(!m)return room.seed;let sa=0;for(const c of m[1])sa=sa*4+JXZ.indexOf(c);return jxSaltSeed(sa)}
-function jxKeys(pool,seed,kind){const rnd=rng(seed),out=[];if(kind==='flukt'){const all=pool.rare.map((q,i)=>[q,i]).filter(x=>x[0].a.length>=4),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}idx.slice(0,FL.ROUNDS).forEach(i=>out.push('rare:'+all[i][1]));return out}
-  const take={mc:6,type:6,top10:3,map:5,rare:5};ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}idx.slice(0,take[t]).forEach(i=>out.push(t+':'+i))});return out}
-async function jxSalted(nm,kind){try{const pool=jxCut(await loadPool(),Date.now()),seen=jxSeenGet(),today=Math.floor(Date.now()/864e5);let best=-1,bs=1e9;
-    for(let n=0;n<500;n++){const sa=Math.floor(Math.random()*65536),ks=jxKeys(pool,jxSaltSeed(sa),kind);let sc=0;ks.forEach(k=>{if(k in seen)sc+=1+1/(1+today-seen[k])});if(sc<bs){bs=sc;best=sa;if(!sc)break}}
+function jxKeys(pool,seed,kind,on){const rnd=rng(seed),out=[],st={m:0};if(kind==='flukt'){const all=pool.rare.map((q,i)=>[q,i]).filter(x=>x[0].a.length>=4&&!(on&&(x[0].off||x[0].k==='m'))),idx=all.map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}idx.slice(0,FL.ROUNDS).forEach(i=>out.push('rare:'+all[i][1]));return out}
+  const take={mc:6,type:6,top10:3,map:5,rare:5};ORDER.forEach(t=>{const idx=pool[t].map((_,i)=>i);for(let i=idx.length-1;i>0;i--){const k=Math.floor(rnd()*(i+1));[idx[i],idx[k]]=[idx[k],idx[i]]}jxTake(pool[t],idx,take[t],st,on).forEach(i=>out.push(t+':'+i))});return out}
+async function jxSalted(nm,kind){try{const P0=await loadPool(),pool=jxCut(P0,Date.now()),on=jxRule(P0,Date.now()),seen=jxSeenGet(),today=Math.floor(Date.now()/864e5);let best=-1,bs=1e9;
+    for(let n=0;n<500;n++){const sa=Math.floor(Math.random()*65536),ks=jxKeys(pool,jxSaltSeed(sa),kind,on);let sc=0;ks.forEach(k=>{if(k in seen)sc+=1+1/(1+today-seen[k])});if(sc<bs){bs=sc;best=sa;if(!sc)break}}
     let z='';for(let b=7;b>=0;b--)z+=JXZ[(best>>(2*b))&3];return nm.slice(0,16)+z}catch(e){return nm}}
 
 // ---- the logo: a fat gold medal with a five-coloured ribbon, a laurel wreath and a 5 ----
@@ -1328,6 +1336,10 @@ function jxWikiBox(q,mine){const box=el('div','jxwiki'),out=el('div','jxwout'),f
     catch(e){out.textContent=tt('Fikk ikke hentet utdypelsen. Sjekk nettforbindelsen og prøv igjen.','Could not fetch the text. Check your connection and try again.')}}
   f.onsubmit=e=>{e.preventDefault();look(inp.value)};box.append(el('span','lab',tt('Utdypelse fra Wikipedia','More from Wikipedia')),out,f);const links=jxAskLinks(q,mine);const w=links.querySelector('.jxlink.line');if(w)w.remove();box.appendChild(links);look(jxTopic(q,mine));return box}
 (function(){const _f4=finish;finish=function(pts,ok,head,sub,x){const was=done,q=Q[S.i];_f4(pts,ok,head,sub,x);if(was||ASK)return;try{const b=el('button','jxmore',tt('Utdyp','Tell me more'));b.type='button';b.onclick=()=>{const lg=(S.log&&S.log[S.i])||{};b.replaceWith(jxWikiBox(q,typeof lg.mine==='string'?lg.mine:''))};const nb=stage.querySelector('.ask');stage.appendChild(b)}catch(e){}}})();
+
+/* rules that apply to quizzes and rooms started after P.rules.at: skip switched-off questions, at most two maths questions per quiz, no maths in Flukten */
+function jxRule(P0,when){const r=P0&&P0.rules;return !!(r&&new Date(when).getTime()>=new Date(r.at).getTime())}
+function jxTake(list,order,n,st,on){if(!on)return order.slice(0,n);const out=[];for(const i of order){if(out.length>=n)break;const q=list[i];if(!q||q.off)continue;if(q.k==='m'){if(st.m>=2)continue;st.m++}out.push(i)}return out}
 async function saveScore(line){if(PLAY&&PLAY.room)return saveRoom(line);if(!sb||!me||!QUIZ_ID){if(cloudOn())line.textContent=tt('Logg inn under «Klaner og venner» før neste quiz, så havner poengene dine i klanen.','Sign in under “Clans and friends” before the next quiz, and your points will go to your clan.');return}
   line.textContent=tt('Lagrer poengene i klanene dine …','Saving your points to your clans …');const r=await sb.from('scores').insert({user_id:me.id,quiz_id:QUIZ_ID,score:S.score,max:MAXP});
   line.textContent=!r.error?tt('Poengene er lagret. Vennene dine ser dem i klanen.','Your points are saved. Your friends can see them in the clan.'):r.error.code==='23505'?tt('Du har allerede spilt denne quizen. Det er første forsøk som teller i klanen.','You have already played this quiz. Only the first attempt counts in the clan.'):tt('Fikk ikke lagret poengene: ','Could not save the points: ')+errText(r.error)}
